@@ -498,12 +498,12 @@ CITIES = [
          intro="Arvada sits in the northwest metro between Denver, Westminster, and the foothills.",
          schools="Jeffco Public Schools", rec="Apex Park and Recreation District, which says it supports hundreds of youth sports teams",
          local="Arvada officials can easily reach games in Westminster, Lakewood, and Denver.",
-         nearby=["westminster", "lakewood", "denver"]),
+         nearby=["westminster", "lakewood", "boulder"]),
     dict(slug="westminster", roads="US-36 and I-25", name="Westminster", county="Adams and Jefferson counties",
          intro="Westminster straddles Adams and Jefferson counties along the US-36 corridor in the north metro.",
          schools="Westminster Public Schools, Adams 12 Five Star Schools, and Jeffco Public Schools", rec="the City of Westminster and Hyland Hills Park &amp; Recreation District (which serves part of Westminster)",
          local="Westminster’s central north-metro location puts Thornton, Arvada, and Denver within a short drive.",
-         nearby=["thornton", "arvada", "denver"]),
+         nearby=["thornton", "arvada", "boulder"]),
     dict(slug="centennial", roads="I-25, Arapahoe Road, and Parker Road", name="Centennial", county="Arapahoe County",
          intro="Centennial is a south-metro city between Littleton, Aurora, and the Denver Tech Center.",
          schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
@@ -541,7 +541,7 @@ SEO_TITLES.update({
 # ----- Pages -----
 
 page("/", "Home",
-     "Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area, Colorado.",
+     "Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns youth sports officials across the Denver metro area, Colorado.",
      "/",
 """    <section class="hero">
       <div class="wrap hero-grid">
@@ -662,7 +662,7 @@ page("/", "Home",
 """, extra_head='<link rel="preload" as="image" href="/assets/img/hero-court.svg" type="image/svg+xml" fetchpriority="high">')
 
 page("/about-us/", "About Us",
-     "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area.",
+     "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, and assigns youth sports officials across the Denver metro area.",
      "/about-us/",
 """    <section class="page-hero">
       <div class="wrap">
