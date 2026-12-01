@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you/
+Disallow: /apply/thank-you/
+Disallow: /api/
 
 Sitemap: https://www.milehighofficials.com/sitemap.xml

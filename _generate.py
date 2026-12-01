@@ -46,7 +46,7 @@ SPORTS = [
 ]
 
 ORG = {
-    "@type": "NGO",
+    "@type": ["NGO", "SportsOrganization"],
     "@id": SITE + "/#organization",
     "name": "Mile High Officials Inc",
     "alternateName": "Mile High Officials",
@@ -58,9 +58,43 @@ ORG = {
     "nonprofitStatus": "Nonprofit501c3",
     "foundingDate": "2008",
     "areaServed": {"@type": "State", "name": "Colorado"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Erie", "addressRegion": "CO", "addressCountry": "US"},
+    "description": "Mile High Officials Inc is a Colorado 501(c)(3) nonprofit, founded in 2008, that recruits, trains, mentors, and assigns sports officials for youth and amateur sports. There is no fee to join as an official.",
+    "sport": ["Basketball", "Soccer", "Wrestling", "American football", "Flag football", "Baseball", "Volleyball"],
+    "knowsAbout": ["Youth sports officiating", "Referee training", "Umpire training", "Sports officials assigning", "Referee mentorship"],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-720-432-0354",
+                     "email": "admin@milehighofficials.com", "areaServed": "US-CO", "availableLanguage": "English"},
 }
 
-def head_seo(path, full_title, description):
+# Full <title> overrides (about 50-60 characters) keyed by path. Pages not listed use "<title> | Mile High Officials".
+SEO_TITLES = {
+    "/": "Mile High Officials | Youth Sports Officials in Colorado",
+    "/about-us/": "About Mile High Officials | Colorado Nonprofit Since 2008",
+    "/donate/": "Donate to Mile High Officials | Colorado 501(c)(3)",
+    "/board-of-directors/": "Board of Directors | Mile High Officials, Colorado",
+    "/youth-sports-officials/": "Youth Sports Officials in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-wrestling/": "Youth Wrestling Officials in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-football/": "Youth Football Officials in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-baseball/": "Youth Baseball Umpires in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-volleyball/": "Youth Volleyball Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-flag-football/": "Flag Football Referees in Colorado | Mile High Officials",
+    "/contact-us/": "Contact Mile High Officials | Colorado Sports Officials",
+    "/apply/": "Apply to Become a Referee in Colorado | Mile High Officials",
+}
+
+# Service nodes for sport pages (MHO assigns officials to leagues, schools and tournaments; see related_section text).
+SPORT_SERVICE = {
+    "youth-basketball": "Youth basketball officiating", "youth-soccer": "Youth soccer officiating",
+    "youth-wrestling": "Youth wrestling officiating", "youth-football": "Youth football officiating",
+    "youth-baseball": "Youth baseball umpiring", "youth-volleyball": "Youth volleyball officiating",
+    "youth-flag-football": "Youth flag football officiating",
+}
+
+INDEXABLE = []  # filled by page(); used to write sitemap.xml and llms.txt
+
+def head_seo(path, full_title, description, crumb_name=None):
     """Canonical, og:url and JSON-LD for every indexable page."""
     if path.endswith(".html"):
         return ""
@@ -81,7 +115,13 @@ def head_seo(path, full_title, description):
     if path.startswith("/youth-sports-officials/"):
         crumbs = [("Home", SITE + "/"), ("Youth Sports Officials", SITE + "/youth-sports-officials/")]
         if path != "/youth-sports-officials/":
-            crumbs.append((full_title.split(" | ")[0], url))
+            crumbs.append((crumb_name or full_title.split(" | ")[0], url))
+            slug = path.rstrip("/").split("/")[-1]
+            if slug in SPORT_SERVICE:
+                graph.append({"@type": "Service", "@id": url + "#service", "name": SPORT_SERVICE[slug],
+                              "serviceType": "Sports officiating and officials assigning",
+                              "provider": {"@id": SITE + "/#organization"},
+                              "areaServed": {"@type": "State", "name": "Colorado"}, "url": url})
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
@@ -132,7 +172,9 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-36Q
   </script>"""
 
 def page(path, title, description, active, content, extra_head=""):
-    full_title = HOME_TITLE if title == "Home" else f"{title} | Mile High Officials"
+    full_title = SEO_TITLES.get(path) or (HOME_TITLE if title == "Home" else f"{title} | Mile High Officials")
+    if not path.endswith(".html") and "noindex" not in extra_head:
+        INDEXABLE.append((path, full_title, description))
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,13 +188,15 @@ def page(path, title, description, active, content, extra_head=""):
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:image" content="https://www.milehighofficials.com/assets/img/logo-mark-256.png">
   <meta property="og:type" content="website">
-{head_seo(path, full_title, description)}  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
+  <meta name="twitter:card" content="summary">
+{head_seo(path, full_title, description, title)}  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ap3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo1">
 {GTAG}
   {extra_head}
 </head>
@@ -161,7 +205,7 @@ def page(path, title, description, active, content, extra_head=""):
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
-        <img src="/assets/img/logo-mark-256.png" width="48" height="48" alt="Mile High Officials logo">
+        <picture><source srcset="/assets/img/logo-mark-96.webp" type="image/webp"><img src="/assets/img/logo-mark-96.png" width="48" height="48" alt="Mile High Officials logo"></picture>
         <span class="brand-text">
           <span class="brand-name">Mile High Officials</span>
           <span class="brand-tag">Colorado · Since 2008</span>
@@ -181,7 +225,7 @@ def page(path, title, description, active, content, extra_head=""):
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="/assets/img/logo-mark-256.png" width="64" height="64" alt="Mile High Officials logo">
+          <picture><source srcset="/assets/img/logo-mark-128.webp" type="image/webp"><img src="/assets/img/logo-mark-128.png" width="64" height="64" alt="Mile High Officials logo" loading="lazy"></picture>
           <h2>Mile High Officials</h2>
           <p>Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado, including football, soccer, volleyball, basketball, wrestling, baseball, and flag football.</p>
           <p class="footer-legal">501(c)(3) nonprofit · EIN 45-5183098</p>
@@ -299,7 +343,7 @@ page("/", "Home",
           </div>
         </div>
         <aside class="hero-panel">
-          <img src="/assets/img/logo-mark-256.png" width="220" height="220" alt="Mile High Officials logo">
+          <picture><source srcset="/assets/img/logo-mark-440.webp" type="image/webp"><img src="/assets/img/logo-mark-256.png" width="220" height="220" alt="Mile High Officials logo" fetchpriority="high"></picture>
           <p>Nationwide shortages mean youth sports need more trained, prepared officials right now.</p>
         </aside>
       </div>
@@ -1506,5 +1550,51 @@ page("/404.html", "Page not found",
       </div>
     </section>
 """)
+
+# ----- sitemap.xml, robots.txt, llms.txt (generated; do not hand-edit) -----
+import datetime
+LASTMOD = datetime.date.today().isoformat()
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for path, _t, _d in INDEXABLE:
+    sm.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{LASTMOD}</lastmod></url>")
+sm.append("</urlset>")
+(ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
+print("wrote sitemap.xml", len(INDEXABLE), "urls")
+
+(ROOT / "robots.txt").write_text(f"""User-agent: *
+Allow: /
+Disallow: /thank-you/
+Disallow: /apply/thank-you/
+Disallow: /api/
+
+Sitemap: {SITE}/sitemap.xml
+""")
+
+def _llms_line(path, t, d):
+    return f"- [{t.split(' | ')[0]}]({SITE}{path}): {d}"
+_main = [x for x in INDEXABLE if not x[0].startswith("/youth-sports-officials/youth-") and x[0] != "/privacy-policy/"]
+_sports = [x for x in INDEXABLE if x[0].startswith("/youth-sports-officials/youth-")]
+_other = [x for x in INDEXABLE if x[0] == "/privacy-policy/"]
+llms = f"""# Mile High Officials
+
+> Mile High Officials Inc (MHO) is a Colorado 501(c)(3) nonprofit (EIN 45-5183098), founded in 2008 and based in Erie, Colorado. MHO recruits, trains, mentors, and assigns sports officials (referees and umpires) for youth and amateur sports across Colorado. There is no fee to join MHO as an official.
+
+Key facts:
+- Sports: basketball and wrestling (winter); football, soccer, and volleyball (fall); baseball, soccer, and youth flag football (spring). MHO does not assign softball.
+- Who it serves: new and experienced officials who want to referee or umpire in Colorado, and leagues, schools, and tournaments that need officials and assigning services.
+- How to become an official: apply online at {SITE}/apply/
+- Contact: 720-432-0354, admin@milehighofficials.com
+- Service area: Colorado.
+
+## Main pages
+""" + "\n".join(_llms_line(*x) for x in _main) + """
+
+## Sports officiating pages
+""" + "\n".join(_llms_line(*x) for x in _sports) + """
+
+## Optional
+""" + "\n".join(_llms_line(*x) for x in _other) + "\n"
+(ROOT / "llms.txt").write_text(llms)
+print("wrote llms.txt")
 
 print("done")
