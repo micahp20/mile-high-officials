@@ -447,7 +447,7 @@ page("/", "Home",
         </div>
       </div>
     </section>
-""")
+""", extra_head='<link rel="preload" as="image" href="/assets/img/hero-court.svg" type="image/svg+xml" fetchpriority="high">')
 
 page("/about-us/", "About Us",
      "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado.",
