@@ -57,7 +57,7 @@ ORG = {
     "taxID": "45-5183098",
     "nonprofitStatus": "Nonprofit501c3",
     "foundingDate": "2008",
-    "areaServed": {"@type": "State", "name": "Colorado"},
+    "areaServed": {"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"},
     "address": {"@type": "PostalAddress", "addressLocality": "Erie", "addressRegion": "CO", "addressCountry": "US"},
     "description": "Mile High Officials Inc is a Colorado 501(c)(3) nonprofit, founded in 2008, that recruits, trains, mentors, and assigns sports officials for youth and amateur sports. There is no fee to join as an official.",
     "sport": ["Basketball", "Soccer", "Wrestling", "American football", "Flag football", "Baseball", "Volleyball"],
@@ -121,10 +121,32 @@ def head_seo(path, full_title, description, crumb_name=None):
                 graph.append({"@type": "Service", "@id": url + "#service", "name": SPORT_SERVICE[slug],
                               "serviceType": "Sports officiating and officials assigning",
                               "provider": {"@id": SITE + "/#organization"},
-                              "areaServed": {"@type": "State", "name": "Colorado"}, "url": url})
+                              "areaServed": DENVER_METRO, "url": url})
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/"):
+        crumbs = [("Home", SITE + "/")]
+        if path.startswith("/locations/"):
+            crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
+        if path != "/locations/":
+            crumbs.append((crumb_name or full_title.split(" | ")[0], url))
+        page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
+        city = CITY_BY_SLUG.get(path.strip("/").split("/")[-1]) if path.startswith("/locations/") else None
+        if city or path == "/hire-officials/":
+            graph.append({"@type": "Service", "@id": url + "#service",
+                          "name": f"Youth sports officials in {city['name']}, Colorado" if city else "Sports officials assigning",
+                          "serviceType": "Sports officiating and officials assigning",
+                          "provider": {"@id": SITE + "/#organization"},
+                          "areaServed": ({"@type": "City", "name": city["name"] + ", Colorado"} if city else DENVER_METRO),
+                          "url": url})
+    if path in PAGE_FAQS:
+        import re as _re
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub(r"<[^>]+>", "", a)}}
+            for q, a in PAGE_FAQS[path]]})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     ld = ld.replace("</", "<\\/")
     return f"""  <link rel="canonical" href="{url}">
@@ -196,7 +218,7 @@ def page(path, title, description, active, content, extra_head=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo2">
 {GTAG}
   {extra_head}
 </head>
@@ -236,11 +258,14 @@ def page(path, title, description, active, content, extra_head=""):
           <a href="/about-us/">About Us</a>
           <a href="/board-of-directors/">Board of Directors</a>
           <a href="/donate/">Donate</a>
+          <a href="/hire-officials/">Hire officials</a>
+          <a href="/locations/">Denver metro locations</a>
           <a href="/privacy-policy/">Privacy Policy</a>
         </div>
         <div class="footer-col">
           <h3>Officials</h3>
           <a href="/apply/">Become an official</a>
+          <a href="/become-a-referee-colorado/">How to become a referee</a>
           <a href="/contact-us/">Request more info</a>
           <a href="mailto:admin@milehighofficials.com">Email MHO</a>
           <a href="tel:7204320354">Call 720-432-0354</a>
@@ -325,6 +350,179 @@ def sport_hero_actions(apply_label, sport=None):
         btns.append(f'<a class="btn btn-secondary" href="tel:{MHO_TEL}">Call {escape(MHO_PHONE)}</a>')
     btns.append('<a class="btn btn-secondary" href="mailto:admin@milehighofficials.com">Email admin@milehighofficials.com</a>')
     return '<div class="actions">\n          ' + "\n          ".join(btns) + "\n        </div>"
+
+# ----- Batch 2 (Dec 1 2026): shared facts, how-to steps, FAQs, hire page, guide, Denver metro locations -----
+# Verified facts only (Micah, Dec 1 2026): service area = Denver metro area; officials paid $25-$60 per game;
+# minimum age 14 for high school games. Do NOT state a training schedule. No client names (none on site).
+PAY = "$25 to $60 per game"
+DENVER_METRO = {"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"}
+PAGE_FAQS = {}   # path -> [(question, answer_html)]; rendered visibly AND as FAQPage JSON-LD
+
+def faq_section(path, heading="Frequently asked questions", alt=True):
+    items = PAGE_FAQS[path]
+    cls = "section section-alt" if alt else "section"
+    cards = "\n".join(f"""          <article class="card">
+            <h3>{escape(q)}</h3>
+            <p>{a}</p>
+          </article>""" for q, a in items)
+    return f"""
+    <section class="{cls}" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>{escape(heading)}</h2>
+        </div>
+        <div class="cards">
+{cards}
+        </div>
+      </div>
+    </section>
+"""
+
+def howto_section(sport_label=None, apply_slug=None, alt=False):
+    what = f"{sport_label.lower()} official" if sport_label else "sports official"
+    href = "/apply/" + (f"?sport={apply_slug}" if apply_slug else "")
+    pick = f"choose {sport_label.lower()}" if sport_label else "choose the sports you want to work"
+    cls = "section section-alt" if alt else "section"
+    return f"""
+    <section class="{cls}">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How to join</p>
+          <h2>How to become a {escape(what)} with MHO.</h2>
+          <p>There is no fee to join Mile High Officials as an official.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">Step 1</div><h3>Apply online</h3><p>Fill out the <a href="{href}">MHO application</a> and {escape(pick)}. Experience helps, but it is not required.</p></div>
+          <div class="step"><div class="step-num">Step 2</div><h3>Hear back from MHO</h3><p>Mile High Officials reviews every application and contacts you within 2–3 business days about next steps and training.</p></div>
+          <div class="step"><div class="step-num">Step 3</div><h3>Get trained and mentored</h3><p>Learn rules, mechanics, positioning, and game management with guidance from experienced officials.</p></div>
+          <div class="step"><div class="step-num">Step 4</div><h3>Work games and get paid</h3><p>Officials are paid {PAY} for the games they work across the Denver metro area.</p></div>
+        </div>
+      </div>
+    </section>
+"""
+
+COMMON_PAY_Q = ("How much do officials get paid?", f"Mile High Officials pays officials {PAY} for the games they work.")
+COMMON_AGE_Q = ("How old do I have to be?", "You must be at least 14 years old to officiate high school games with Mile High Officials.")
+COMMON_FEE_Q = ("Does it cost anything to join MHO?", "No. There is no fee to join Mile High Officials as an official.")
+COMMON_AREA_Q = ("Where are the games?", "Mile High Officials assigns officials to games across the Denver metro area.")
+
+PAGE_FAQS["/youth-sports-officials/"] = [
+    COMMON_PAY_Q, COMMON_AGE_Q, COMMON_FEE_Q,
+    ("Do I need officiating experience?", "No. Former athletes, parents, teachers, students, and fans can all become youth sports officials. MHO provides training and mentorship on rules, mechanics, positioning, and professionalism."),
+    ("Which sports does MHO need officials for, and when?", "Fall: football, soccer, and volleyball. Winter: basketball and wrestling. Spring: baseball, soccer, and youth flag football."),
+    COMMON_AREA_Q,
+    ("How do I apply?", 'Complete the online <a href="/apply/">application</a>. MHO contacts applicants within 2–3 business days about next steps and training.'),
+]
+
+SPORT_FAQS = {
+    "youth-basketball": [
+        ("When is basketball season for MHO officials?", "Basketball is a winter sport for Mile High Officials."),
+        ("What will I learn as a new basketball referee?", "Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure."),
+        ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
+    ],
+    "youth-soccer": [
+        ("When does MHO need soccer referees?", "Soccer is played in both the fall and spring seasons, so MHO needs soccer referees twice a year."),
+        ("What will I learn as a new soccer referee?", "Rules, positioning, signals, and how to manage a match with calm, clear communication."),
+        ("Is soccer certification different from high school officiating?", 'Colorado Soccer Association runs referee education for club soccer, while high school sports are sanctioned by CHSAA. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> for the paths.'),
+    ],
+    "youth-wrestling": [
+        ("When is wrestling season for MHO officials?", "Wrestling is a winter sport for Mile High Officials."),
+        ("What makes a good wrestling official?", "Discipline, composure, sharp positioning, and the confidence to make close calls and manage the mat."),
+        ("Can I work another winter sport too?", 'Yes. <a href="/youth-sports-officials/youth-basketball/">Basketball</a> is also a winter sport for MHO.'),
+    ],
+    "youth-football": [
+        ("When does MHO need football officials?", "Football is a fall sport for Mile High Officials."),
+        ("What will I learn as a new football official?", "Mechanics, crew communication, rule enforcement, and game management so you arrive prepared every week."),
+        ("Is there a spring football option?", 'Yes. <a href="/youth-sports-officials/youth-flag-football/">Youth flag football</a> is a spring sport for MHO and a good way to build experience.'),
+    ],
+    "youth-baseball": [
+        ("When does MHO need baseball umpires?", "Baseball is a spring sport for Mile High Officials."),
+        ("What will I learn as a new umpire?", "Mechanics, positioning, strike zone consistency, and professional communication with coaches."),
+        ("Can I umpire in another season too?", 'Yes. Many umpires also officiate fall or winter sports, such as <a href="/youth-sports-officials/youth-football/">football</a> or <a href="/youth-sports-officials/youth-basketball/">basketball</a>.'),
+    ],
+    "youth-volleyball": [
+        ("When is volleyball season for MHO officials?", "Volleyball is a fall sport for Mile High Officials."),
+        ("What will I learn as a new volleyball referee?", "Youth volleyball rules, positioning, signals, and match flow with guidance from experienced officials."),
+        ("Can I officiate basketball in the winter?", 'Yes. <a href="/youth-sports-officials/youth-basketball/">Basketball</a> is a winter sport for MHO, so volleyball and basketball pair well.'),
+    ],
+    "youth-flag-football": [
+        ("When is flag football season for MHO officials?", "Youth flag football is a spring sport for Mile High Officials."),
+        ("What will I learn as a new flag football referee?", "Flag football rules, positioning, signals, and game flow from experienced officials."),
+        ("Can flag football lead to tackle football officiating?", 'Yes. Many officials move on to <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO.'),
+    ],
+}
+for _slug, _qs in SPORT_FAQS.items():
+    PAGE_FAQS[f"/youth-sports-officials/{_slug}/"] = _qs + [COMMON_PAY_Q, COMMON_AGE_Q, COMMON_FEE_Q]
+
+PAGE_FAQS["/hire-officials/"] = [
+    ("What sports can MHO provide officials for?", "Football, soccer, volleyball, basketball, wrestling, baseball, and flag football."),
+    ("What area does MHO serve?", "Mile High Officials assigns officials across the Denver metro area."),
+    ("How do schedules and assignments work?", "MHO uses Arbiter Sports, so your schedule and officials’ assignments are visible and accessible 24/7."),
+    ("Are MHO officials insured?", "Mile High Officials carries $3M in insurance coverage for contracted officials, staff members, and the groups it assigns for."),
+    ("How do I request officials?", 'Call 720-432-0354, email admin@milehighofficials.com, or send a message through our <a href="/contact-us/">contact page</a> with your sport, dates, and number of games.'),
+]
+
+PAGE_FAQS["/become-a-referee-colorado/"] = [
+    ("Do I need to be certified to start officiating youth sports?", "Not to apply with MHO. Mile High Officials trains and mentors new officials. High school sports in Colorado are sanctioned by CHSAA, which has its own registration process for officials."),
+    COMMON_AGE_Q, COMMON_PAY_Q, COMMON_FEE_Q,
+    ("Which sports can I officiate with MHO?", "Basketball and wrestling in winter; football, soccer, and volleyball in fall; baseball, soccer, and youth flag football in spring."),
+]
+
+# Denver metro city pages: facts below are public and were checked Dec 1 2026 (city/district websites).
+# They describe the local youth-sports landscape; they are NOT MHO clients. Never add client or venue claims without Micah.
+CITIES = [
+    dict(slug="denver", roads="I-25 and I-70, which cross in Denver", name="Denver", county="the City and County of Denver",
+         intro="Denver is the center of the metro area, with youth and school sports in every season.",
+         schools="Denver Public Schools", rec="Denver Parks &amp; Recreation",
+         local="Because Denver sits in the middle of the metro, officials based here can reach games in every direction, from Aurora and Lakewood to Thornton and Centennial.",
+         nearby=["aurora", "lakewood", "westminster"]),
+    dict(slug="aurora", roads="I-225 through the city and E-470 along its east side", name="Aurora", county="Arapahoe, Adams, and Douglas counties",
+         intro="Aurora is Colorado’s third-largest city and spreads across three counties on the east side of the metro.",
+         schools="Aurora Public Schools and Cherry Creek School District", rec="Aurora Parks, Recreation &amp; Open Space",
+         local="With neighborhoods from the original city near Denver out past E-470, Aurora offers a lot of games close to home for officials on the east side.",
+         nearby=["denver", "centennial", "thornton"]),
+    dict(slug="lakewood", roads="US-6 (6th Avenue), Wadsworth Boulevard, and C-470", name="Lakewood", county="Jefferson County",
+         intro="Lakewood is the largest city in Jefferson County, on the west side of the metro at the foot of the foothills.",
+         schools="Jeffco Public Schools", rec="Foothills Park &amp; Recreation District (which serves parts of Lakewood) and the City of Lakewood",
+         local="Officials in Lakewood are well placed for west-metro games and a short drive from Denver and Arvada.",
+         nearby=["denver", "arvada", "centennial"]),
+    dict(slug="thornton", roads="I-25 through the city and E-470 on its north side", name="Thornton", county="Adams County",
+         intro="Thornton is a large north-metro city in Adams County, served by three public school districts.",
+         schools="Adams 12 Five Star Schools, Mapleton Public Schools, and 27J Schools", rec="the City of Thornton and Hyland Hills Park &amp; Recreation District (which serves part of Thornton)",
+         local="Thornton is a natural base for officials covering north-metro games in Westminster, Northglenn, and Denver.",
+         nearby=["westminster", "denver", "aurora"]),
+    dict(slug="arvada", roads="Wadsworth Boulevard, I-76, and Highway 93 on the west", name="Arvada", county="Jefferson and Adams counties",
+         intro="Arvada sits in the northwest metro between Denver, Westminster, and the foothills.",
+         schools="Jeffco Public Schools", rec="Apex Park and Recreation District, which says it supports hundreds of youth sports teams",
+         local="Arvada officials can easily reach games in Westminster, Lakewood, and Denver.",
+         nearby=["westminster", "lakewood", "denver"]),
+    dict(slug="westminster", roads="US-36 and I-25", name="Westminster", county="Adams and Jefferson counties",
+         intro="Westminster straddles Adams and Jefferson counties along the US-36 corridor in the north metro.",
+         schools="Westminster Public Schools, Adams 12 Five Star Schools, and Jeffco Public Schools", rec="the City of Westminster and Hyland Hills Park &amp; Recreation District (which serves part of Westminster)",
+         local="Westminster’s central north-metro location puts Thornton, Arvada, and Denver within a short drive.",
+         nearby=["thornton", "arvada", "denver"]),
+    dict(slug="centennial", roads="I-25, Arapahoe Road, and Parker Road", name="Centennial", county="Arapahoe County",
+         intro="Centennial is a south-metro city between Littleton, Aurora, and the Denver Tech Center.",
+         schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
+         local="Centennial officials are close to south-metro games and can reach Aurora and Lakewood easily.",
+         nearby=["aurora", "lakewood", "denver"]),
+]
+CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
+for _c in CITIES:
+    PAGE_FAQS[f"/locations/{_c['slug']}/"] = [
+        (f"Do I need to live in {_c['name']} to officiate with MHO?", f"No. Mile High Officials assigns officials across the Denver metro area, and officials based in {_c['name']} can work games throughout the metro."),
+        (f"Which school districts and recreation providers serve {_c['name']}?", f"{_c['name']} is served by {_c['schools']}. Community recreation comes from {_c['rec']}."),
+        (f"Can my {_c['name']} league or school request officials?", 'Yes. Call 720-432-0354, email admin@milehighofficials.com, or see <a href="/hire-officials/">how to hire officials</a>.'),
+    ]
+
+LOCATIONS_TITLES = {f"/locations/{c['slug']}/": f"Sports Officials in {c['name']}, CO | Mile High Officials" for c in CITIES}
+SEO_TITLES.update(LOCATIONS_TITLES)
+SEO_TITLES.update({
+    "/hire-officials/": "Hire Referees in the Denver Metro Area | Mile High Officials",
+    "/become-a-referee-colorado/": "How to Become a Referee in Colorado | Mile High Officials",
+    "/locations/": "Denver Metro Sports Officials | Mile High Officials",
+})
 
 # ----- Pages -----
 
@@ -761,7 +959,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
         """ + sport_nav("/youth-sports-officials/") + """
         <p class="eyebrow">Youth sports referee recruiting</p>
         <h1>There’s a nationwide shortage of youth sports referees.</h1>
-        <p class="lead">Mile High Officials is recruiting youth sports referees, umpires, and officials across Colorado. If you love sports, want to give back, and are ready to lead with confidence, this is a real opportunity. Officials are paid for the games they work. There is no fee to join Mile High Officials as an official.</p>
+        <p class="lead">Mile High Officials is recruiting youth sports referees, umpires, and officials across the Denver metro area. If you love sports, want to give back, and are ready to lead with confidence, this is a real opportunity. Officials are paid for the games they work. There is no fee to join Mile High Officials as an official.</p>
         <p class="lead">Sports officials play a vital role in shaping the quality of youth athletic programs. It is a challenging job, but when handled the right way, it is rewarding, respected, and deeply connected to the sports you love.</p>
         """ + sport_hero_actions("Apply to officiate youth sports") + """
       </div>
@@ -830,6 +1028,13 @@ page("/youth-sports-officials/", "Youth Sports Officials",
             {"num": "02", "title": "Stay in sports", "text": "Keep your connection to the games you love while helping young athletes compete in a structured environment."},
             {"num": "03", "title": "Build a future", "text": "Officiating can begin as part-time work and grow into a serious long-term lane for skilled, dependable officials."},
         ], "cards cards-3") + """
+      </div>
+    </section>
+
+""" + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
+    <section class="section">
+      <div class="wrap">
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials</a>.</p>
       </div>
     </section>
 
@@ -1163,7 +1368,7 @@ f"""    <section class="page-hero">
         {cards_html(s['why'], 'cards cards-3' if len(s['why']) > 1 else 'cards')}
       </div>
     </section>
-{looking}{related_section(slug, bool(looking))}
+{looking}{related_section(slug, bool(looking))}{howto_section(SPORT_LABEL[slug], APPLY_SLUG[slug], alt=not bool(looking))}{faq_section(href, f"{SPORT_LABEL[slug]} officiating FAQ", alt=bool(looking))}
     <section class="cta-band">
       <div class="wrap">
         <h2>{escape(s['band_title'])}</h2>
@@ -1235,7 +1440,7 @@ page("/contact-us/", "Contact Us",
           <article class="card" style="margin-top:1rem">
             <div class="card-num">Location</div>
             <h3>Erie, Colorado</h3>
-            <p>Serving youth and amateur sports across Colorado. Call or email us for organization contact details.</p>
+            <p>Serving youth and amateur sports across the Denver metro area. Call or email us for organization contact details.</p>
           </article>
           <article class="card" style="margin-top:1rem">
             <div class="card-num">Email</div>
@@ -1551,6 +1756,253 @@ page("/404.html", "Page not found",
     </section>
 """)
 
+# ----- Batch 2 pages -----
+def city_card_links(slugs):
+    return ", ".join(f'<a href="/locations/{s}/">{CITY_BY_SLUG[s]["name"]}</a>' for s in slugs)
+
+page("/hire-officials/", "Hire Officials",
+     "Need referees or umpires in the Denver metro? Mile High Officials assigns trained officials for leagues, schools, and tournaments, with Arbiter scheduling.",
+     "/hire-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">For leagues, schools, and tournaments</p>
+        <h1>Hire youth sports officials in the Denver metro area.</h1>
+        <p class="lead">Mile High Officials Inc is a Colorado 501(c)(3) nonprofit that has assigned sports officials since 2008. We provide referees and umpires for youth and amateur leagues, schools, and tournaments across the Denver metro area, backed by organized scheduling, site supervision, and constant communication.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact-us/">Request officials</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+          <a class="btn btn-secondary" href="mailto:admin@milehighofficials.com?subject=Officials%20request">Email admin@milehighofficials.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What your organization gets.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "250+", "title": "Qualified officials", "text": "A large staff of officials, including many who work high school and collegiate levels."},
+            {"num": "24/7", "title": "Arbiter Sports scheduling", "text": "Up-to-date schedules and officials’ assignments are accessible to you any time through Arbiter Sports."},
+            {"num": "$3M", "title": "Insurance coverage", "text": "Coverage for contracted officials, staff members, and the groups MHO assigns for."},
+            {"num": "On site", "title": "Site supervisors", "text": "Site supervisors are available to address concerns and issues at events."},
+        ], "cards") + """
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Sports we assign</p>
+          <h2>Officials for every season.</h2>
+          <p>Fall: <a href="/youth-sports-officials/youth-football/">football</a>, <a href="/youth-sports-officials/youth-soccer/">soccer</a>, and <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>. Winter: <a href="/youth-sports-officials/youth-basketball/">basketball</a> and <a href="/youth-sports-officials/youth-wrestling/">wrestling</a>. Spring: <a href="/youth-sports-officials/youth-baseball/">baseball</a>, soccer, and <a href="/youth-sports-officials/youth-flag-football/">youth flag football</a>.</p>
+        </div>
+        <div class="list-block">
+          <h3>How we work with you</h3>
+          <ul class="plain-list">
+            <li>Reliable assigning services built around consistency.</li>
+            <li>Constant communication between clients, assignors, and officials.</li>
+            <li>Officials are expected to arrive early, know the rules, communicate well, and manage each contest professionally.</li>
+            <li>Program and assigning fees support our nonprofit mission of recruiting, training, and mentoring new officials.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Getting started</p>
+          <h2>How to request officials.</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">Step 1</div><h3>Reach out</h3><p>Call 720-432-0354, email admin@milehighofficials.com, or use the <a href="/contact-us/">contact form</a>.</p></div>
+          <div class="step"><div class="step-num">Step 2</div><h3>Share your schedule</h3><p>Tell us the sport, level, dates, locations, and number of games or courts.</p></div>
+          <div class="step"><div class="step-num">Step 3</div><h3>Get assigned officials</h3><p>MHO assigns officials and keeps the schedule current in Arbiter Sports.</p></div>
+        </div>
+        <p style="margin-top:1.25rem">Serving the Denver metro area, including """ + city_card_links([c["slug"] for c in CITIES]) + """. See all <a href="/locations/">Denver metro locations</a>.</p>
+      </div>
+    </section>
+""" + faq_section("/hire-officials/", "Questions from leagues and schools") + """
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Need officials for your league, school, or tournament?</h2>
+        <p>Talk with Mile High Officials about dependable assigning support in the Denver metro area.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact-us/">Request officials</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+""")
+
+page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
+     "How to become a youth sports referee, umpire, or official in Colorado: age, pay, training, certification paths, and how to apply with Mile High Officials (free to join).",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Guide</p>
+        <h1>How to become a referee or sports official in Colorado.</h1>
+        <p class="lead">Youth sports across the country need more officials, and Colorado is no exception. This guide explains how to get started as a referee, umpire, or sports official in the Denver metro area, what to expect, and how Mile High Officials helps new officials get on the field.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Apply to become an official</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The short answer.</h2>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>Pick your sport.</strong> MHO needs officials for basketball and wrestling (winter); football, soccer, and volleyball (fall); and baseball, soccer, and youth flag football (spring).</li>
+            <li><strong>Check the age requirement.</strong> You must be at least 14 years old to officiate high school games with MHO.</li>
+            <li><strong>Apply.</strong> There is no fee to join Mile High Officials as an official. <a href="/apply/">Apply online</a>.</li>
+            <li><strong>Train with mentors.</strong> MHO teaches rules, mechanics, positioning, and game management with guidance from experienced officials.</li>
+            <li><strong>Work games.</strong> MHO officials are paid """ + PAY + """ for the games they work across the Denver metro area.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Certification paths</p>
+          <h2>Youth, club, and high school officiating.</h2>
+          <p>Different levels of sports in Colorado have different organizations behind them. Knowing which is which makes it easier to plan your path.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth and amateur games with MHO", "text": "Apply with Mile High Officials, get trained and mentored, and work youth and amateur games in the Denver metro area. No fee to join."},
+            {"title": "High school sports (CHSAA)", "text": "High school sports in Colorado are sanctioned by the Colorado High School Activities Association (CHSAA), which has its own process for registering officials. See <a href=\"https://chsaanow.com\" rel=\"noopener\">chsaanow.com</a>."},
+            {"title": "Club soccer", "text": "Colorado Soccer Association offers referee education for soccer. See <a href=\"https://www.coloradosoccer.org/become-a-referee\" rel=\"noopener\">Colorado Soccer’s referee page</a>."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What it takes</p>
+          <h2>Skills that make a great official.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "Know the rules", "text": "Study the rules of your sport and keep learning every season."},
+            {"num": "02", "title": "Communicate calmly", "text": "Clear, confident communication with coaches, players, and partners keeps games under control."},
+            {"num": "03", "title": "Be reliable", "text": "Arrive early, be prepared, and treat every assignment professionally."},
+        ], "cards cards-3") + """
+        <p style="margin-top:1.25rem">Explore officiating by sport: """ + ", ".join(sport_link(x) for x in ["youth-basketball", "youth-soccer", "youth-wrestling", "youth-football", "youth-baseball", "youth-volleyball", "youth-flag-football"]) + """.</p>
+      </div>
+    </section>
+""" + howto_section(alt=True) + faq_section("/become-a-referee-colorado/", alt=False) + """
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Ready to start officiating?</h2>
+        <p>Join Mile High Officials. No fee to join, real training, and games across the Denver metro area.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Apply now</a>
+          <a class="btn btn-secondary" href="/contact-us/">Request more info</a>
+        </div>
+      </div>
+    </section>
+""")
+
+page("/locations/", "Denver Metro Locations",
+     "Mile High Officials recruits and assigns youth sports officials across the Denver metro: Denver, Aurora, Lakewood, Thornton, Arvada, Westminster, and Centennial.",
+     "/locations/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Service area</p>
+        <h1>Sports officials across the Denver metro area.</h1>
+        <p class="lead">Mile High Officials, based in Erie, Colorado, recruits, trains, and assigns referees and umpires for youth and amateur sports throughout the Denver metro area. Choose a city to learn about officiating there.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Become an official</a>
+          <a class="btn btn-secondary" href="/hire-officials/">Hire officials</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        """ + cards_html([{"title": f'<a href="/locations/{c["slug"]}/">{c["name"]}</a>', "text": c["intro"]} for c in CITIES], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section(alt=True) + """
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Officials and organizations across the metro.</h2>
+        <p>Whether you want to officiate or need officials, Mile High Officials is ready to help.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Apply now</a>
+          <a class="btn btn-secondary" href="/hire-officials/">Hire officials</a>
+        </div>
+      </div>
+    </section>
+""")
+
+for c in CITIES:
+    path = f"/locations/{c['slug']}/"
+    page(path, f"Sports Officials in {c['name']}",
+         f"Become a youth sports referee or umpire in {c['name']}, Colorado, or hire officials for your league. Mile High Officials pays {PAY} and it is free to join.",
+         "/locations/",
+f"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Denver metro · {c['name']}</p>
+        <h1>Youth sports officials in {c['name']}, Colorado.</h1>
+        <p class="lead">{c['intro']} Mile High Officials recruits, trains, and assigns referees and umpires for youth and amateur sports across the Denver metro area, and {c['name']} officials are part of that team.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Become an official</a>
+          <a class="btn btn-secondary" href="/hire-officials/">Hire officials</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Youth sports in {c['name']}.</h2>
+          <p>{c['name']} is in {c['county']}. Local school sports run through {c['schools']}, and community recreation is offered by {c['rec']}. {c['local']} Main routes to games include {c['roads']}.</p>
+          <p class="form-note">Local organizations are listed for context only; they are not MHO partners unless stated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For officials</p>
+          <h2>Officiate in {c['name']} and across the metro.</h2>
+          <p>MHO officials are paid {PAY}, must be at least 14 to work high school games, and pay no fee to join. See the <a href="/youth-sports-officials/">sports MHO officiates</a> or read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For leagues and schools</p>
+          <h2>Need officials in {c['name']}?</h2>
+          <p>Mile High Officials provides assigning support with Arbiter Sports scheduling, site supervisors, and constant communication. <a href="/hire-officials/">Learn how to hire officials</a> or <a href="/contact-us/">contact us</a>.</p>
+          <p>Nearby: {city_card_links(c['nearby'])}. See all <a href="/locations/">Denver metro locations</a>.</p>
+        </div>
+      </div>
+    </section>
+""" + faq_section(path, f"Officiating in {c['name']}: FAQ") + f"""
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Start officiating in {c['name']}.</h2>
+        <p>MHO contacts applicants within 2–3 business days.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/">Apply now</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+""")
+
 # ----- sitemap.xml, robots.txt, llms.txt (generated; do not hand-edit) -----
 import datetime
 LASTMOD = datetime.date.today().isoformat()
@@ -1572,7 +2024,8 @@ Sitemap: {SITE}/sitemap.xml
 
 def _llms_line(path, t, d):
     return f"- [{t.split(' | ')[0]}]({SITE}{path}): {d}"
-_main = [x for x in INDEXABLE if not x[0].startswith("/youth-sports-officials/youth-") and x[0] != "/privacy-policy/"]
+_main = [x for x in INDEXABLE if not x[0].startswith("/youth-sports-officials/youth-") and not x[0].startswith("/locations/") and x[0] != "/privacy-policy/"]
+_locs = [x for x in INDEXABLE if x[0].startswith("/locations/")]
 _sports = [x for x in INDEXABLE if x[0].startswith("/youth-sports-officials/youth-")]
 _other = [x for x in INDEXABLE if x[0] == "/privacy-policy/"]
 llms = f"""# Mile High Officials
@@ -1580,17 +2033,20 @@ llms = f"""# Mile High Officials
 > Mile High Officials Inc (MHO) is a Colorado 501(c)(3) nonprofit (EIN 45-5183098), founded in 2008 and based in Erie, Colorado. MHO recruits, trains, mentors, and assigns sports officials (referees and umpires) for youth and amateur sports across Colorado. There is no fee to join MHO as an official.
 
 Key facts:
-- Sports: basketball and wrestling (winter); football, soccer, and volleyball (fall); baseball, soccer, and youth flag football (spring). MHO does not assign softball.
+- Sports: basketball and wrestling (winter); football, soccer, and volleyball (fall); baseball, soccer, and youth flag football (spring).
 - Who it serves: new and experienced officials who want to referee or umpire in Colorado, and leagues, schools, and tournaments that need officials and assigning services.
 - How to become an official: apply online at {SITE}/apply/
 - Contact: 720-432-0354, admin@milehighofficials.com
-- Service area: Colorado.
+- Service area: Denver metro area, Colorado.\n- Pay: officials are paid $25 to $60 per game. Minimum age: 14 for high school games.
 
 ## Main pages
 """ + "\n".join(_llms_line(*x) for x in _main) + """
 
 ## Sports officiating pages
 """ + "\n".join(_llms_line(*x) for x in _sports) + """
+
+## Denver metro locations
+""" + "\n".join(_llms_line(*x) for x in _locs) + """
 
 ## Optional
 """ + "\n".join(_llms_line(*x) for x in _other) + "\n"
