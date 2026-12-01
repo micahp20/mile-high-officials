@@ -59,6 +59,21 @@
       "source": "/youth-sports-referee/",
       "destination": "/youth-sports-officials",
       "permanent": true
+    },
+    {
+      "source": "/youth-sports-referee/youth-baseball-umpire",
+      "destination": "/youth-sports-officials/youth-baseball/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-referee/football",
+      "destination": "/youth-sports-officials/youth-football/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-referee/:path+",
+      "destination": "/youth-sports-officials/",
+      "permanent": true
     }
   ]
 }
