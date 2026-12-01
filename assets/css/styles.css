@@ -51,6 +51,7 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; }
 a { color: inherit; }
 
 h1, h2, h3, h4 {
