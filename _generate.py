@@ -57,7 +57,8 @@ ORG = {
     "taxID": "45-5183098",
     "nonprofitStatus": "Nonprofit501c3",
     "foundingDate": "2008",
-    "areaServed": {"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"},
+    "areaServed": [{"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"},
+                   {"@type": "City", "name": "Boulder, Colorado"}, {"@type": "City", "name": "Longmont, Colorado"}],
     "address": {"@type": "PostalAddress", "addressLocality": "Erie", "addressRegion": "CO", "addressCountry": "US"},
     "description": "Mile High Officials Inc is a Colorado 501(c)(3) nonprofit, founded in 2008, that recruits, trains, mentors, and assigns sports officials for youth and amateur sports. There is no fee to join as an official.",
     "sport": ["Basketball", "Soccer", "Wrestling", "American football", "Flag football", "Baseball", "Volleyball"],
@@ -249,7 +250,7 @@ def page(path, title, description, active, content, extra_head=""):
         <div class="footer-brand">
           <picture><source srcset="/assets/img/logo-mark-128.webp" type="image/webp"><img src="/assets/img/logo-mark-128.png" width="64" height="64" alt="Mile High Officials logo" loading="lazy"></picture>
           <h2>Mile High Officials</h2>
-          <p>Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado, including football, soccer, volleyball, basketball, wrestling, baseball, and flag football.</p>
+          <p>Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area in Colorado, including football, soccer, volleyball, basketball, wrestling, baseball, and flag football.</p>
           <p class="footer-legal">501(c)(3) nonprofit · EIN 45-5183098</p>
         </div>
         <div class="footer-col">
@@ -355,7 +356,8 @@ def sport_hero_actions(apply_label, sport=None):
 # Verified facts only (Micah, Dec 1 2026): service area = Denver metro area; officials paid $25-$60 per game;
 # minimum age 14 for high school games. Do NOT state a training schedule. No client names (none on site).
 PAY = "$25 to $60 per game"
-DENVER_METRO = {"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"}
+DENVER_METRO = [{"@type": "AdministrativeArea", "name": "Denver metropolitan area, Colorado"},
+                {"@type": "City", "name": "Boulder, Colorado"}, {"@type": "City", "name": "Longmont, Colorado"}]
 PAGE_FAQS = {}   # path -> [(question, answer_html)]; rendered visibly AND as FAQPage JSON-LD
 
 def faq_section(path, heading="Frequently asked questions", alt=True):
@@ -507,6 +509,18 @@ CITIES = [
          schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
          local="Centennial officials are close to south-metro games and can reach Aurora and Lakewood easily.",
          nearby=["aurora", "lakewood", "denver"]),
+    dict(slug="boulder", roads="US-36 (the Denver-Boulder Turnpike), Highway 119, and Highway 93", name="Boulder", county="Boulder County",
+         intro="Boulder sits at the base of the Flatirons in Boulder County, connected to Denver by the US-36 corridor.",
+         schools="Boulder Valley School District, whose middle schools run interscholastic seasons in sports including basketball, flag football, volleyball, soccer, and wrestling",
+         rec="City of Boulder Parks &amp; Recreation, which contracts with outside organizations for non-competitive, skills-based youth sports at its recreation centers and parks",
+         local="Officials based in Boulder are a short drive from Longmont and the US-36 cities of Westminster and Broomfield.",
+         nearby=["longmont", "westminster", "arvada"]),
+    dict(slug="longmont", roads="Highway 119 (the Diagonal) to Boulder, US-287, and Highway 66 toward I-25", name="Longmont", county="Boulder County (with part of the city extending into Weld County)",
+         intro="Longmont is the largest city in the St. Vrain Valley, northeast of Boulder.",
+         schools="St. Vrain Valley Schools",
+         rec="Longmont Recreation Services, which runs a winter youth basketball league for grades 3–12, fall and spring youth volleyball for grades 3–8, and a middle school soccer league with participating St. Vrain Valley schools",
+         local="That mix of recreation leagues and school sports makes Longmont a busy place for basketball, volleyball, and soccer officials.",
+         nearby=["boulder", "westminster", "thornton"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 for _c in CITIES:
@@ -527,14 +541,14 @@ SEO_TITLES.update({
 # ----- Pages -----
 
 page("/", "Home",
-     "Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado.",
+     "Mile High Officials Inc is a 501(c)(3) nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area, Colorado.",
      "/",
 """    <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">501(c)(3) nonprofit · Colorado</p>
           <h1>Growing the next generation of sports officials.</h1>
-          <p class="lead">Mile High Officials Inc is a nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado. Our mission is to grow and develop the next generation of officials so youth games are safe and well run.</p>
+          <p class="lead">Mile High Officials Inc is a nonprofit that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area in Colorado. Our mission is to grow and develop the next generation of officials so youth games are safe and well run.</p>
           <div class="actions">
             <a class="btn btn-primary" href="tel:7204320354">Call 720-432-0354</a>
             <a class="btn btn-secondary" href="/apply/">Become an official</a>
@@ -569,7 +583,7 @@ page("/", "Home",
           <h2>A reputation built on consistency and preparation.</h2>
         </div>
         <div class="stats">
-          <div class="stat"><strong>Since 2008</strong><p>Serving Colorado with a focus on consistency, communication, and professionalism.</p></div>
+          <div class="stat"><strong>Since 2008</strong><p>Serving the Denver metro area with a focus on consistency, communication, and professionalism.</p></div>
           <div class="stat"><strong>250+ officials</strong><p>Supported by a deep network of qualified officials working high school and collegiate levels.</p></div>
           <div class="stat"><strong>Game ready</strong><p>Training, standards, site supervision, and assignment support built to prepare officials for each game.</p></div>
         </div>
@@ -638,7 +652,7 @@ page("/", "Home",
     <section class="cta-band">
       <div class="wrap">
         <h2>Youth sports need more strong officials.</h2>
-        <p>Become an official, or support the training and mentorship that prepare new officials for youth games across Colorado.</p>
+        <p>Become an official, or support the training and mentorship that prepare new officials for youth games across the Denver metro area.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/apply/">Become an official</a>
           <a class="btn btn-secondary" href="/donate/">Support the mission</a>
@@ -648,13 +662,13 @@ page("/", "Home",
 """, extra_head='<link rel="preload" as="image" href="/assets/img/hero-court.svg" type="image/svg+xml" fetchpriority="high">')
 
 page("/about-us/", "About Us",
-     "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado.",
+     "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area.",
      "/about-us/",
 """    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">About Mile High Officials</p>
         <h1>Built for the game. Driven by standards.</h1>
-        <p class="lead">Mile High Officials Inc is a 501(c)(3) nonprofit organization that recruits, trains, mentors, and assigns sports officials for youth and amateur sports in Colorado. Our mission is to grow and develop the next generation of sports officials so youth games are safe and well run.</p>
+        <p class="lead">Mile High Officials Inc is a 501(c)(3) nonprofit organization that recruits, trains, mentors, and assigns sports officials for youth and amateur sports across the Denver metro area in Colorado. Our mission is to grow and develop the next generation of sports officials so youth games are safe and well run.</p>
         <p class="lead">This is not just about filling games. It is about building a reliable, professional, and organized sports environment where leagues, tournaments, athletes, and families can trust the people on the floor.</p>
         <div class="actions">
           <a class="btn btn-primary" href="tel:7204320354">Call 720-432-0354</a>
@@ -673,7 +687,7 @@ page("/about-us/", "About Us",
           <p>Program and assigning fees and charitable gifts support our mission of recruiting, training, and mentoring new sports officials. Donations are tax-deductible to the extent allowed by law. <a href="/donate/">Ways to give</a>.</p>
         </article>
         <div class="stats" style="margin-top:1.5rem">
-          <div class="stat"><strong>Since 2008</strong><p>Serving Colorado with a focus on consistency, preparation, and reputation.</p></div>
+          <div class="stat"><strong>Since 2008</strong><p>Serving the Denver metro area with a focus on consistency, preparation, and reputation.</p></div>
           <div class="stat"><strong>250+ officials</strong><p>A large staff of highly qualified officials working high school and collegiate levels.</p></div>
           <div class="stat"><strong>$3M coverage</strong><p>Insurance protection covering contracted officials, staff members, and assigned groups.</p></div>
         </div>
@@ -1218,7 +1232,7 @@ SPORT_PAGES = {
         h1="Become a youth volleyball official in Colorado.",
         desc="Become a youth volleyball official in Colorado. Mile High Officials is recruiting volleyball referees for the fall season. Get trained and mentored.",
         leads=[
-            "Mile High Officials is recruiting youth volleyball officials, new volleyball referees, and experienced sports officials across Colorado who want to stay close to the game. Volleyball is a fall sport for MHO, and officials are paid for the games they work.",
+            "Mile High Officials is recruiting youth volleyball officials, new volleyball referees, and experienced sports officials across the Denver metro area who want to stay close to the game. Volleyball is a fall sport for MHO, and officials are paid for the games they work.",
             "We help youth volleyball officials learn rules, positioning, signals, and match management so they step onto the court prepared and ready to run every set the right way.",
         ],
         cta=("Apply to officiate volleyball", "mailto:admin@milehighofficials.com?subject=Youth%20Volleyball%20Official%20Interest"),
@@ -1911,7 +1925,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
 """)
 
 page("/locations/", "Denver Metro Locations",
-     "Mile High Officials recruits and assigns youth sports officials across the Denver metro: Denver, Aurora, Lakewood, Thornton, Arvada, Westminster, and Centennial.",
+     "Mile High Officials recruits and assigns youth sports officials across the Denver metro area, from Denver, Aurora, and Lakewood to Boulder and Longmont.",
      "/locations/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -2030,7 +2044,7 @@ _sports = [x for x in INDEXABLE if x[0].startswith("/youth-sports-officials/yout
 _other = [x for x in INDEXABLE if x[0] == "/privacy-policy/"]
 llms = f"""# Mile High Officials
 
-> Mile High Officials Inc (MHO) is a Colorado 501(c)(3) nonprofit (EIN 45-5183098), founded in 2008 and based in Erie, Colorado. MHO recruits, trains, mentors, and assigns sports officials (referees and umpires) for youth and amateur sports across Colorado. There is no fee to join MHO as an official.
+> Mile High Officials Inc (MHO) is a Colorado 501(c)(3) nonprofit (EIN 45-5183098), founded in 2008 and based in Erie, Colorado. MHO recruits, trains, mentors, and assigns sports officials (referees and umpires) for youth and amateur sports across the Denver metro area, including Boulder and Longmont. There is no fee to join MHO as an official.
 
 Key facts:
 - Sports: basketball and wrestling (winter); football, soccer, and volleyball (fall); baseball, soccer, and youth flag football (spring).
