@@ -11,7 +11,8 @@
   --line: #ddd8ce;
   --line-strong: #c6c0b4;
   --orange: #d4690f;
-  --orange-dark: #b4550c;
+  --orange-dark: #a24c0a;
+  --orange-btn: #ba590b;
   --orange-soft: #f8e4cc;
   --footer: #141210;
   --footer-muted: #a39e95;
@@ -154,7 +155,7 @@ ul { margin: 0; padding: 0; }
 
 .nav-cta {
   margin-left: 0.4rem;
-  background: var(--orange) !important;
+  background: var(--orange-btn) !important;
   color: #fff !important;
   font-weight: 600 !important;
   padding: 0.55rem 0.95rem !important;
@@ -249,7 +250,7 @@ ul { margin: 0; padding: 0; }
   border: 1px solid transparent;
   cursor: pointer;
 }
-.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary { background: var(--orange-btn); color: #fff; }
 .btn-primary:hover { background: var(--orange-dark); }
 .btn-secondary {
   background: transparent;
@@ -612,7 +613,7 @@ ul { margin: 0; padding: 0; }
   gap: 1rem;
   flex-wrap: wrap;
   padding-top: 1.15rem;
-  color: #7f7a73;
+  color: #8f8a83;
   font-size: 0.85rem;
 }
 @media (max-width: 800px) {
@@ -697,6 +698,7 @@ ul { margin: 0; padding: 0; }
   --line-strong: #534d46;
   --orange: #e8943a;
   --orange-dark: #f0a85a;
+  --orange-btn: #e8943a;
   --orange-soft: #3a2a18;
   --footer: #0f0d0c;
   --footer-muted: #a39e95;
@@ -723,6 +725,8 @@ ul { margin: 0; padding: 0; }
     --line-strong: #534d46;
     --orange: #e8943a;
     --orange-dark: #f0a85a;
+    --orange-btn: #e8943a;
+  --orange-btn: #e8943a;
     --orange-soft: #3a2a18;
     --footer: #0f0d0c;
     --footer-muted: #a39e95;
