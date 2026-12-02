@@ -83,6 +83,7 @@ SEO_TITLES = {
     "/youth-sports-officials/youth-flag-football/": "Flag Football Referees in Colorado | Mile High Officials",
     "/contact-us/": "Contact Mile High Officials | Colorado Sports Officials",
     "/apply/": "Apply to Become a Referee in Colorado | Mile High Officials",
+    "/privacy-policy/": "Privacy Policy | Mile High Officials, Colorado Nonprofit",
 }
 
 # Service nodes for sport pages (MHO assigns officials to leagues, schools and tournaments; see related_section text).
@@ -94,6 +95,7 @@ SPORT_SERVICE = {
 }
 
 INDEXABLE = []  # filled by page(); used to write sitemap.xml and llms.txt
+ALL_PATHS = []  # every generated page path; used for no-slash -> slash 308s in vercel.json
 
 def head_seo(path, full_title, description, crumb_name=None):
     """Canonical, og:url and JSON-LD for every indexable page."""
@@ -288,6 +290,7 @@ def page(path, title, description, active, content, extra_head=""):
 </body>
 </html>
 """
+    ALL_PATHS.append(path)
     dest = ROOT / path.lstrip("/")
     if path.endswith("/"):
         dest = dest / "index.html"
@@ -467,7 +470,9 @@ PAGE_FAQS["/hire-officials/"] = [
 
 PAGE_FAQS["/become-a-referee-colorado/"] = [
     ("Do I need to be certified to start officiating youth sports?", "Not to apply with MHO. Mile High Officials trains and mentors new officials. High school sports in Colorado are sanctioned by CHSAA, which has its own registration process for officials."),
-    COMMON_AGE_Q, COMMON_PAY_Q, COMMON_FEE_Q,
+    COMMON_AGE_Q,
+    ("Can teenagers become referees?", "Yes. Teens who are at least 14 can officiate high school games with Mile High Officials, with the same training and mentorship as adult officials. Officials are paid for the games they work, and there is no fee to join."),
+    COMMON_PAY_Q, COMMON_FEE_Q,
     ("Which sports can I officiate with MHO?", "Basketball and wrestling in winter; football, soccer, and volleyball in fall; baseball, soccer, and youth flag football in spring."),
 ]
 
@@ -503,12 +508,12 @@ CITIES = [
          intro="Westminster straddles Adams and Jefferson counties along the US-36 corridor in the north metro.",
          schools="Westminster Public Schools, Adams 12 Five Star Schools, and Jeffco Public Schools", rec="the City of Westminster and Hyland Hills Park &amp; Recreation District (which serves part of Westminster)",
          local="Westminster’s central north-metro location puts Thornton, Arvada, and Denver within a short drive.",
-         nearby=["thornton", "arvada", "boulder"]),
+         nearby=["thornton", "broomfield", "boulder"]),
     dict(slug="centennial", roads="I-25, Arapahoe Road, and Parker Road", name="Centennial", county="Arapahoe County",
          intro="Centennial is a south-metro city between Littleton, Aurora, and the Denver Tech Center.",
          schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
          local="Centennial officials are close to south-metro games and can reach Aurora and Lakewood easily.",
-         nearby=["aurora", "lakewood", "denver"]),
+         nearby=["aurora", "highlands-ranch", "denver"]),
     dict(slug="boulder", roads="US-36 (the Denver-Boulder Turnpike), Highway 119, and Highway 93", name="Boulder", county="Boulder County",
          intro="Boulder sits at the base of the Flatirons in Boulder County, connected to Denver by the US-36 corridor.",
          schools="Boulder Valley School District, whose middle schools run interscholastic seasons in sports including basketball, flag football, volleyball, soccer, and wrestling",
@@ -520,7 +525,27 @@ CITIES = [
          schools="St. Vrain Valley Schools",
          rec="Longmont Recreation Services, which runs a winter youth basketball league for grades 3–12, fall and spring youth volleyball for grades 3–8, and a middle school soccer league with participating St. Vrain Valley schools",
          local="That mix of recreation leagues and school sports makes Longmont a busy place for basketball, volleyball, and soccer officials.",
-         nearby=["boulder", "westminster", "thornton"]),
+         nearby=["boulder", "erie", "westminster"]),
+    # Batch 2 (Dec 2 2026): checked on erieco.gov (Youth Sports, Schools, Community Profile), broomfield.org (Schools,
+    # Youth Athletics, Fall 2025 program guide), highlandsranch.org (About, Youth Sports) and dcsdk12.org (Athletics).
+    dict(slug="erie", roads="Highway 7, Highway 52, US-287 on the west, and I-25 just to the east", name="Erie", county="Boulder and Weld counties",
+         intro="Erie is a growing town just west of I-25 in the northern Denver metro, and it is where Mile High Officials is based.",
+         schools="St. Vrain Valley Schools, including Erie High School and Erie Middle School, with Boulder Valley School District’s Meadowlark PreK-8 also in town",
+         rec="Erie Parks &amp; Recreation, whose recreational leagues include youth basketball for ages 4–12 (the 3rd–6th grade season runs mid-January to early March), youth flag football in spring and fall, soccer, volleyball for ages 8–12, and baseball",
+         local="As MHO’s hometown, Erie is a natural starting point for officials, with Longmont, Boulder, Broomfield, and Thornton all within a short drive.",
+         nearby=["longmont", "broomfield", "boulder"]),
+    dict(slug="broomfield", roads="US-36, the Northwest Parkway, US-287, and I-25 on its east side", name="Broomfield", county="the City and County of Broomfield, which became Colorado’s newest county in 2001",
+         intro="Broomfield sits on the US-36 corridor between Denver and Boulder and is its own consolidated city and county.",
+         schools="six public school districts, according to the City and County of Broomfield: Adams 12 Five Star Schools, Boulder Valley, Jeffco, St. Vrain Valley, Brighton, and Fort Lupton",
+         rec="Broomfield Recreation, whose youth basketball program for grades 3–8 plays Saturday games in January and February with volunteer coaches and youth officials, and whose fall youth volleyball serves grades 2–8",
+         local="With US-36 and the Northwest Parkway, Broomfield officials can reach games in Westminster, Boulder, Erie, and Thornton quickly.",
+         nearby=["westminster", "erie", "boulder"]),
+    dict(slug="highlands-ranch", roads="C-470, Santa Fe Drive (US-85), and University Boulevard", name="Highlands Ranch", county="Douglas County, about 12 miles south of Denver",
+         intro="Highlands Ranch is a master-planned community of about 103,000 people in Douglas County, founded in 1981.",
+         schools="Douglas County School District, whose high schools are CHSAA members; Canvas Credit Union Stadium at Highlands Ranch is the home stadium for several of them, including Highlands Ranch, Mountain Vista, and ThunderRidge",
+         rec="the Highlands Ranch Metro District, which runs recreation-level youth sports such as baseball and flag football with volunteer coaches, and the Highlands Ranch Community Association, which operates the recreation centers",
+         local="Highlands Ranch borders Littleton and Centennial, so officials here are well placed for south-metro games.",
+         nearby=["centennial", "lakewood", "denver"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 for _c in CITIES:
@@ -531,6 +556,8 @@ for _c in CITIES:
     ]
 
 LOCATIONS_TITLES = {f"/locations/{c['slug']}/": f"Sports Officials in {c['name']}, CO | Mile High Officials" for c in CITIES}
+LOCATIONS_TITLES["/locations/erie/"] = "Youth Sports Officials in Erie, CO | Mile High Officials"
+LOCATIONS_TITLES["/locations/highlands-ranch/"] = "Sports Officials in Highlands Ranch | Mile High Officials"
 SEO_TITLES.update(LOCATIONS_TITLES)
 SEO_TITLES.update({
     "/hire-officials/": "Hire Referees in the Denver Metro Area | Mile High Officials",
@@ -645,6 +672,20 @@ page("/", "Home",
           <div class="step"><div class="step-num">Step 1</div><h3>Reach out</h3><p>Call or submit an inquiry so MHO can learn your background, availability, and sports experience.</p></div>
           <div class="step"><div class="step-num">Step 2</div><h3>Get guided</h3><p>Receive direction on expectations, training, assignments, and what it takes to work games the MHO way.</p></div>
           <div class="step"><div class="step-num">Step 3</div><h3>Take the floor</h3><p>Start building confidence and game presence while serving youth sports in your community.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For leagues, schools, and tournaments</p>
+          <h2>Need officials for your games?</h2>
+          <p>Mile High Officials provides sports officiating services and assigning support across the Denver metro area for football, soccer, volleyball, basketball, wrestling, baseball, and flag football. Schedules run through Arbiter Sports, site supervisors support game days, and MHO carries $3M in insurance coverage.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/hire-officials/">Hire officials</a>
+          <a class="btn btn-secondary" href="/locations/">See our service area</a>
         </div>
       </div>
     </section>
@@ -1960,7 +2001,7 @@ page("/locations/", "Denver Metro Locations",
 for c in CITIES:
     path = f"/locations/{c['slug']}/"
     page(path, f"Sports Officials in {c['name']}",
-         f"Become a youth sports referee or umpire in {c['name']}, Colorado, or hire officials for your league. Mile High Officials pays {PAY} and it is free to join.",
+         f"Become a youth sports referee or umpire in {c['name']}, CO, or hire officials for your league. MHO pays {PAY} and is free to join.",
          "/locations/",
 f"""    <section class="page-hero">
       <div class="wrap">
@@ -2026,6 +2067,24 @@ for path, _t, _d in INDEXABLE:
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
 print("wrote sitemap.xml", len(INDEXABLE), "urls")
+
+# vercel.json redirects (generated): legacy Wix URLs + every page's no-slash URL -> canonical slash URL (308).
+# Exact paths only, so /api/* (POST /api/apply) is never redirected.
+import json as _json
+_vc = _json.loads((ROOT / "vercel.json").read_text())
+_legacy = [("/home", "/"), ("/home/", "/"), ("/donate_1", "/donate/"), ("/donate_1/", "/donate/"),
+           ("/contact-us_1", "/contact-us/"), ("/contact-us_1/", "/contact-us/"),
+           ("/youth-sports-referee", "/youth-sports-officials/"), ("/youth-sports-referee/", "/youth-sports-officials/"),
+           ("/youth-sports-referee/youth-baseball-umpire", "/youth-sports-officials/youth-baseball/"),
+           ("/youth-sports-referee/youth-baseball-umpire/", "/youth-sports-officials/youth-baseball/"),
+           ("/youth-sports-referee/football", "/youth-sports-officials/youth-football/"),
+           ("/youth-sports-referee/football/", "/youth-sports-officials/youth-football/"),
+           ("/youth-sports-referee/:path+/", "/youth-sports-officials/"),
+           ("/youth-sports-referee/:path+", "/youth-sports-officials/")]
+_slash = [(p.rstrip("/"), p) for p in ALL_PATHS if p.endswith("/") and p != "/"]
+_vc["redirects"] = [{"source": a, "destination": b, "permanent": True} for a, b in _legacy + _slash]
+(ROOT / "vercel.json").write_text(_json.dumps(_vc, indent=2) + "\n")
+print("wrote vercel.json", len(_vc["redirects"]), "redirects")
 
 (ROOT / "robots.txt").write_text(f"""User-agent: *
 Allow: /

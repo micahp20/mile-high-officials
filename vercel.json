@@ -32,36 +32,41 @@
     },
     {
       "source": "/donate_1",
-      "destination": "/donate",
+      "destination": "/donate/",
       "permanent": true
     },
     {
       "source": "/donate_1/",
-      "destination": "/donate",
+      "destination": "/donate/",
       "permanent": true
     },
     {
       "source": "/contact-us_1",
-      "destination": "/contact-us",
+      "destination": "/contact-us/",
       "permanent": true
     },
     {
       "source": "/contact-us_1/",
-      "destination": "/contact-us",
+      "destination": "/contact-us/",
       "permanent": true
     },
     {
       "source": "/youth-sports-referee",
-      "destination": "/youth-sports-officials",
+      "destination": "/youth-sports-officials/",
       "permanent": true
     },
     {
       "source": "/youth-sports-referee/",
-      "destination": "/youth-sports-officials",
+      "destination": "/youth-sports-officials/",
       "permanent": true
     },
     {
       "source": "/youth-sports-referee/youth-baseball-umpire",
+      "destination": "/youth-sports-officials/youth-baseball/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-referee/youth-baseball-umpire/",
       "destination": "/youth-sports-officials/youth-baseball/",
       "permanent": true
     },
@@ -71,8 +76,173 @@
       "permanent": true
     },
     {
+      "source": "/youth-sports-referee/football/",
+      "destination": "/youth-sports-officials/youth-football/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-referee/:path+/",
+      "destination": "/youth-sports-officials/",
+      "permanent": true
+    },
+    {
       "source": "/youth-sports-referee/:path+",
       "destination": "/youth-sports-officials/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate/",
+      "permanent": true
+    },
+    {
+      "source": "/board-of-directors",
+      "destination": "/board-of-directors/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials",
+      "destination": "/youth-sports-officials/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-basketball",
+      "destination": "/youth-sports-officials/youth-basketball/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-soccer",
+      "destination": "/youth-sports-officials/youth-soccer/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-wrestling",
+      "destination": "/youth-sports-officials/youth-wrestling/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-football",
+      "destination": "/youth-sports-officials/youth-football/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-baseball",
+      "destination": "/youth-sports-officials/youth-baseball/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-volleyball",
+      "destination": "/youth-sports-officials/youth-volleyball/",
+      "permanent": true
+    },
+    {
+      "source": "/youth-sports-officials/youth-flag-football",
+      "destination": "/youth-sports-officials/youth-flag-football/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/apply",
+      "destination": "/apply/",
+      "permanent": true
+    },
+    {
+      "source": "/apply/thank-you",
+      "destination": "/apply/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/hire-officials",
+      "destination": "/hire-officials/",
+      "permanent": true
+    },
+    {
+      "source": "/become-a-referee-colorado",
+      "destination": "/become-a-referee-colorado/",
+      "permanent": true
+    },
+    {
+      "source": "/locations",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/denver",
+      "destination": "/locations/denver/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/aurora",
+      "destination": "/locations/aurora/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/lakewood",
+      "destination": "/locations/lakewood/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/thornton",
+      "destination": "/locations/thornton/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/arvada",
+      "destination": "/locations/arvada/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/westminster",
+      "destination": "/locations/westminster/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/centennial",
+      "destination": "/locations/centennial/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/boulder",
+      "destination": "/locations/boulder/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/longmont",
+      "destination": "/locations/longmont/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/erie",
+      "destination": "/locations/erie/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/broomfield",
+      "destination": "/locations/broomfield/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/highlands-ranch",
+      "destination": "/locations/highlands-ranch/",
       "permanent": true
     }
   ]
