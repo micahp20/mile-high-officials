@@ -244,6 +244,21 @@
       "source": "/locations/highlands-ranch",
       "destination": "/locations/highlands-ranch/",
       "permanent": true
+    },
+    {
+      "source": "/locations/commerce-city",
+      "destination": "/locations/commerce-city/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/littleton",
+      "destination": "/locations/littleton/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/parker",
+      "destination": "/locations/parker/",
+      "permanent": true
     }
   ]
 }
