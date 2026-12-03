@@ -211,9 +211,13 @@ def page(path, title, description, active, content, extra_head=""):
   <meta name="theme-color" content="#d4690f">
   <meta property="og:title" content="{escape(full_title)}">
   <meta property="og:description" content="{escape(description)}">
-  <meta property="og:image" content="https://www.milehighofficials.com/assets/img/logo-mark-256.png">
+  <meta property="og:image" content="https://www.milehighofficials.com/assets/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mile High Officials: youth sports referees and umpires for the Denver metro area">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.milehighofficials.com/assets/img/og-default.jpg">
 {head_seo(path, full_title, description, title)}  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -488,17 +492,17 @@ CITIES = [
          intro="Aurora is Colorado’s third-largest city and spreads across three counties on the east side of the metro.",
          schools="Aurora Public Schools and Cherry Creek School District", rec="Aurora Parks, Recreation &amp; Open Space",
          local="With neighborhoods from the original city near Denver out past E-470, Aurora offers a lot of games close to home for officials on the east side.",
-         nearby=["denver", "centennial", "thornton"]),
+         nearby=["denver", "commerce-city", "parker"]),
     dict(slug="lakewood", roads="US-6 (6th Avenue), Wadsworth Boulevard, and C-470", name="Lakewood", county="Jefferson County",
          intro="Lakewood is the largest city in Jefferson County, on the west side of the metro at the foot of the foothills.",
          schools="Jeffco Public Schools", rec="Foothills Park &amp; Recreation District (which serves parts of Lakewood) and the City of Lakewood",
          local="Officials in Lakewood are well placed for west-metro games and a short drive from Denver and Arvada.",
-         nearby=["denver", "arvada", "centennial"]),
+         nearby=["denver", "arvada", "littleton"]),
     dict(slug="thornton", roads="I-25 through the city and E-470 on its north side", name="Thornton", county="Adams County",
          intro="Thornton is a large north-metro city in Adams County, served by three public school districts.",
          schools="Adams 12 Five Star Schools, Mapleton Public Schools, and 27J Schools", rec="the City of Thornton and Hyland Hills Park &amp; Recreation District (which serves part of Thornton)",
          local="Thornton is a natural base for officials covering north-metro games in Westminster, Northglenn, and Denver.",
-         nearby=["westminster", "denver", "aurora"]),
+         nearby=["westminster", "commerce-city", "denver"]),
     dict(slug="arvada", roads="Wadsworth Boulevard, I-76, and Highway 93 on the west", name="Arvada", county="Jefferson and Adams counties",
          intro="Arvada sits in the northwest metro between Denver, Westminster, and the foothills.",
          schools="Jeffco Public Schools", rec="Apex Park and Recreation District, which says it supports hundreds of youth sports teams",
@@ -513,7 +517,7 @@ CITIES = [
          intro="Centennial is a south-metro city between Littleton, Aurora, and the Denver Tech Center.",
          schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
          local="Centennial officials are close to south-metro games and can reach Aurora and Lakewood easily.",
-         nearby=["aurora", "highlands-ranch", "denver"]),
+         nearby=["littleton", "highlands-ranch", "aurora"]),
     dict(slug="boulder", roads="US-36 (the Denver-Boulder Turnpike), Highway 119, and Highway 93", name="Boulder", county="Boulder County",
          intro="Boulder sits at the base of the Flatirons in Boulder County, connected to Denver by the US-36 corridor.",
          schools="Boulder Valley School District, whose middle schools run interscholastic seasons in sports including basketball, flag football, volleyball, soccer, and wrestling",
@@ -545,7 +549,28 @@ CITIES = [
          schools="Douglas County School District, whose high schools are CHSAA members; Canvas Credit Union Stadium at Highlands Ranch is the home stadium for several of them, including Highlands Ranch, Mountain Vista, and ThunderRidge",
          rec="the Highlands Ranch Metro District, which runs recreation-level youth sports such as baseball and flag football with volunteer coaches, and the Highlands Ranch Community Association, which operates the recreation centers",
          local="Highlands Ranch borders Littleton and Centennial, so officials here are well placed for south-metro games.",
-         nearby=["centennial", "lakewood", "denver"]),
+         nearby=["centennial", "littleton", "parker"]),
+    # Batch 3 (Dec 3 2026): checked on c3gov.com (Leagues, Schools & Education), littletonco.gov (New to Littleton),
+    # ssprd.org (About Us) + southsuburbansports.com (Youth Basketball), chsaanow.com (Arapahoe, Heritage, Littleton),
+    # parkerrec.com (Youth Sports, Basketball, Volleyball, Gymnasium, Seasonal Sports At-A-Glance) and dcsdk12.org (Parker region).
+    dict(slug="commerce-city", roads="I-76, I-270, US-85, and E-470 on the north side", name="Commerce City", county="Adams County, just northeast of Denver",
+         intro="Commerce City sits just northeast of Denver in Adams County and is home to Dick’s Sporting Goods Park, the Colorado Rapids’ stadium.",
+         schools="two public school districts, according to the city: Adams County School District 14 in the historic southern part of the city (including Adams City High School) and 27J Schools in the fast-growing northern area",
+         rec="Commerce City Parks, Recreation &amp; Golf, whose youth leagues include basketball (grades K–2 in the fall and grades 3–6 from January to March), soccer and volleyball in the spring, fall volleyball, and summer baseball",
+         local="Commerce City’s spot between I-76 and I-270 puts officials minutes from Denver, Thornton, and Aurora games.",
+         nearby=["denver", "thornton", "aurora"]),
+    dict(slug="littleton", roads="Santa Fe Drive (US-85), C-470, and Bowles Avenue", name="Littleton", county="Arapahoe County, where it is the county seat, with small parts of the city in Douglas and Jefferson counties",
+         intro="Littleton is a historic south-metro city along the South Platte River and the county seat of Arapahoe County.",
+         schools="Littleton Public Schools, whose three high schools (Arapahoe, Heritage, and Littleton) are CHSAA members and field a combined boys volleyball team",
+         rec="South Suburban Parks and Recreation District, which serves Littleton and runs youth basketball leagues, including a winter recreational league for grades K–8 from November to February",
+         local="Littleton officials can reach Centennial, Highlands Ranch, and Lakewood games in a short drive.",
+         nearby=["centennial", "highlands-ranch", "lakewood"]),
+    dict(slug="parker", roads="Parker Road (Highway 83), E-470, and Lincoln Avenue", name="Parker", county="Douglas County, southeast of Denver",
+         intro="Parker is a fast-growing town in Douglas County on the southeast edge of the Denver metro.",
+         schools="Douglas County School District, whose Parker-area high schools include Chaparral, Legend, and Ponderosa",
+         rec="Parker Recreation, whose volunteer-coached youth leagues include basketball in winter (roughly January to February), spring, and late fall, volleyball and flag football in spring and fall, and outdoor soccer; the Parker Fieldhouse gym splits into four youth-size courts for basketball and volleyball",
+         local="Parker officials are a short drive from Aurora, Centennial, and Highlands Ranch games.",
+         nearby=["aurora", "centennial", "highlands-ranch"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 for _c in CITIES:
@@ -1834,7 +1859,7 @@ page("/hire-officials/", "Hire Officials",
     <section class="section" style="padding-top:0">
       <div class="wrap">
         <div class="section-head">
-          <h2>What your organization gets.</h2>
+          <h2>Sports officiating services for your organization.</h2>
         </div>
         """ + cards_html([
             {"num": "250+", "title": "Qualified officials", "text": "A large staff of officials, including many who work high school and collegiate levels."},
