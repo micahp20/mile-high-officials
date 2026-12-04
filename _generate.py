@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 from pathlib import Path
 from html import escape
@@ -196,6 +197,24 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-36Q
     gtag('config', 'AW-830189329');
   </script>"""
 
+def fix_heading_order(html):
+    """Card titles that sit between the H1 and the first H2 become H2s (styled the same as card H3s),
+    so headings never skip a level (H1 -> H3). Added Dec 4 2026 (checklist W1-3)."""
+    m = re.search(r"<main.*?</main>", html, re.S)
+    if not m:
+        return html
+    main = m.group(0)
+    i = main.find("</h1>")
+    if i < 0:
+        return html
+    j = main.find("<h2", i)
+    j = len(main) if j < 0 else j
+    span = main[i:j]
+    if "<h3" not in span:
+        return html
+    span = span.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+    return html.replace(main, main[:i] + span + main[j:])
+
 def page(path, title, description, active, content, extra_head=""):
     full_title = SEO_TITLES.get(path) or (HOME_TITLE if title == "Home" else f"{title} | Mile High Officials")
     if not path.endswith(".html") and "noindex" not in extra_head:
@@ -225,7 +244,7 @@ def page(path, title, description, active, content, extra_head=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo3">
 {GTAG}
   {extra_head}
 </head>
@@ -299,7 +318,7 @@ def page(path, title, description, active, content, extra_head=""):
     if path.endswith("/"):
         dest = dest / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(html)
+    dest.write_text(fix_heading_order(html))
     print("wrote", dest.relative_to(ROOT))
 
 def sport_nav(current):
@@ -469,6 +488,7 @@ PAGE_FAQS["/hire-officials/"] = [
     ("What area does MHO serve?", "Mile High Officials assigns officials across the Denver metro area."),
     ("How do schedules and assignments work?", "MHO uses Arbiter Sports, so your schedule and officials’ assignments are visible and accessible 24/7."),
     ("Are MHO officials insured?", "Mile High Officials carries $3M in insurance coverage for contracted officials, staff members, and the groups it assigns for."),
+    ("Can MHO provide officials for high school and school games?", "Yes. Mile High Officials provides officials for schools as well as youth leagues and tournaments, and its staff of 250+ officials includes many who work high school and collegiate levels. Officials must be at least 14 to work high school games."),
     ("How do I request officials?", 'Call 720-432-0354, email admin@milehighofficials.com, or send a message through our <a href="/contact-us/">contact page</a> with your sport, dates, and number of games.'),
 ]
 
@@ -487,7 +507,7 @@ CITIES = [
          intro="Denver is the center of the metro area, with youth and school sports in every season.",
          schools="Denver Public Schools", rec="Denver Parks &amp; Recreation",
          local="Because Denver sits in the middle of the metro, officials based here can reach games in every direction, from Aurora and Lakewood to Thornton and Centennial.",
-         nearby=["aurora", "lakewood", "westminster"]),
+         nearby=["aurora", "lakewood", "englewood", "westminster"]),
     dict(slug="aurora", roads="I-225 through the city and E-470 along its east side", name="Aurora", county="Arapahoe, Adams, and Douglas counties",
          intro="Aurora is Colorado’s third-largest city and spreads across three counties on the east side of the metro.",
          schools="Aurora Public Schools and Cherry Creek School District", rec="Aurora Parks, Recreation &amp; Open Space",
@@ -502,7 +522,7 @@ CITIES = [
          intro="Thornton is a large north-metro city in Adams County, served by three public school districts.",
          schools="Adams 12 Five Star Schools, Mapleton Public Schools, and 27J Schools", rec="the City of Thornton and Hyland Hills Park &amp; Recreation District (which serves part of Thornton)",
          local="Thornton is a natural base for officials covering north-metro games in Westminster, Northglenn, and Denver.",
-         nearby=["westminster", "commerce-city", "denver"]),
+         nearby=["northglenn", "westminster", "commerce-city", "denver"]),
     dict(slug="arvada", roads="Wadsworth Boulevard, I-76, and Highway 93 on the west", name="Arvada", county="Jefferson and Adams counties",
          intro="Arvada sits in the northwest metro between Denver, Westminster, and the foothills.",
          schools="Jeffco Public Schools", rec="Apex Park and Recreation District, which says it supports hundreds of youth sports teams",
@@ -512,7 +532,7 @@ CITIES = [
          intro="Westminster straddles Adams and Jefferson counties along the US-36 corridor in the north metro.",
          schools="Westminster Public Schools, Adams 12 Five Star Schools, and Jeffco Public Schools", rec="the City of Westminster and Hyland Hills Park &amp; Recreation District (which serves part of Westminster)",
          local="Westminster’s central north-metro location puts Thornton, Arvada, and Denver within a short drive.",
-         nearby=["thornton", "broomfield", "boulder"]),
+         nearby=["thornton", "northglenn", "broomfield", "boulder"]),
     dict(slug="centennial", roads="I-25, Arapahoe Road, and Parker Road", name="Centennial", county="Arapahoe County",
          intro="Centennial is a south-metro city between Littleton, Aurora, and the Denver Tech Center.",
          schools="Cherry Creek School District and Littleton Public Schools", rec="South Suburban Park and Recreation District (Centennial west of I-25) and Trails Park and Recreation District (generally east of Parker Road)",
@@ -549,7 +569,7 @@ CITIES = [
          schools="Douglas County School District, whose high schools are CHSAA members; Canvas Credit Union Stadium at Highlands Ranch is the home stadium for several of them, including Highlands Ranch, Mountain Vista, and ThunderRidge",
          rec="the Highlands Ranch Metro District, which runs recreation-level youth sports such as baseball and flag football with volunteer coaches, and the Highlands Ranch Community Association, which operates the recreation centers",
          local="Highlands Ranch borders Littleton and Centennial, so officials here are well placed for south-metro games.",
-         nearby=["centennial", "littleton", "parker"]),
+         nearby=["centennial", "littleton", "parker", "castle-rock"]),
     # Batch 3 (Dec 3 2026): checked on c3gov.com (Leagues, Schools & Education), littletonco.gov (New to Littleton),
     # ssprd.org (About Us) + southsuburbansports.com (Youth Basketball), chsaanow.com (Arapahoe, Heritage, Littleton),
     # parkerrec.com (Youth Sports, Basketball, Volleyball, Gymnasium, Seasonal Sports At-A-Glance) and dcsdk12.org (Parker region).
@@ -564,13 +584,35 @@ CITIES = [
          schools="Littleton Public Schools, whose three high schools (Arapahoe, Heritage, and Littleton) are CHSAA members and field a combined boys volleyball team",
          rec="South Suburban Parks and Recreation District, which serves Littleton and runs youth basketball leagues, including a winter recreational league for grades K–8 from November to February",
          local="Littleton officials can reach Centennial, Highlands Ranch, and Lakewood games in a short drive.",
-         nearby=["centennial", "highlands-ranch", "lakewood"]),
+         nearby=["englewood", "centennial", "highlands-ranch", "castle-rock"]),
     dict(slug="parker", roads="Parker Road (Highway 83), E-470, and Lincoln Avenue", name="Parker", county="Douglas County, southeast of Denver",
          intro="Parker is a fast-growing town in Douglas County on the southeast edge of the Denver metro.",
          schools="Douglas County School District, whose Parker-area high schools include Chaparral, Legend, and Ponderosa",
          rec="Parker Recreation, whose volunteer-coached youth leagues include basketball in winter (roughly January to February), spring, and late fall, volleyball and flag football in spring and fall, and outdoor soccer; the Parker Fieldhouse gym splits into four youth-size courts for basketball and volleyball",
          local="Parker officials are a short drive from Aurora, Centennial, and Highlands Ranch games.",
-         nearby=["aurora", "centennial", "highlands-ranch"]),
+         nearby=["castle-rock", "aurora", "centennial", "highlands-ranch"]),
+    # Batch 4 (Dec 4 2026): checked on englewoodco.gov (Youth Sports, Athletics), pirateyouthsports.com (Current Programs),
+    # nces.ed.gov (Englewood High School), northglenn.org (Sports), teamsideline.com/sites/Northglenn (Junior Nuggets),
+    # adams12.org (About us), crgov.com (Youth Sports), recreation.crgov.com (Basketball K-8), dcsdk12.org (Castle Rock
+    # region) and chsaanow.com (Englewood, Northglenn, Castle View, Douglas County).
+    dict(slug="englewood", roads="US-285 (Hampden Avenue), Santa Fe Drive (US-85), and Broadway", name="Englewood", county="Arapahoe County, directly south of Denver",
+         intro="Englewood is a close-in suburb on Denver’s south edge, with its own school district and two city recreation centers.",
+         schools="Englewood Schools, whose Englewood High School (the Pirates, serving the community since 1913) competes in CHSAA’s Pioneer League",
+         rec="Englewood Parks &amp; Recreation, which runs Intro to Sports classes for ages 5–8 and sport camps from the Englewood and Malley recreation centers; Pirate Youth Sports also runs a K–6 recreational 3v3 basketball league in Englewood elementary-school gyms each winter",
+         local="Englewood’s spot between Denver and Littleton means officials here are only minutes from games in either direction.",
+         nearby=["denver", "littleton", "centennial"]),
+    dict(slug="northglenn", roads="I-25, 120th Avenue, and E-470 to the north, plus the RTD N Line commuter rail", name="Northglenn", county="Adams County, with a small part in Weld County",
+         intro="Northglenn is a north-metro city along I-25, planned in 1959 and incorporated in 1969.",
+         schools="Adams 12 Five Star Schools, whose Northglenn High School (the Norse, the district’s oldest high school) competes in CHSAA’s Rocky Mountain League",
+         rec="the City of Northglenn, whose Junior Nuggets youth basketball leagues (a partnership with the Denver Nuggets) run in winter, spring, and fall for grades 1–8 with Saturday games at the Northglenn Recreation Center or a local school, along with CARA youth volleyball and girls flag football",
+         local="Northglenn sits between Thornton and Westminster, so officials here have a short drive to north-metro games all season.",
+         nearby=["thornton", "westminster", "broomfield"]),
+    dict(slug="castle-rock", roads="I-25, Founders Parkway (Highway 86), and US-85", name="Castle Rock", county="Douglas County, where it is the county seat",
+         intro="Castle Rock is the county seat of Douglas County, on I-25 at the south end of the Denver metro.",
+         schools="Douglas County School District, whose two Castle Rock high school feeders are Castle View and Douglas County High School, both CHSAA members in the Continental League",
+         rec="Town of Castle Rock Parks &amp; Recreation, whose youth basketball league for grades K–8 plays Saturday games at local schools and the recreation center (grades 4–8 add playoffs and a skills competition), with youth flag football, volleyball, and baseball leagues as well",
+         local="Castle Rock officials can reach Parker, Highlands Ranch, and Littleton games up I-25 and Highway 83.",
+         nearby=["parker", "highlands-ranch", "littleton"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 for _c in CITIES:
