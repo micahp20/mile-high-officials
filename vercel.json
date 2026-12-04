@@ -259,6 +259,21 @@
       "source": "/locations/parker",
       "destination": "/locations/parker/",
       "permanent": true
+    },
+    {
+      "source": "/locations/englewood",
+      "destination": "/locations/englewood/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/northglenn",
+      "destination": "/locations/northglenn/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/castle-rock",
+      "destination": "/locations/castle-rock/",
+      "permanent": true
     }
   ]
 }
