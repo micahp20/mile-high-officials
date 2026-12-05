@@ -274,6 +274,26 @@
       "source": "/locations/castle-rock",
       "destination": "/locations/castle-rock/",
       "permanent": true
+    },
+    {
+      "source": "/locations/wheat-ridge",
+      "destination": "/locations/wheat-ridge/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/golden",
+      "destination": "/locations/golden/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/lone-tree",
+      "destination": "/locations/lone-tree/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/brighton",
+      "destination": "/locations/brighton/",
+      "permanent": true
     }
   ]
 }
