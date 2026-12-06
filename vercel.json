@@ -294,6 +294,26 @@
       "source": "/locations/brighton",
       "destination": "/locations/brighton/",
       "permanent": true
+    },
+    {
+      "source": "/locations/louisville",
+      "destination": "/locations/louisville/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/superior",
+      "destination": "/locations/superior/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/greenwood-village",
+      "destination": "/locations/greenwood-village/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/federal-heights",
+      "destination": "/locations/federal-heights/",
+      "permanent": true
     }
   ]
 }
