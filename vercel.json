@@ -314,6 +314,16 @@
       "source": "/locations/federal-heights",
       "destination": "/locations/federal-heights/",
       "permanent": true
+    },
+    {
+      "source": "/locations/lafayette",
+      "destination": "/locations/lafayette/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/castle-pines",
+      "destination": "/locations/castle-pines/",
+      "permanent": true
     }
   ]
 }

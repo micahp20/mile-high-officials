@@ -558,7 +558,7 @@ CITIES = [
          schools="St. Vrain Valley Schools, including Erie High School and Erie Middle School, with Boulder Valley School District’s Meadowlark PreK-8 also in town",
          rec="Erie Parks &amp; Recreation, whose recreational leagues include youth basketball for ages 4–12 (the 3rd–6th grade season runs mid-January to early March), youth flag football in spring and fall, soccer, volleyball for ages 8–12, and baseball",
          local="As MHO’s hometown, Erie is a natural starting point for officials, with Longmont, Boulder, Broomfield, and Thornton all within a short drive.",
-         nearby=["longmont", "broomfield", "boulder", "louisville"]),
+         nearby=["longmont", "broomfield", "boulder", "louisville", "lafayette"]),
     dict(slug="broomfield", roads="US-36, the Northwest Parkway, US-287, and I-25 on its east side", name="Broomfield", county="the City and County of Broomfield, which became Colorado’s newest county in 2001",
          intro="Broomfield sits on the US-36 corridor between Denver and Boulder and is its own consolidated city and county.",
          schools="six public school districts, according to the City and County of Broomfield: Adams 12 Five Star Schools, Boulder Valley, Jeffco, St. Vrain Valley, Brighton, and Fort Lupton",
@@ -570,7 +570,7 @@ CITIES = [
          schools="Douglas County School District, whose high schools are CHSAA members; Canvas Credit Union Stadium at Highlands Ranch is the home stadium for several of them, including Highlands Ranch, Mountain Vista, and ThunderRidge",
          rec="the Highlands Ranch Metro District, which runs recreation-level youth sports such as baseball and flag football with volunteer coaches, and the Highlands Ranch Community Association, which operates the recreation centers",
          local="Highlands Ranch borders Littleton and Centennial, so officials here are well placed for south-metro games.",
-         nearby=["centennial", "littleton", "parker", "castle-rock", "lone-tree"]),
+         nearby=["centennial", "littleton", "parker", "castle-rock", "lone-tree", "castle-pines"]),
     # Batch 3 (Dec 3 2026): checked on c3gov.com (Leagues, Schools & Education), littletonco.gov (New to Littleton),
     # ssprd.org (About Us) + southsuburbansports.com (Youth Basketball), chsaanow.com (Arapahoe, Heritage, Littleton),
     # parkerrec.com (Youth Sports, Basketball, Volleyball, Gymnasium, Seasonal Sports At-A-Glance) and dcsdk12.org (Parker region).
@@ -591,7 +591,7 @@ CITIES = [
          schools="Douglas County School District, whose Parker-area high schools include Chaparral, Legend, and Ponderosa",
          rec="Parker Recreation, whose volunteer-coached youth leagues include basketball in winter (roughly January to February), spring, and late fall, volleyball and flag football in spring and fall, and outdoor soccer; the Parker Fieldhouse gym splits into four youth-size courts for basketball and volleyball",
          local="Parker officials are a short drive from Aurora, Centennial, and Highlands Ranch games.",
-         nearby=["castle-rock", "aurora", "centennial", "highlands-ranch"]),
+         nearby=["castle-rock", "aurora", "centennial", "highlands-ranch", "castle-pines"]),
     # Batch 4 (Dec 4 2026): checked on englewoodco.gov (Youth Sports, Athletics), pirateyouthsports.com (Current Programs),
     # nces.ed.gov (Englewood High School), northglenn.org (Sports), teamsideline.com/sites/Northglenn (Junior Nuggets),
     # adams12.org (About us), crgov.com (Youth Sports), recreation.crgov.com (Basketball K-8), dcsdk12.org (Castle Rock
@@ -613,7 +613,7 @@ CITIES = [
          schools="Douglas County School District, whose two Castle Rock high school feeders are Castle View and Douglas County High School, both CHSAA members in the Continental League",
          rec="Town of Castle Rock Parks &amp; Recreation, whose youth basketball league for grades K–8 plays Saturday games at local schools and the recreation center (grades 4–8 add playoffs and a skills competition), with youth flag football, volleyball, and baseball leagues as well",
          local="Castle Rock officials can reach Parker, Highlands Ranch, and Littleton games up I-25 and Highway 83.",
-         nearby=["parker", "highlands-ranch", "littleton"]),
+         nearby=["parker", "highlands-ranch", "littleton", "castle-pines"]),
     # Batch 5 (Dec 5 2026): checked on ci.wheatridge.co.us (Parks & Recreation news releases: Prospect Park, department
     # facts), cityofgolden.gov + the city's registration site cogoldenweb.myvscloud.com (Youth and Teen Athletics, CARA
     # volleyball), cityoflonetree.com (City History, Recreation, Schools), brightonco.gov (Youth Sports: Basketball, Flag
@@ -635,7 +635,7 @@ CITIES = [
          schools="Douglas County School District, Colorado’s third-largest district, with Highlands Ranch High School among the schools serving the Lone Tree community",
          rec="South Suburban Parks and Recreation District, which operates the 55,000-square-foot Lone Tree Recreation Center with a gym, basketball and volleyball courts, and an indoor track",
          local="Sitting at the I-25 and C-470 interchange, Lone Tree puts officials close to Centennial, Highlands Ranch, and Parker games.",
-         nearby=["centennial", "highlands-ranch", "parker", "littleton"]),
+         nearby=["centennial", "highlands-ranch", "parker", "littleton", "castle-pines"]),
     dict(slug="brighton", roads="I-76, US-85, and E-470", name="Brighton", county="Adams County, where it is the county seat",
          intro="Brighton is the Adams County seat on the northeast edge of the metro, where suburbs meet farmland along the South Platte River.",
          schools="School District 27J, whose Brighton High School competes in CHSAA’s Rocky Mountain League",
@@ -652,13 +652,13 @@ CITIES = [
          schools="Boulder Valley School District, whose Monarch High School in Louisville is a CHSAA member in the Granite Peaks League",
          rec="the Louisville Recreation &amp; Senior Center, whose youth basketball leagues for grades 1–12 start each January (registration opens in December), along with youth flag football, soccer, and tennis; the city also co-sponsors local groups such as Monarch Little League",
          local="Louisville sits between Boulder, Superior, Lafayette, and Broomfield, so officials here are close to games across Boulder County and the north metro.",
-         nearby=["superior", "boulder", "broomfield", "erie"]),
+         nearby=["superior", "boulder", "broomfield", "erie", "lafayette"]),
     dict(slug="superior", roads="US-36, McCaslin Boulevard, and Coalton Road", name="Superior", county="Boulder County, with a small part in Jefferson County",
          intro="Superior is a town of about 13,000 on the US-36 corridor between Boulder and Denver, founded in 1896 as a coal camp and incorporated in 1904.",
          schools="Boulder Valley School District, which runs Superior Elementary and Eldorado PK–8 in town; Monarch High School is next door in Louisville",
          rec="the Town of Superior Parks, Recreation &amp; Open Space team at the Superior Community Center, with youth tennis, outdoor sports, and summer sports camps; Community Park on Coalton Road has the Williams Turf Field, sized for regulation football and soccer, and the identical Stewart and Scanlan baseball fields",
          local="Superior officials are minutes from Louisville and Broomfield games and a short drive up US-36 to Boulder.",
-         nearby=["louisville", "broomfield", "boulder", "westminster"]),
+         nearby=["louisville", "broomfield", "boulder", "westminster", "lafayette"]),
     dict(slug="greenwood-village", roads="I-25, I-225, Arapahoe Road, and RTD light rail", name="Greenwood Village", county="Arapahoe County, just south of Denver",
          intro="Greenwood Village started as a farming community: on September 8, 1950, residents voted 74–64 to incorporate it as a town named for the historic Greenwood Ranch.",
          schools="Cherry Creek School District, whose Cherry Creek High School in Greenwood Village competes in CHSAA’s Centennial League",
@@ -671,6 +671,21 @@ CITIES = [
          rec="Hyland Hills Park and Recreation District, set up in 1955 as one of Colorado’s first park and recreation districts, which covers all of Federal Heights; its youth basketball league (ages 6–13) plays Saturday games at the Hyland Hills Sports Center from January through March, and its youth flag football league plays at Clear Creek Valley Park in the fall",
          local="Federal Heights is wedged between Westminster, Northglenn, and Thornton, so officials here can reach north-metro games in minutes.",
          nearby=["westminster", "northglenn", "thornton", "arvada"]),
+    # Batch 7 (Dec 7 2026): checked on lafayetteco.gov (Youth athletics, Bob L. Burger Recreation Center, History of Lafayette),
+    # coloradoencyclopedia.org (Miller House), chsaanow.com (Centaurus: Granite Peaks League; Rock Canyon: Continental League),
+    # castlepinesco.gov (History of Castle Pines), castlepinesathletics.com, DCSD school list (Buffalo Ridge, Timber Trail).
+    dict(slug="lafayette", roads="US-287, South Boulder Road, Baseline Road, and Highway 7", name="Lafayette", county="eastern Boulder County",
+         intro="Lafayette was founded as a coal town: Mary Miller platted the townsite on her farm in 1888, named it for her late husband, and the town incorporated in 1889.",
+         schools="Boulder Valley School District, whose Centaurus High School in Lafayette is a CHSAA member in the Granite Peaks League, playing Class 4A football and Class 6A basketball",
+         rec="Lafayette Recreation at the Bob L. Burger Recreation Center, which calls youth athletics one of its largest program areas: youth basketball for grades K–8 and indoor soccer in winter, youth soccer for grades K–8 in spring and fall, and flag football for grades 1–8 in the fall, all run with volunteer coaches",
+         local="Lafayette borders Louisville and Erie, so officials here are minutes from games in both towns and a short drive from Boulder and Broomfield.",
+         nearby=["louisville", "erie", "boulder", "broomfield", "superior"]),
+    dict(slug="castle-pines", roads="I-25, Castle Pines Parkway, and Happy Canyon Road", name="Castle Pines", county="northern Douglas County",
+         intro="Castle Pines is one of Colorado’s newest cities: voters approved incorporation in November 2007, the City of Castle Pines North seated its first council in 2008, and residents dropped “North” from the name in 2010.",
+         schools="Douglas County School District, which runs Buffalo Ridge and Timber Trail elementary schools in the city; older students in the newer neighborhoods east of I-25 are assigned to Rock Canyon High School, a CHSAA Continental League school in neighboring Highlands Ranch",
+         rec="Castle Pines Athletics, a recreational program of non-competitive, co-ed youth sports for ages 3–12 held in the city, alongside city parks such as Elk Ridge Park and about 14 miles of paved trails",
+         local="Castle Pines sits on I-25 between Lone Tree and Castle Rock, so officials here can reach Highlands Ranch, Lone Tree, Parker, and Castle Rock games quickly.",
+         nearby=["castle-rock", "lone-tree", "highlands-ranch", "parker"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 for _c in CITIES:
@@ -1943,13 +1958,13 @@ def city_card_links(slugs):
     return ", ".join(f'<a href="/locations/{s}/">{CITY_BY_SLUG[s]["name"]}</a>' for s in slugs)
 
 page("/hire-officials/", "Hire Officials",
-     "Need referees or umpires in the Denver metro? Mile High Officials assigns trained officials for leagues, schools, and tournaments, with Arbiter scheduling.",
+     "Need referees or umpires for youth leagues, school games, or tournaments in the Denver metro? MHO assigns trained officials, with Arbiter scheduling.",
      "/hire-officials/",
 """    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">For leagues, schools, and tournaments</p>
         <h1>Hire youth sports officials in the Denver metro area.</h1>
-        <p class="lead">Mile High Officials Inc is a Colorado 501(c)(3) nonprofit that has assigned sports officials since 2008. We provide referees and umpires for youth and amateur leagues, schools, and tournaments across the Denver metro area, backed by organized scheduling, site supervision, and constant communication.</p>
+        <p class="lead">Mile High Officials Inc is a Colorado 501(c)(3) nonprofit that has assigned sports officials since 2008. We provide referees and umpires for youth and amateur leagues, school and high school games, and tournaments across the Denver metro area, backed by organized scheduling, site supervision, and constant communication.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/contact-us/">Request officials</a>
           <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
