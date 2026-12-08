@@ -324,6 +324,16 @@
       "source": "/locations/castle-pines",
       "destination": "/locations/castle-pines/",
       "permanent": true
+    },
+    {
+      "source": "/locations/sheridan",
+      "destination": "/locations/sheridan/",
+      "permanent": true
+    },
+    {
+      "source": "/locations/edgewater",
+      "destination": "/locations/edgewater/",
+      "permanent": true
     }
   ]
 }
