@@ -873,5 +873,5 @@ ul { margin: 0; padding: 0; }
 @media (max-width: 480px) { .ref-grid { grid-template-columns: 1fr; } }
 
 /* Mobile PageSpeed (Dec 15 2026): let the browser skip style/layout for off-screen sections until they scroll near view. Visual design unchanged. */
-main > section:nth-of-type(n+3), .site-footer { content-visibility: auto; contain-intrinsic-size: auto 720px; }
-@media print { main > section:nth-of-type(n+3), .site-footer { content-visibility: visible; } }
+main > section.section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+@media print { main > section.section:nth-of-type(n+3) { content-visibility: visible; } }
