@@ -244,7 +244,7 @@ def page(path, title, description, active, content, extra_head=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo3">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo4">
 {GTAG}
   {extra_head}
 </head>
@@ -458,7 +458,8 @@ SPORT_FAQS = {
         ("When is wrestling season for MHO officials?", "Wrestling is a winter sport for Mile High Officials."),
         ("What makes a good wrestling official?", "Discipline, composure, sharp positioning, and the confidence to make close calls and manage the mat."),
         ("Can I work another winter sport too?", 'Yes. <a href="/youth-sports-officials/youth-basketball/">Basketball</a> is also a winter sport for MHO.'),
-        ("How do I become a high school wrestling referee in Colorado?", 'High school wrestling in Colorado is sanctioned by CHSAA, which has its own process for registering officials. MHO officials must be at least 14 to work high school games, there is no fee to join MHO, and MHO trains and mentors new wrestling officials. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> or <a href="/apply/">apply online</a>.'),
+        ("Can MHO provide wrestling officials for our event?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request wrestling officials from MHO</a>. Assignments run through Arbiter Sports, and MHO carries $3M in insurance coverage.'),
+        ("How do I become a high school wrestling referee in Colorado?", 'High school wrestling in Colorado is sanctioned by CHSAA. To officiate CHSAA-sanctioned events, wrestling officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test and attend a rules clinic plus two work sessions. MHO officials must be at least 14 to work high school games, there is no fee to join MHO, and MHO trains and mentors new wrestling officials. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> or <a href="/apply/">apply online</a>.'),
     ],
     "youth-football": [
         ("When does MHO need football officials?", "Football is a fall sport for Mile High Officials."),
@@ -468,6 +469,9 @@ SPORT_FAQS = {
     "youth-baseball": [
         ("When does MHO need baseball umpires?", "Baseball is a spring sport for Mile High Officials."),
         ("What will I learn as a new umpire?", "Mechanics, positioning, strike zone consistency, and professional communication with coaches."),
+        ("Do I need to be certified to become a baseball umpire?", 'Not to apply with MHO. Mile High Officials trains and mentors new umpires. For high school baseball, the <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association</a> handles umpire training and development, and CHSAA registers officials by sport.'),
+        ("Are there umpire classes near me in the Denver area?", 'After you <a href="/apply/?sport=baseball">apply</a>, MHO contacts you within 2–3 business days about next steps and training in the Denver metro area. High school umpires can also find area meetings and clinics on the CHSBUA website.'),
+        ("Can MHO provide umpires for our baseball league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request baseball umpires from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
         ("Can I umpire in another season too?", 'Yes. Many umpires also officiate fall or winter sports, such as <a href="/youth-sports-officials/youth-football/">football</a> or <a href="/youth-sports-officials/youth-basketball/">basketball</a>.'),
     ],
     "youth-volleyball": [
@@ -1335,7 +1339,7 @@ SPORT_PAGES = {
         title="Youth Wrestling Officials",
         kicker="Youth wrestling officials",
         h1="Become a youth wrestling official in Colorado.",
-        desc="Mile High Officials is recruiting youth wrestling officials and wrestling referees in Colorado who can manage matches with discipline and composure.",
+        desc="Become a wrestling official in Colorado: free to join MHO, training and mentoring, how high school wrestling officiating works, and $25–$60 per game in Denver.",
         leads=[
             "Mile High Officials is recruiting youth wrestling officials, wrestling referees, and sports officials who understand the pace, discipline, and control required in wrestling. If you want to stay involved in the sport, this is a meaningful way to do it.",
             "We help wrestling officials develop mat awareness, rules knowledge, confidence, and the composure needed to manage every match professionally.",
@@ -1395,7 +1399,7 @@ SPORT_PAGES = {
         title="Youth Baseball Umpires",
         kicker="Youth baseball umpires",
         h1="Become a youth baseball umpire in Colorado.",
-        desc="Mile High Officials is recruiting youth baseball umpires and baseball officials in Colorado. Train on mechanics, positioning, and professional communication.",
+        desc="Become a youth baseball umpire with Mile High Officials: free to join, umpire training and mentoring, $25–$60 per game, spring games in the Denver metro area.",
         leads=[
             "Mile High Officials is recruiting youth baseball umpires, baseball officials, and dependable sports-minded people who want to stay involved in baseball, give back to youth sports, and develop leadership skills.",
             "We train youth baseball umpires in rules, positioning, mechanics, game flow, and professional communication so they can step on the field prepared.",
@@ -1492,6 +1496,52 @@ SPORT_PAGES = {
     ),
 }
 
+# Sport-specific deep dives (Dec 15 2026, from GSC queries). Outside facts checked Dec 15 2026 on chsbua.com, cwoa.us, officials.chsaa.org.
+SPORT_DEEP = {
+    "youth-baseball": dict(
+        kicker="Umpire training",
+        h2="Baseball umpire training, certification, and staffing in the Denver metro.",
+        intro="Baseball is a spring sport for Mile High Officials, so the time to apply is before the season starts. Here is how umpiring works with MHO and in Colorado high school baseball.",
+        cards=[
+            {"title": "Umpire training with MHO", "text": "You do not need a certification to apply. MHO trains new umpires on plate and base mechanics, positioning, strike zone consistency, and calm communication with coaches, with mentoring from experienced officials."},
+            {"title": "High school umpire certification", "text": 'High school baseball in Colorado is a spring sport sanctioned by CHSAA. The <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association</a> runs umpire training and development and takes interest forms from new umpires, and the <a href="https://officials.chsaa.org/" rel="noopener">CHSAA Officials Center</a> handles registration by sport. MHO officials must be at least 14 to work high school games.'},
+            {"title": "Gear and uniform", "text": "Plate umpires wear protective gear such as a mask, chest protector, and shin guards. CHSBUA lists an MLB-style black shirt with gray panels as its official uniform and asks partners to match."},
+            {"title": "Pay and cost", "text": f"Officials are paid {PAY} for the games they work. There is no fee to join Mile High Officials."},
+            {"title": "Umpire staffing for leagues", "text": 'Running a league, school, or tournament? <a href="/hire-officials/">Request baseball umpires from MHO</a>. Schedules run through Arbiter Sports, site supervisors support game days, and MHO carries $3M in insurance coverage.'},
+            {"title": "Pair it with other seasons", "text": 'Many umpires also officiate <a href="/youth-sports-officials/youth-football/">football</a> in the fall or <a href="/youth-sports-officials/youth-basketball/">basketball</a> in the winter.'},
+        ],
+    ),
+    "youth-wrestling": dict(
+        kicker="High school wrestling",
+        h2="How high school wrestling officiating works in Colorado.",
+        intro="Wrestling is a winter sport for MHO. If you want to officiate high school wrestling as well as youth events, here is how the paths fit together.",
+        cards=[
+            {"title": "Start with MHO", "text": "MHO trains and mentors new wrestling officials on rules, mat positioning, match control, and administration. Experience helps, but it is not required, and there is no fee to join MHO."},
+            {"title": "CHSAA wrestling registration", "text": 'To officiate CHSAA-sanctioned wrestling, officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test, then attend a rules clinic and two work sessions. CWOA sets its own registration fee and dates; as of December 2026 its site says 2026–27 registration is closed and reopens in April 2027.'},
+            {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
+            {"title": "Wrestling officials for events", "text": 'Hosting duals or a tournament in the Denver metro area? <a href="/hire-officials/">Request wrestling officials from MHO</a>; assignments run through Arbiter Sports.'},
+        ],
+    ),
+}
+
+def deep_section(slug, alt):
+    d = SPORT_DEEP.get(slug)
+    if not d:
+        return ""
+    cls = "section section-alt" if alt else "section"
+    return f"""
+    <section class="{cls}" id="{escape(d['kicker'].lower().replace(' ', '-'))}">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{escape(d['kicker'])}</p>
+          <h2>{escape(d['h2'])}</h2>
+          <p>{escape(d['intro'])}</p>
+        </div>
+        {cards_html(d['cards'], 'cards cards-3')}
+      </div>
+    </section>
+"""
+
 # Season, hire wording and related sports for every sport page
 SPORT_META = {
     "youth-basketball": dict(noun="basketball officials", related=["youth-volleyball"]),
@@ -1527,7 +1577,7 @@ def related_section(slug, alt):
           <p class="eyebrow">Season and related sports</p>
           <h2>When MHO needs {escape(meta['noun'])}.</h2>
           <p>{season_line} Explore more youth sports officiating: {other_links}, or see the <a href="/youth-sports-officials/">youth sports officials overview</a>.</p>
-          <p>Need {escape(meta['noun'])} for your league, school, or tournament? <a href="/contact-us/">Contact Mile High Officials</a> about assigning services.</p>
+          <p>Need {escape(meta['noun'])} for your league, school, or tournament? <a href="/hire-officials/">Hire {escape(meta['noun'])} through MHO</a> or <a href="/contact-us/">contact us</a> about assigning services.</p>
         </div>
       </div>
     </section>
@@ -1580,7 +1630,7 @@ f"""    <section class="page-hero">
         {cards_html(s['why'], 'cards cards-3' if len(s['why']) > 1 else 'cards')}
       </div>
     </section>
-{looking}{related_section(slug, bool(looking))}{howto_section(SPORT_LABEL[slug], APPLY_SLUG[slug], alt=not bool(looking))}{faq_section(href, f"{SPORT_LABEL[slug]} officiating FAQ", alt=bool(looking))}
+{looking}{related_section(slug, bool(looking))}{deep_section(slug, not bool(looking))}{howto_section(SPORT_LABEL[slug], APPLY_SLUG[slug], alt=bool(looking) if slug in SPORT_DEEP else not bool(looking))}{faq_section(href, f"{SPORT_LABEL[slug]} officiating FAQ", alt=(not bool(looking)) if slug in SPORT_DEEP else bool(looking))}
     <section class="cta-band">
       <div class="wrap">
         <h2>{escape(s['band_title'])}</h2>
