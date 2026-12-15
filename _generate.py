@@ -240,11 +240,9 @@ def page(path, title, description, active, content, extra_head=""):
 {head_seo(path, full_title, description, title)}  <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo5">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-v20-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-v15-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=seo6">
 {GTAG}
   {extra_head}
 </head>

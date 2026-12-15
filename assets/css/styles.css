@@ -1,3 +1,8 @@
+/* Self-hosted fonts (Dec 15 2026 mobile PageSpeed): same Google Fonts files (OFL), latin subset, served from this site so no extra third-party connections. */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(/assets/fonts/outfit-v15-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/source-sans-3-v20-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/source-sans-3-v20-latin-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* Mile High Officials — site redesign, 2026
    Warm paper, logo orange, association typography. Not a restyle of the old Google Sites layout. */
 
@@ -871,7 +876,3 @@ ul { margin: 0; padding: 0; }
 .ref-block legend { padding: 0 0.3rem; }
 .ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.8rem; }
 @media (max-width: 480px) { .ref-grid { grid-template-columns: 1fr; } }
-
-/* Mobile PageSpeed (Dec 15 2026): let the browser skip style/layout for off-screen sections until they scroll near view. Visual design unchanged. */
-main > section.section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
-@media print { main > section.section:nth-of-type(n+3) { content-visibility: visible; } }
