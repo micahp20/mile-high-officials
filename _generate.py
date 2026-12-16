@@ -446,11 +446,15 @@ SPORT_FAQS = {
         ("When is basketball season for MHO officials?", "Basketball is a winter sport for Mile High Officials."),
         ("What will I learn as a new basketball referee?", "Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure."),
         ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
+        ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games.'),
+        ("Can MHO provide basketball officials for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request basketball officials from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
     ],
     "youth-soccer": [
         ("When does MHO need soccer referees?", "Soccer is played in both the fall and spring seasons, so MHO needs soccer referees twice a year."),
         ("What will I learn as a new soccer referee?", "Rules, positioning, signals, and how to manage a match with calm, clear communication."),
         ("Is soccer certification different from high school officiating?", 'Colorado Soccer Association runs referee education for club soccer, while high school sports are sanctioned by CHSAA. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> for the paths.'),
+        ("How do I become a high school soccer referee in Colorado?", 'High school soccer referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; new members start with the HSSO new officials registration form. Boys play in the fall and girls in the spring. MHO officials must be at least 14 to work high school games, and there is no fee to join MHO.'),
+        ("Can MHO provide soccer referees for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request soccer referees from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
     ],
     "youth-wrestling": [
         ("When is wrestling season for MHO officials?", "Wrestling is a winter sport for Mile High Officials."),
@@ -463,6 +467,8 @@ SPORT_FAQS = {
         ("When does MHO need football officials?", "Football is a fall sport for Mile High Officials."),
         ("What will I learn as a new football official?", "Mechanics, crew communication, rule enforcement, and game management so you arrive prepared every week."),
         ("Is there a spring football option?", 'Yes. <a href="/youth-sports-officials/youth-flag-football/">Youth flag football</a> is a spring sport for MHO and a good way to build experience.'),
+        ("How do I get football referee certification in Colorado?", 'You do not need a certification to apply with MHO, which trains new football officials. For high school football, the <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA games, and its registered officials take annual rules and mechanics exams each summer.'),
+        ("Can MHO provide football officials for our league?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request football officials from MHO</a>. Assignments run through Arbiter Sports, and MHO carries $3M in insurance coverage.'),
     ],
     "youth-baseball": [
         ("When does MHO need baseball umpires?", "Baseball is a spring sport for Mile High Officials."),
@@ -481,6 +487,8 @@ SPORT_FAQS = {
         ("When is flag football season for MHO officials?", "Youth flag football is a spring sport for Mile High Officials."),
         ("What will I learn as a new flag football referee?", "Flag football rules, positioning, signals, and game flow from experienced officials."),
         ("Can flag football lead to tackle football officiating?", 'Yes. Many officials move on to <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO.'),
+        ("Can I officiate high school girls flag football in Colorado?", 'Yes. CHSAA sanctioned girls flag football in 2024, and it is played in the fall. High school flag football officials register through <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a> and CHSAA, complete online training, and pass a rules test. Youth flag football with MHO is in the spring, so you can work both.'),
+        ("Can MHO provide flag football officials for our league?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request flag football officials from MHO</a>; assignments run through Arbiter Sports.'),
     ],
 }
 for _slug, _qs in SPORT_FAQS.items():
@@ -501,6 +509,7 @@ PAGE_FAQS["/become-a-referee-colorado/"] = [
     ("Can teenagers become referees?", "Yes. Teens who are at least 14 can officiate high school games with Mile High Officials, with the same training and mentorship as adult officials. Officials are paid for the games they work, and there is no fee to join."),
     COMMON_PAY_Q, COMMON_FEE_Q,
     ("Which sports can I officiate with MHO?", "Basketball and wrestling in winter; football, soccer, and volleyball in fall; baseball, soccer, and youth flag football in spring."),
+    ("Who certifies high school officials in Colorado?", 'CHSAA sanctions high school sports and registers officials, and each sport has its own officials association: IAABO for basketball, CWOA for wrestling, CFOA for football, CFFO for girls flag football, HSSO for soccer, CVOA for volleyball, and CHSBUA for baseball. See the <a href="#by-sport">list by sport</a> on this page.'),
 ]
 
 # Denver metro city pages: facts below are public and were checked Dec 1 2026 (city/district websites).
@@ -719,7 +728,7 @@ LOCATIONS_TITLES["/locations/greenwood-village/"] = "Sports Officials in Greenwo
 LOCATIONS_TITLES["/locations/federal-heights/"] = "Sports Officials in Federal Heights | Mile High Officials"
 SEO_TITLES.update(LOCATIONS_TITLES)
 SEO_TITLES.update({
-    "/hire-officials/": "Hire Referees in the Denver Metro Area | Mile High Officials",
+    "/hire-officials/": "Hire Officials for High School & Youth Games in Denver | MHO",
     "/become-a-referee-colorado/": "How to Become a Referee in Colorado | Mile High Officials",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
@@ -1270,7 +1279,7 @@ SPORT_PAGES = {
         title="Youth Basketball Officials",
         kicker="Youth basketball officials",
         h1="Become a youth basketball referee in Colorado.",
-        desc="Mile High Officials is recruiting youth basketball officials and new basketball referees in Colorado. Get trained, get mentored, and stay in the game.",
+        desc="Become a basketball referee in Colorado: free to join MHO, training and mentoring, how IAABO high school certification works, and $25–$60 per game in Denver.",
         leads=[
             "Mile High Officials is recruiting youth basketball officials, new basketball referees, and experienced sports officials who want to stay in the game, get trained, and give back to youth basketball. If you love basketball, there is a place for you here.",
             "We help youth basketball referees build confidence, learn mechanics, improve communication, and step onto the court ready to manage the game the right way.",
@@ -1304,7 +1313,7 @@ SPORT_PAGES = {
         title="Youth Soccer Referees",
         kicker="Youth soccer referees",
         h1="Become a youth soccer referee in Colorado.",
-        desc="Mile High Officials is recruiting youth soccer referees and soccer officials in Colorado who want to give back and stay connected to the sport.",
+        desc="Become a soccer referee in Colorado: free to join MHO, fall and spring games, U.S. Soccer and high school (HSSO) paths, and $25–$60 per game in Denver.",
         leads=[
             "Mile High Officials is recruiting youth soccer referees, soccer officials, and new referees who want to stay active in the sport and give back to youth soccer. If you know soccer and want to lead matches with confidence, we want to hear from you.",
             "We help youth soccer officials learn positioning, match control, communication, and professional standards so they can walk onto the field prepared.",
@@ -1370,7 +1379,7 @@ SPORT_PAGES = {
         title="Youth Football Officials",
         kicker="Youth football officials",
         h1="Become a youth football official in Colorado.",
-        desc="Mile High Officials is recruiting youth football officials and football referees in Colorado. Learn mechanics, crew communication, and game management.",
+        desc="Become a football referee in Colorado: free to join MHO, training and mentoring, how CFOA high school certification works, and $25–$60 per game in Denver.",
         leads=[
             "Mile High Officials is recruiting youth football officials, football referees, and game officials who want to stay involved in football and work in a role that requires confidence, awareness, and strong communication. If you know the game, there is a place for you here.",
             "We help new and experienced football officials learn mechanics, crew communication, rule enforcement, and game management so they arrive prepared every week.",
@@ -1463,7 +1472,7 @@ SPORT_PAGES = {
         title="Youth Flag Football Officials",
         kicker="Youth flag football officials",
         h1="Become a youth flag football referee in Colorado.",
-        desc="Become a youth flag football referee in Colorado. Mile High Officials is recruiting flag football officials for the spring season.",
+        desc="Become a flag football referee in Colorado: free to join MHO, spring youth games, the high school girls flag football (CFFO) path, and $25–$60 per game.",
         leads=[
             "Mile High Officials is recruiting youth flag football officials, flag football referees, and game officials across Colorado. Youth flag football is a spring sport for MHO, and officials are paid for the games they work.",
             "We help flag football officials learn rules, positioning, signals, and game management so they arrive ready to keep every game fair, safe, and moving.",
@@ -1521,6 +1530,62 @@ SPORT_DEEP = {
         ],
     ),
 }
+
+# Dec 16 2026 deep dives (W4-1 spring push + GSC certification queries). Outside facts checked Dec 16 2026 on
+# coloradosoccer.org, hsso-colorado.org, coflagfbofficials.org, breakawaydata.com/denverpost.com (CHSAA flag football sanctioning),
+# chsaanow.com/officials/basketball (IAABO, Board 4, Denver Area 8), cfoaonline.com and the CSFOA FAQ (CFOA recognized by CHSAA).
+SPORT_DEEP.update({
+    "youth-soccer": dict(
+        kicker="Spring soccer",
+        h2="Soccer referee certification and seasons in Colorado.",
+        intro="Soccer runs in both the fall and spring with MHO. Spring is also when Colorado high school girls soccer is played, so now is a good time to get started.",
+        cards=[
+            {"title": "Start with MHO", "text": "You do not need a license to apply. MHO trains new soccer referees on the rules, positioning, signals, and calm match management, with mentoring from experienced officials. There is no fee to join."},
+            {"title": "U.S. Soccer referee license", "text": 'Club and recreational soccer in Colorado uses U.S. Soccer referee licenses. <a href="https://www.coloradosoccer.org/become-a-referee" rel="noopener">Colorado Soccer Association</a> runs the courses, and its first-time referee training combines online learning with an on-field session. As of December 2026, its site says 2026–27 classes are open.'},
+            {"title": "High school soccer (CHSAA)", "text": 'High school referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>. Boys play in the fall and girls in the spring; HSSO lists March 6, 2027 as the first competition of the spring 2027 girls season.'},
+            {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
+            {"title": "Soccer referees for leagues", "text": 'Running a league, school, or tournament? <a href="/hire-officials/">Request soccer referees from MHO</a>. Schedules run through Arbiter Sports, and site supervisors support game days.'},
+            {"title": "Pair it with other seasons", "text": 'Spring soccer pairs with <a href="/youth-sports-officials/youth-baseball/">baseball</a> or <a href="/youth-sports-officials/youth-flag-football/">flag football</a>; in the fall, many soccer referees also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>.'},
+        ],
+    ),
+    "youth-flag-football": dict(
+        kicker="Flag football paths",
+        h2="Youth and high school flag football officiating in Colorado.",
+        intro="Youth flag football is a spring sport for MHO. High school girls flag football is a separate CHSAA sport played in the fall, so officials can work both.",
+        cards=[
+            {"title": "Spring youth games with MHO", "text": f"No officiating experience is needed. MHO trains new officials on flag football rules, positioning, signals, and game flow. There is no fee to join, and officials are paid {PAY} for the games they work."},
+            {"title": "High school girls flag football", "text": 'CHSAA sanctioned girls flag football in April 2024, and it is played in the fall. <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a> provides officials for CHSAA games: register with CFFO and CHSAA, complete online training, and pass a rules test. CFFO says registration usually opens around April, with training June to August.'},
+            {"title": "Move up to tackle football", "text": 'Flag football builds the mechanics and field awareness many officials use in <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO.'},
+            {"title": "Flag football officials for leagues", "text": 'Running a spring flag league or tournament in the Denver metro area? <a href="/hire-officials/">Request flag football officials from MHO</a>.'},
+        ],
+    ),
+    "youth-basketball": dict(
+        kicker="Basketball certification",
+        h2="How basketball referee certification works in Colorado.",
+        intro="Basketball is a winter sport for MHO, and the season is underway. Here is how youth and high school basketball officiating fit together.",
+        cards=[
+            {"title": "Start with MHO", "text": "You do not need a certification to apply. MHO trains new referees on youth basketball rules, positioning, mechanics, and communication with coaches, with mentoring from experienced officials. There is no fee to join."},
+            {"title": "IAABO certification", "text": 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link.'},
+            {"title": "Denver area officials", "text": "CHSAA’s basketball officials page lists Denver as Area 8. MHO assigns youth and school basketball officials across the Denver metro area."},
+            {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
+            {"title": "Basketball officials for leagues", "text": 'Running a league, school, or tournament? <a href="/hire-officials/">Request basketball officials from MHO</a>. Schedules run through Arbiter Sports, and MHO carries $3M in insurance coverage.'},
+            {"title": "Pair it with volleyball", "text": 'Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a> in the fall, so they stay busy across seasons.'},
+        ],
+    ),
+    "youth-football": dict(
+        kicker="Football certification",
+        h2="Football referee certification in Colorado.",
+        intro="Football is a fall sport for MHO. Officials who also want to work high school football have a separate path through CHSAA's football officials association.",
+        cards=[
+            {"title": "Start with MHO", "text": "You do not need a certification to apply. MHO trains new football officials on mechanics, crew communication, rule enforcement, and game management. There is no fee to join."},
+            {"title": "High school football (CFOA)", "text": 'The <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA football. Registered CFOA officials take annual rules and mechanics exams each summer; for 2026, CFOA listed exams opening July 1 and a master clinic in Denver on July 25.'},
+            {"title": "Get reps in the spring", "text": 'Spring <a href="/youth-sports-officials/youth-flag-football/">youth flag football</a> with MHO is a good way to build field mechanics before the fall season.'},
+            {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
+            {"title": "Football officials for leagues", "text": 'Running a youth league or school schedule in the Denver metro area? <a href="/hire-officials/">Request football officials from MHO</a>.'},
+            {"title": "Pair it with other seasons", "text": 'Many football officials also umpire <a href="/youth-sports-officials/youth-baseball/">baseball</a> in the spring or work <a href="/youth-sports-officials/youth-basketball/">basketball</a> in the winter.'},
+        ],
+    ),
+})
 
 def deep_section(slug, alt):
     d = SPORT_DEEP.get(slug)
@@ -2097,7 +2162,7 @@ page("/hire-officials/", "Hire Officials",
 """)
 
 page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
-     "How to become a youth sports referee, umpire, or official in Colorado: age, pay, training, certification paths, and how to apply with Mile High Officials (free to join).",
+     "How to become a referee in Colorado: free to join MHO, age 14+ for high school games, $25–$60 per game, and the certification group for each high school sport.",
      "/youth-sports-officials/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -2140,6 +2205,19 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
             {"title": "High school sports (CHSAA)", "text": "High school sports in Colorado are sanctioned by the Colorado High School Activities Association (CHSAA), which has its own process for registering officials. See <a href=\"https://chsaanow.com\" rel=\"noopener\">chsaanow.com</a>."},
             {"title": "Club soccer", "text": "Colorado Soccer Association offers referee education for soccer. See <a href=\"https://www.coloradosoccer.org/become-a-referee\" rel=\"noopener\">Colorado Soccer’s referee page</a>."},
         ], "cards cards-3") + """
+        <div class="list-block" id="by-sport" style="margin-top:1.5rem">
+          <h3>High school officials associations in Colorado, by sport</h3>
+          <ul class="plain-list">
+            <li><strong>Basketball:</strong> certified through IAABO (online course and certification exam); see the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a>. Denver is Area 8. <a href="/youth-sports-officials/youth-basketball/#basketball-certification">Basketball details</a>.</li>
+            <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/youth-sports-officials/youth-wrestling/#high-school-wrestling">Wrestling details</a>.</li>
+            <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/youth-sports-officials/youth-football/#football-certification">Football details</a>.</li>
+            <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/youth-sports-officials/youth-flag-football/#flag-football-paths">Flag football details</a>.</li>
+            <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. <a href="/youth-sports-officials/youth-soccer/#spring-soccer">Soccer details</a>.</li>
+            <li><strong>Volleyball:</strong> <a href="https://cvoaref.org/new-official-info/" rel="noopener">Colorado Volleyball Officials Association (CVOA)</a>; girls play in the fall, boys in the spring. <a href="/youth-sports-officials/youth-volleyball/">Volleyball details</a>.</li>
+            <li><strong>Baseball:</strong> <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association (CHSBUA)</a>, a spring sport. <a href="/youth-sports-officials/youth-baseball/#umpire-training">Baseball details</a>.</li>
+          </ul>
+          <p>Each association sets its own fees, dates, and requirements, so check its site before you register. To work youth and amateur games with MHO, you only need to <a href="/apply/">apply</a>: it is free, and MHO trains you.</p>
+        </div>
       </div>
     </section>
 
