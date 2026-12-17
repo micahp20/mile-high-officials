@@ -73,7 +73,7 @@ SEO_TITLES = {
     "/": "Mile High Officials | Youth Sports Officials in Colorado",
     "/about-us/": "About Mile High Officials | Colorado Nonprofit Since 2008",
     "/donate/": "Donate to Mile High Officials | Colorado 501(c)(3)",
-    "/board-of-directors/": "Board of Directors | Mile High Officials, Colorado",
+    "/board-of-directors/": "Board of Directors: Verne Harris, NCAA Referee | MHO",
     "/youth-sports-officials/": "Youth Sports Officials in Colorado | Mile High Officials",
     "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees in Colorado | Mile High Officials",
     "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees in Colorado | Mile High Officials",
@@ -94,6 +94,10 @@ SPORT_SERVICE = {
     "youth-baseball": "Youth baseball umpiring", "youth-volleyball": "Youth volleyball officiating",
     "youth-flag-football": "Youth flag football officiating",
 }
+
+BOARD = [("verne-harris", "Verne Harris", "NCAA Men’s Basketball Official"),
+         ("josh-cochran", "Josh Cochran", "Executive Director, Stargate Charter School"),
+         ("jon-sanders", "Jon Sanders", "Founder/CEO, 50-Allstars")]
 
 INDEXABLE = []  # filled by page(); used to write sitemap.xml and llms.txt
 ALL_PATHS = []  # every generated page path; used for no-slash -> slash 308s in vercel.json
@@ -146,6 +150,14 @@ def head_seo(path, full_title, description, crumb_name=None):
                           "provider": {"@id": SITE + "/#organization"},
                           "areaServed": ({"@type": "City", "name": city["name"] + ", Colorado"} if city else DENVER_METRO),
                           "url": url})
+    if path == "/board-of-directors/":
+        people = []
+        for slug, name, role in BOARD:
+            people.append({"@type": "Person", "@id": url + "#" + slug, "name": name, "jobTitle": role,
+                           "memberOf": {"@type": "OrganizationRole", "roleName": "Board member",
+                                        "memberOf": {"@id": SITE + "/#organization"}}})
+        graph.extend(people)
+        page_node["about"] = [{"@id": x["@id"]} for x in people]
     if path in PAGE_FAQS:
         import re as _re
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
@@ -714,6 +726,9 @@ CITIES = [
          nearby=["wheat-ridge", "lakewood", "denver", "golden"]),
 ]
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
+
+def city_card_links(slugs):
+    return ", ".join(f'<a href="/locations/{s}/">{CITY_BY_SLUG[s]["name"]}</a>' for s in slugs)
 for _c in CITIES:
     PAGE_FAQS[f"/locations/{_c['slug']}/"] = [
         (f"Do I need to live in {_c['name']} to officiate with MHO?", f"No. Mile High Officials assigns officials across the Denver metro area, and officials based in {_c['name']} can work games throughout the metro."),
@@ -848,8 +863,9 @@ page("/", "Home",
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">For leagues, schools, and tournaments</p>
-          <h2>Need officials for your games?</h2>
-          <p>Mile High Officials provides sports officiating services and assigning support across the Denver metro area for football, soccer, volleyball, basketball, wrestling, baseball, and flag football. Schedules run through Arbiter Sports, site supervisors support game days, and MHO carries $3M in insurance coverage.</p>
+          <h2>Sports officiating services for Denver metro schools and leagues.</h2>
+          <p>Mile High Officials provides sports officiating services and assigning support across the Denver metro area for football, soccer, volleyball, basketball, wrestling, baseball, and flag football. Schedules run through Arbiter Sports, site supervisors support game days, and MHO carries $3M in insurance coverage. Athletic directors and league organizers can <a href="/hire-officials/">hire officials for high school games</a>, youth leagues, and tournaments.</p>
+          <p>We assign officials across the metro, including """ + city_card_links(["denver", "aurora", "lakewood", "boulder", "longmont", "englewood", "parker", "castle-rock", "commerce-city", "thornton"]) + """, and <a href="/locations/">more Denver metro communities</a>.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="/hire-officials/">Hire officials</a>
@@ -1109,7 +1125,7 @@ page("/donate/", "Support MHO",
 """)
 
 page("/board-of-directors/", "Board of Directors",
-     "Meet the Mile High Officials board: Verne Harris, Josh Cochran, and Jon Sanders, leaders in officiating, education, and youth sports.",
+     "Meet the Mile High Officials board: NCAA men’s basketball official Verne Harris, Stargate Charter School’s Josh Cochran, and 50-Allstars founder Jon Sanders.",
      "/board-of-directors/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -1138,21 +1154,21 @@ page("/board-of-directors/", "Board of Directors",
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Board members</p>
-          <h2>A board built around leadership and trust.</h2>
-          <p>The Board of Directors highlights three leaders whose backgrounds speak directly to the sports officiating space.</p>
+          <h2>Meet the board: Verne Harris, Josh Cochran, and Jon Sanders.</h2>
+          <p>The Board of Directors brings together an NCAA men’s basketball referee, a charter school executive director, and a youth sports founder, three backgrounds that speak directly to the sports officiating space.</p>
         </div>
         <div class="people">
-          <article class="person">
+          <article class="person" id="verne-harris">
             <h3>Verne Harris</h3>
             <div class="role">NCAA Men’s Basketball Official</div>
-            <p>Brings high-level officiating credibility and direct insight into the standards, mechanics, judgment, and professionalism required in competitive basketball environments.</p>
+            <p>Verne Harris is an NCAA men’s basketball referee who brings high-level officiating credibility and direct insight into the standards, mechanics, judgment, and professionalism required in competitive basketball environments. Interested in the same path? See <a href="/youth-sports-officials/youth-basketball/">basketball officiating with MHO</a>.</p>
           </article>
-          <article class="person">
+          <article class="person" id="josh-cochran">
             <h3>Josh Cochran</h3>
             <div class="role">Executive Director, Stargate Charter School</div>
             <p>Offers an educational leadership perspective that aligns with youth development, organizational structure, and the importance of dependable support for student-athletes and school-based programs.</p>
           </article>
-          <article class="person">
+          <article class="person" id="jon-sanders">
             <h3>Jon Sanders</h3>
             <div class="role">Founder/CEO, 50-Allstars</div>
             <p>Contributes sports business and program-building experience, helping connect operations, community relationships, and strategic growth within the youth sports space.</p>
@@ -2082,9 +2098,6 @@ page("/404.html", "Page not found",
 """)
 
 # ----- Batch 2 pages -----
-def city_card_links(slugs):
-    return ", ".join(f'<a href="/locations/{s}/">{CITY_BY_SLUG[s]["name"]}</a>' for s in slugs)
-
 page("/hire-officials/", "Hire Officials",
      "Need referees or umpires for youth leagues, school games, or tournaments in the Denver metro? MHO assigns trained officials, with Arbiter scheduling.",
      "/hire-officials/",
