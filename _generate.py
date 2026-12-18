@@ -744,7 +744,7 @@ LOCATIONS_TITLES["/locations/federal-heights/"] = "Sports Officials in Federal H
 SEO_TITLES.update(LOCATIONS_TITLES)
 SEO_TITLES.update({
     "/hire-officials/": "Hire Officials for High School & Youth Games in Denver | MHO",
-    "/become-a-referee-colorado/": "How to Become a Referee in Colorado | Mile High Officials",
+    "/become-a-referee-colorado/": "How to Become a Referee in Colorado: Free to Join | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
 
@@ -984,7 +984,7 @@ page("/about-us/", "About Us",
     <section class="cta-band">
       <div class="wrap">
         <h2>Need officials who show up ready?</h2>
-        <p>Mile High Officials is ready to discuss assigning services, answer questions, and support your organization with a dependable, professional officiating program.</p>
+        <p>Mile High Officials is ready to discuss assigning services, answer questions, and support your organization with a dependable, professional officiating program. Learn how to <a href="/hire-officials/" style="color:inherit;text-decoration:underline">hire officials for high school games</a> and youth leagues in the Denver metro area.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/contact-us/">Talk with MHO</a>
           <a class="btn btn-secondary" href="mailto:admin@milehighofficials.com">Email admin@milehighofficials.com</a>
@@ -1191,7 +1191,7 @@ page("/board-of-directors/", "Board of Directors",
 """)
 
 page("/youth-sports-officials/", "Youth Sports Officials",
-     "Mile High Officials, a Colorado 501(c)(3) nonprofit, recruits, trains, and mentors youth sports referees, umpires, and officials. Find your path into officiating.",
+     "Become a youth sports official in Colorado with MHO: free to join, training and mentoring for new referees and umpires, $25–$60 per game in Denver metro.",
      "/youth-sports-officials/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -1273,7 +1273,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials</a>.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -2175,7 +2175,7 @@ page("/hire-officials/", "Hire Officials",
 """)
 
 page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
-     "How to become a referee in Colorado: free to join MHO, age 14+ for high school games, $25–$60 per game, and the certification group for each high school sport.",
+     "How to become a referee in Colorado: free to join MHO, age 14+ for high school games, $25–$60 per game, high school certification paths. Denver metro.",
      "/youth-sports-officials/",
 """    <section class="page-hero">
       <div class="wrap">
