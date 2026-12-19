@@ -133,7 +133,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -145,7 +145,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         city = CITY_BY_SLUG.get(path.strip("/").split("/")[-1]) if path.startswith("/locations/") else None
         if city or path == "/hire-officials/":
             graph.append({"@type": "Service", "@id": url + "#service",
-                          "name": f"Youth sports officials in {city['name']}, Colorado" if city else "Sports officials assigning",
+                          "name": f"Youth sports officials in {city['name']}, Colorado" if city else "Sports officiating services and officials assigning",
                           "serviceType": "Sports officiating and officials assigning",
                           "provider": {"@id": SITE + "/#organization"},
                           "areaServed": ({"@type": "City", "name": city["name"] + ", Colorado"} if city else DENVER_METRO),
@@ -456,7 +456,7 @@ PAGE_FAQS["/youth-sports-officials/"] = [
 SPORT_FAQS = {
     "youth-basketball": [
         ("When is basketball season for MHO officials?", "Basketball is a winter sport for Mile High Officials."),
-        ("What will I learn as a new basketball referee?", "Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure."),
+        ("What will I learn as a new basketball referee?", 'Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure. MHO is led by experienced officials, including <a href="/board-of-directors/#verne-harris">NCAA men’s basketball official Verne Harris</a> on our Board of Directors.'),
         ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
         ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games.'),
         ("Can MHO provide basketball officials for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request basketball officials from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
@@ -909,7 +909,7 @@ page("/about-us/", "About Us",
           <h3>Mile High Officials Inc</h3>
           <p>501(c)(3) nonprofit organization · EIN 45-5183098</p>
           <p>Erie, Colorado</p>
-          <p>Program and assigning fees and charitable gifts support our mission of recruiting, training, and mentoring new sports officials. Donations are tax-deductible to the extent allowed by law. <a href="/donate/">Ways to give</a>.</p>
+          <p>Program and assigning fees and charitable gifts support our mission of recruiting, training, and mentoring new sports officials. Donations are tax-deductible to the extent allowed by law. <a href="/donate/">Ways to give</a> · Meet our <a href="/board-of-directors/">Board of Directors</a>, including NCAA men’s basketball official <a href="/board-of-directors/#verne-harris">Verne Harris</a>.</p>
         </article>
         <div class="stats" style="margin-top:1.5rem">
           <div class="stat"><strong>Since 2008</strong><p>Serving the Denver metro area with a focus on consistency, preparation, and reputation.</p></div>
@@ -1455,7 +1455,7 @@ SPORT_PAGES = {
         title="Youth Volleyball Officials",
         kicker="Youth volleyball officials",
         h1="Become a youth volleyball official in Colorado.",
-        desc="Become a youth volleyball official in Colorado. Mile High Officials is recruiting volleyball referees for the fall season. Get trained and mentored.",
+        desc="Become a youth volleyball referee in Colorado: free to join Mile High Officials, training and mentoring, fall games in the Denver metro, $25–$60/game.",
         leads=[
             "Mile High Officials is recruiting youth volleyball officials, new volleyball referees, and experienced sports officials across the Denver metro area who want to stay close to the game. Volleyball is a fall sport for MHO, and officials are paid for the games they work.",
             "We help youth volleyball officials learn rules, positioning, signals, and match management so they step onto the court prepared and ready to run every set the right way.",
@@ -2054,7 +2054,7 @@ APPLY_FORM = f"""    <section class="page-hero">
 """
 
 page("/apply/", "Apply to Become a Sports Official",
-     "Apply to become a youth sports referee, umpire, or official in Colorado with Mile High Officials. Basketball, wrestling, volleyball, football, soccer, baseball, and more.",
+     "Apply to become a youth sports referee or umpire in the Denver metro area. Free to join Mile High Officials, $25–$60 per game, training and mentoring.",
      "/apply/", APPLY_FORM,
      extra_head='<script src="/assets/js/apply.js?v=ap4" defer></script>')
 
@@ -2104,7 +2104,7 @@ page("/hire-officials/", "Hire Officials",
 """    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">For leagues, schools, and tournaments</p>
-        <h1>Hire youth sports officials in the Denver metro area.</h1>
+        <h1>Hire officials for high school and youth games in the Denver metro area.</h1>
         <p class="lead">Mile High Officials Inc is a Colorado 501(c)(3) nonprofit that has assigned sports officials since 2008. We provide referees and umpires for youth and amateur leagues, school and high school games, and tournaments across the Denver metro area, backed by organized scheduling, site supervision, and constant communication.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/contact-us/">Request officials</a>
@@ -2141,7 +2141,7 @@ page("/hire-officials/", "Hire Officials",
             <li>Reliable assigning services built around consistency.</li>
             <li>Constant communication between clients, assignors, and officials.</li>
             <li>Officials are expected to arrive early, know the rules, communicate well, and manage each contest professionally.</li>
-            <li>Program and assigning fees support our nonprofit mission of recruiting, training, and mentoring new officials.</li>
+            <li>Program and assigning fees support our <a href="/about-us/">501(c)(3) nonprofit mission</a> of recruiting, training, and mentoring new officials, guided by our <a href="/board-of-directors/">Board of Directors</a> (including NCAA men’s basketball official <a href="/board-of-directors/#verne-harris">Verne Harris</a>).</li>
           </ul>
         </div>
       </div>
