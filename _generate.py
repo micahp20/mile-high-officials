@@ -75,7 +75,7 @@ SEO_TITLES = {
     "/donate/": "Donate to Mile High Officials | Colorado 501(c)(3)",
     "/board-of-directors/": "Board of Directors: Verne Harris, NCAA Referee | MHO",
     "/youth-sports-officials/": "Youth Sports Officials in Colorado | Mile High Officials",
-    "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees & Certification in Colorado | MHO",
     "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees in Colorado | Mile High Officials",
     "/youth-sports-officials/youth-wrestling/": "High School & Youth Wrestling Officials in Colorado | MHO",
     "/youth-sports-officials/youth-football/": "Youth Football Officials in Colorado | Mile High Officials",
@@ -107,8 +107,9 @@ def head_seo(path, full_title, description, crumb_name=None):
     if path.endswith(".html"):
         return ""
     url = SITE + path
+    page_type = "AboutPage" if path == "/about-us/" else ("ContactPage" if path == "/contact-us/" else "WebPage")
     page_node = {
-        "@type": "WebPage",
+        "@type": page_type,
         "@id": url + "#webpage",
         "url": url,
         "name": full_title,
@@ -150,6 +151,17 @@ def head_seo(path, full_title, description, crumb_name=None):
                           "provider": {"@id": SITE + "/#organization"},
                           "areaServed": ({"@type": "City", "name": city["name"] + ", Colorado"} if city else DENVER_METRO),
                           "url": url})
+    if path == "/locations/":
+        graph.append({
+            "@type": "ItemList",
+            "@id": url + "#cities",
+            "name": "Denver metro cities served by Mile High Officials",
+            "numberOfItems": len(CITIES),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": f"{c['name']}, Colorado", "url": f"{SITE}/locations/{c['slug']}/"}
+                for i, c in enumerate(CITIES)
+            ],
+        })
     if path == "/board-of-directors/":
         people = []
         for slug, name, role in BOARD:
@@ -227,6 +239,15 @@ def fix_heading_order(html):
     span = span.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
     return html.replace(main, main[:i] + span + main[j:])
 
+def _minify_css(raw):
+    s = re.sub(r"/\*.*?\*/", "", raw, flags=re.S)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*([{};,])\s*", r"\1", s)
+    s = s.replace(";}", "}")
+    return s.strip()
+
+INLINE_CSS = _minify_css((ROOT / "assets/css/styles.css").read_text())
+
 def page(path, title, description, active, content, extra_head=""):
     full_title = SEO_TITLES.get(path) or (HOME_TITLE if title == "Home" else f"{title} | Mile High Officials")
     if not path.endswith(".html") and "noindex" not in extra_head:
@@ -254,7 +275,7 @@ def page(path, title, description, active, content, extra_head=""):
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-v20-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-v15-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=seo6">
+  <style>{INLINE_CSS}</style>
 {GTAG}
   {extra_head}
 </head>
@@ -1197,7 +1218,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
       <div class="wrap">
         """ + sport_nav("/youth-sports-officials/") + """
         <p class="eyebrow">Youth sports referee recruiting</p>
-        <h1>There’s a nationwide shortage of youth sports referees.</h1>
+        <h1>Youth sports officials in Colorado: referees and umpires needed.</h1>
         <p class="lead">Mile High Officials is recruiting youth sports referees, umpires, and officials across the Denver metro area. If you love sports, want to give back, and are ready to lead with confidence, this is a real opportunity. Officials are paid for the games they work. There is no fee to join Mile High Officials as an official.</p>
         <p class="lead">Sports officials play a vital role in shaping the quality of youth athletic programs. It is a challenging job, but when handled the right way, it is rewarding, respected, and deeply connected to the sports you love.</p>
         """ + sport_hero_actions("Apply to officiate youth sports") + """
@@ -1282,8 +1303,8 @@ page("/youth-sports-officials/", "Youth Sports Officials",
         <h2>Youth sports need more strong officials.</h2>
         <p>If you are ready to become a youth sports referee, youth sports umpire, or youth sports official in Colorado, contact Mile High Officials today and start the process.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/contact-us/">Request more info</a>
-          <a class="btn btn-secondary" href="mailto:admin@milehighofficials.com">Email admin@milehighofficials.com</a>
+          <a class="btn btn-primary" href="/apply/">Apply to become an official</a>
+          <a class="btn btn-secondary" href="/hire-officials/">Hire officials</a>
         </div>
       </div>
     </section>
@@ -1689,7 +1710,7 @@ f"""    <section class="page-hero">
         <p class="eyebrow">{escape(s['kicker'])}</p>
         <h1>{escape(s['h1'])}</h1>
         {''.join(f'<p class="lead">{escape(t)}</p>' for t in s['leads'])}
-        <p class="lead">There is no fee to join Mile High Officials as an official.</p>
+        <p class="lead">Officials are paid $25 to $60 per game, must be at least 14 to work high school games, and pay no fee to join Mile High Officials.</p>
         {sport_hero_actions(s['cta'][0], APPLY_SLUG[slug])}
       </div>
     </section>
@@ -1715,8 +1736,8 @@ f"""    <section class="page-hero">
         <h2>{escape(s['band_title'])}</h2>
         <p>{escape(s['band_text'])}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="{primary_href}">{escape(s['band_primary'][0])}</a>
-          <a class="btn btn-secondary" href="/contact-us/">Request more info</a>
+          <a class="btn btn-primary" href="/apply/?sport={APPLY_SLUG[slug]}">{'Apply to umpire baseball' if slug == 'youth-baseball' else 'Apply to officiate ' + SPORT_LABEL[slug].lower()}</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
         </div>
       </div>
     </section>
@@ -1729,7 +1750,7 @@ page("/contact-us/", "Contact Us",
       <div class="wrap">
         <p class="eyebrow">Contact Us</p>
         <h1>Ready to talk about officials?</h1>
-        <p class="lead">Whether you want to become a youth sports official or need dependable assigning support for your organization, Mile High Officials is ready to connect.</p>
+        <p class="lead">Whether you want to <a href="/apply/">apply to become a youth sports official</a> or <a href="/hire-officials/">hire sports officials</a> for your league, school, or tournament, Mile High Officials is ready to connect.</p>
         <p class="lead">Email us directly at <a href="mailto:admin@milehighofficials.com">admin@milehighofficials.com</a>.</p>
         <div class="actions">
           <a class="btn btn-primary" href="tel:7204320354">Call 720-432-0354</a>
@@ -2262,7 +2283,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
 """)
 
 page("/locations/", "Denver Metro Locations",
-     "Mile High Officials recruits and assigns youth sports officials across the Denver metro area, from Denver, Aurora, and Lakewood to Boulder and Longmont.",
+     "Become a youth sports official in 30 Denver metro cities, from Denver and Aurora to Boulder and Longmont. Free to join, $25–$60/game, or hire officials.",
      "/locations/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -2406,7 +2427,7 @@ Key facts:
 - Who it serves: new and experienced officials who want to referee or umpire in Colorado, and leagues, schools, and tournaments that need officials and assigning services.
 - How to become an official: apply online at {SITE}/apply/
 - Contact: 720-432-0354, admin@milehighofficials.com
-- Service area: Denver metro area, Colorado.\n- Pay: officials are paid $25 to $60 per game. Minimum age: 14 for high school games.
+- Service area: Denver metro area, Colorado (including Boulder and Longmont).\n- Pay: officials are paid $25 to $60 per game. Minimum age: 14 for high school games.\n- Assigning for leagues & schools: 250+ officials, 24/7 Arbiter Sports scheduling, site supervisors, and $3M insurance coverage ({SITE}/hire-officials/).
 
 ## Main pages
 """ + "\n".join(_llms_line(*x) for x in _main) + """
