@@ -76,12 +76,12 @@ SEO_TITLES = {
     "/board-of-directors/": "Board of Directors: Verne Harris, NCAA Referee | MHO",
     "/youth-sports-officials/": "Youth Sports Officials in Colorado | Mile High Officials",
     "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees & Certification in Colorado | MHO",
-    "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees & Training in Colorado | MHO",
     "/youth-sports-officials/youth-wrestling/": "High School & Youth Wrestling Officials in Colorado | MHO",
-    "/youth-sports-officials/youth-football/": "Youth Football Officials in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-football/": "Youth Football Referees & Certification in Colorado | MHO",
     "/youth-sports-officials/youth-baseball/": "Youth Baseball Umpires & Umpire Training in Colorado | MHO",
     "/youth-sports-officials/youth-volleyball/": "Youth Volleyball Referees in Colorado | Mile High Officials",
-    "/youth-sports-officials/youth-flag-football/": "Flag Football Referees in Colorado | Mile High Officials",
+    "/youth-sports-officials/youth-flag-football/": "Youth Flag Football Officials & Referees in Colorado | MHO",
     "/contact-us/": "Contact Mile High Officials | Colorado Sports Officials",
     "/apply/": "Apply to Become a Referee in Colorado | Mile High Officials",
     "/privacy-policy/": "Privacy Policy | Mile High Officials, Colorado Nonprofit",
@@ -908,7 +908,7 @@ page("/", "Home",
 """, extra_head='<link rel="preload" as="image" href="/assets/img/hero-court.svg" type="image/svg+xml" fetchpriority="high">')
 
 page("/about-us/", "About Us",
-     "Mile High Officials Inc is a 501(c)(3) nonprofit (EIN 45-5183098) that recruits, trains, and assigns youth sports officials across the Denver metro area.",
+     "Mile High Officials Inc (501(c)(3), EIN 45-5183098) has recruited, trained, and assigned Denver metro sports officials since 2008. 250+ officials, free to join.",
      "/about-us/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -965,7 +965,7 @@ page("/about-us/", "About Us",
           <div class="list-block">
             <h3>For leagues and tournaments</h3>
             <ul class="plain-list">
-              <li>Reliable assigning services built around consistency.</li>
+              <li>Reliable <a href="/hire-officials/">sports officiating services and game assigning</a> built around consistency.</li>
               <li>Constant communication between clients, assignors, and officials.</li>
               <li>Site supervisors available to address concerns and issues.</li>
               <li>Program and assigning fees that support our nonprofit mission of developing officials.</li>
@@ -2203,6 +2203,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
         <p class="eyebrow">Guide</p>
         <h1>How to become a referee or sports official in Colorado.</h1>
         <p class="lead">Youth sports across the country need more officials, and Colorado is no exception. This guide explains how to get started as a referee, umpire, or sports official in the Denver metro area, what to expect, and how Mile High Officials helps new officials get on the field.</p>
+        <p class="lead"><strong>Pay:</strong> """ + PAY + """ · <strong>High school games:</strong> age 14+ · <strong>Cost to join:</strong> free. MHO contacts applicants within 2–3 business days.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/apply/">Apply to become an official</a>
           <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
@@ -2325,6 +2326,7 @@ f"""    <section class="page-hero">
         <p class="eyebrow">Denver metro · {c['name']}</p>
         <h1>Youth sports officials in {c['name']}, Colorado.</h1>
         <p class="lead">{c['intro']} Mile High Officials recruits, trains, and assigns referees and umpires for youth and amateur sports across the Denver metro area, and {c['name']} officials are part of that team.</p>
+        <p class="lead"><strong>Pay:</strong> {PAY} · <strong>High school games:</strong> age 14+ · <strong>Cost to join:</strong> free.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/apply/">Become an official</a>
           <a class="btn btn-secondary" href="/hire-officials/">Hire officials</a>
@@ -2357,7 +2359,7 @@ f"""    <section class="page-hero">
         <div class="section-head">
           <p class="eyebrow">For leagues and schools</p>
           <h2>Need officials in {c['name']}?</h2>
-          <p>Mile High Officials provides assigning support with Arbiter Sports scheduling, site supervisors, and constant communication. <a href="/hire-officials/">Learn how to hire officials</a> or <a href="/contact-us/">contact us</a>.</p>
+          <p>Mile High Officials provides assigning support with Arbiter Sports scheduling, site supervisors, and constant communication. <a href="/hire-officials/">Hire officials for high school and youth games</a> or <a href="/contact-us/">contact us</a>.</p>
           <p>Nearby: {city_card_links(c['nearby'])}. See all <a href="/locations/">Denver metro locations</a>.</p>
         </div>
       </div>
