@@ -46,6 +46,12 @@ SPORTS = [
     ("/youth-sports-officials/youth-flag-football/", "Flag Football"),
 ]
 
+NAV_GUIDES = [
+    ("/become-a-referee-colorado/", "How to become a referee"),
+    ("/become-a-baseball-umpire-colorado/", "How to become an umpire"),
+    ("/hire-officials/", "Hire officials"),
+]
+
 ORG = {
     "@type": ["NGO", "SportsOrganization"],
     "@id": SITE + "/#organization",
@@ -197,6 +203,9 @@ def nav_html(active):
     for href, label in SPORTS:
         cur = ' aria-current="page"' if active == href else ""
         parts.append(f'<a href="{href}"{cur}>{label}</a>')
+    # Guides and hire page also sit in the menu so Google and visitors can reach them from every page.
+    for href, label in NAV_GUIDES:
+        parts.append(f'<a href="{href}">{label}</a>')
     drop_links = "\n            ".join(parts)
     drop_open = " is-open" if active.startswith("/youth-sports-officials") else ""
     return f"""    <nav class="nav" id="site-nav" aria-label="Primary">
@@ -2533,6 +2542,13 @@ for path, _t, _d in INDEXABLE:
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
 print("wrote sitemap.xml", len(INDEXABLE), "urls")
+
+# Temporary (added Dec 22 2026): old URLs Google still has indexed. Listing them prompts a recrawl so it sees the
+# permanent redirects. Remove this file and its GSC entry once they drop out of the index (review ~Jan 31 2027).
+LEGACY_INDEXED = ["/youth-sports-referee", "/youth-sports-referee/soccer", "/about-us", "/contact-us", "/home", "/donate",
+                  "/youth-sports-officials/youth-football", "/youth-sports-officials/youth-soccer"]
+(ROOT / "sitemap-legacy.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "\n".join(f"  <url><loc>{SITE}{x}</loc></url>" for x in LEGACY_INDEXED) + "\n</urlset>\n")
 
 # vercel.json redirects (generated): legacy Wix URLs + every page's no-slash URL -> canonical slash URL (308).
 # Exact paths only, so /api/* (POST /api/apply) is never redirected.
