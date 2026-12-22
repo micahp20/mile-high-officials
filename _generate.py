@@ -99,6 +99,8 @@ BOARD = [("verne-harris", "Verne Harris", "NCAA Men’s Basketball Official"),
          ("josh-cochran", "Josh Cochran", "Executive Director, Stargate Charter School"),
          ("jon-sanders", "Jon Sanders", "Founder/CEO, 50-Allstars")]
 
+import datetime as _dtm
+YEAR = _dtm.date.today().year
 INDEXABLE = []  # filled by page(); used to write sitemap.xml and llms.txt
 ALL_PATHS = []  # every generated page path; used for no-slash -> slash 308s in vercel.json
 
@@ -117,6 +119,8 @@ def head_seo(path, full_title, description, crumb_name=None):
         "isPartOf": {"@id": SITE + "/#website"},
         "publisher": {"@id": SITE + "/#organization"},
     }
+    if path in LASTMODS:
+        page_node["dateModified"] = LASTMODS[path]["date"]
     graph = [ORG,
              {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Mile High Officials",
               "publisher": {"@id": SITE + "/#organization"}},
@@ -134,7 +138,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -248,10 +252,22 @@ def _minify_css(raw):
 
 INLINE_CSS = _minify_css((ROOT / "assets/css/styles.css").read_text())
 
+# path -> {"hash", "date"}; a page's date moves only when its own title, meta or main content changes.
+LASTMOD_FILE = ROOT / "_lastmod.json"
+LASTMODS = json.loads(LASTMOD_FILE.read_text()) if LASTMOD_FILE.exists() else {}
+
+def page_lastmod(path, full_title, description, content):
+    import datetime as _dt, hashlib as _hl
+    h = _hl.sha256("\n".join((full_title, description, content)).encode()).hexdigest()[:16]
+    if LASTMODS.get(path, {}).get("hash") != h:
+        LASTMODS[path] = {"hash": h, "date": _dt.date.today().isoformat()}
+    return LASTMODS[path]["date"]
+
 def page(path, title, description, active, content, extra_head=""):
     full_title = SEO_TITLES.get(path) or (HOME_TITLE if title == "Home" else f"{title} | Mile High Officials")
     if not path.endswith(".html") and "noindex" not in extra_head:
         INDEXABLE.append((path, full_title, description))
+        page_lastmod(path, full_title, description, content)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -335,7 +351,7 @@ def page(path, title, description, active, content, extra_head=""):
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 Mile High Officials Inc. Mile High Officials Inc is a 501(c)(3) nonprofit organization. EIN 45-5183098. Donations are tax-deductible to the extent allowed by law.</div>
+        <div>© {YEAR} Mile High Officials Inc. Mile High Officials Inc is a 501(c)(3) nonprofit organization. EIN 45-5183098. Donations are tax-deductible to the extent allowed by law.</div>
         <div><a href="/privacy-policy/">Privacy Policy</a> · <a href="/contact-us/">Contact</a></div>
       </div>
     </div>
@@ -478,6 +494,7 @@ SPORT_FAQS = {
     "youth-basketball": [
         ("When is basketball season for MHO officials?", "Basketball is a winter sport for Mile High Officials."),
         ("What will I learn as a new basketball referee?", 'Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure. MHO is led by experienced officials, including <a href="/board-of-directors/#verne-harris">NCAA men’s basketball official Verne Harris</a> on our Board of Directors.'),
+        ("How old do you have to be to referee basketball?", 'With Mile High Officials, you must be at least 14 to referee high school basketball games. You do not need experience to <a href="/apply/?sport=basketball">apply</a>, and there is no fee to join.'),
         ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
         ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games.'),
         ("Can MHO provide basketball officials for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request basketball officials from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
@@ -505,9 +522,10 @@ SPORT_FAQS = {
     ],
     "youth-baseball": [
         ("When does MHO need baseball umpires?", "Baseball is a spring sport for Mile High Officials."),
+        ("How do I become a baseball umpire in Colorado?", 'Decide which level you want to work, learn the rules and two-umpire mechanics, and sign up before the spring season. Our guide on <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a> compares the youth, Little League, and high school paths.'),
         ("What will I learn as a new umpire?", "Mechanics, positioning, strike zone consistency, and professional communication with coaches."),
         ("Do I need to be certified to become a baseball umpire?", 'Not to apply with MHO. Mile High Officials trains and mentors new umpires. For high school baseball, the <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association</a> handles umpire training and development, and CHSAA registers officials by sport.'),
-        ("Are there umpire classes near me in the Denver area?", 'After you <a href="/apply/?sport=baseball">apply</a>, MHO contacts you within 2–3 business days about next steps and training in the Denver metro area. High school umpires can also find area meetings and clinics on the CHSBUA website.'),
+        ("Are there umpire classes near me in the Denver area?", 'After you <a href="/apply/?sport=baseball">apply</a>, MHO contacts you within 2–3 business days about next steps and training in the Denver metro area. High school umpires can also find area meetings and clinics on the CHSBUA website. Our <a href="/become-a-baseball-umpire-colorado/#umpire-classes">baseball umpire guide</a> lists the 2027 Denver-area meetings.'),
         ("Can MHO provide umpires for our baseball league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request baseball umpires from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
         ("Can I umpire in another season too?", 'Yes. Many umpires also officiate fall or winter sports, such as <a href="/youth-sports-officials/youth-football/">football</a> or <a href="/youth-sports-officials/youth-basketball/">basketball</a>.'),
     ],
@@ -533,6 +551,8 @@ PAGE_FAQS["/hire-officials/"] = [
     ("How do schedules and assignments work?", "MHO uses Arbiter Sports, so your schedule and officials’ assignments are visible and accessible 24/7."),
     ("Are MHO officials insured?", "Mile High Officials carries $3M in insurance coverage for contracted officials, staff members, and the groups it assigns for."),
     ("Can MHO provide officials for high school and school games?", "Yes. Mile High Officials provides officials for schools as well as youth leagues and tournaments, and its staff of 250+ officials includes many who work high school and collegiate levels. Officials must be at least 14 to work high school games."),
+    ("How much does it cost to hire officials?", 'It depends on the sport, level, crew size, number of games, and location, so MHO answers with details for your schedule. <a href="/contact-us/">Send your dates</a> or call 720-432-0354.'),
+    ("Can we request officials for a single tournament or event?", "Yes. MHO assigns officials for tournaments as well as league and school schedules. Site supervisors are available to address concerns at events."),
     ("How do I request officials?", 'Call 720-432-0354, email admin@milehighofficials.com, or send a message through our <a href="/contact-us/">contact page</a> with your sport, dates, and number of games.'),
 ]
 
@@ -766,6 +786,7 @@ SEO_TITLES.update(LOCATIONS_TITLES)
 SEO_TITLES.update({
     "/hire-officials/": "Hire Officials for High School & Youth Games in Denver | MHO",
     "/become-a-referee-colorado/": "How to Become a Referee in Colorado: Free to Join | MHO",
+    "/become-a-baseball-umpire-colorado/": "How to Become a Baseball Umpire in Colorado (2027) | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
 
@@ -1294,7 +1315,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -1545,7 +1566,7 @@ SPORT_DEEP = {
     "youth-baseball": dict(
         kicker="Umpire training",
         h2="Baseball umpire training, certification, and staffing in the Denver metro.",
-        intro="Baseball is a spring sport for Mile High Officials, so the time to apply is before the season starts. Here is how umpiring works with MHO and in Colorado high school baseball.",
+        intro="Baseball is a spring sport for Mile High Officials, so the time to apply is before the season starts. In 2027, CHSAA lists March 1 as the first high school baseball practice and March 6 as the first scrimmage or contest.",
         cards=[
             {"title": "Umpire training with MHO", "text": "You do not need a certification to apply. MHO trains new umpires on plate and base mechanics, positioning, strike zone consistency, and calm communication with coaches, with mentoring from experienced officials."},
             {"title": "High school umpire certification", "text": 'High school baseball in Colorado is a spring sport sanctioned by CHSAA. The <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association</a> runs umpire training and development and takes interest forms from new umpires, and the <a href="https://officials.chsaa.org/" rel="noopener">CHSAA Officials Center</a> handles registration by sport. MHO officials must be at least 14 to work high school games.'},
@@ -2168,7 +2189,25 @@ page("/hire-officials/", "Hire Officials",
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="plan">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Plan your season</p>
+          <h2>What to have ready when you hire officials for high school games.</h2>
+          <p>Athletic directors, league directors, and tournament organizers get a faster answer when the first message covers the basics below. Send what you have; the rest can follow.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Sport, level, and rules", "text": "List each level separately: varsity, junior varsity, freshman, middle school, or youth age group. Note the rule set and any league changes, such as shorter periods or a running clock."},
+            {"title": "Dates, times, and sites", "text": "Include start times, how many fields, courts, or mats run at once, and the time between games. Back-to-back games at one site are easier to cover than single games spread across town."},
+            {"title": "Crew size", "text": 'Tell us how many officials you want per game. As a local example, the <a href="https://denverfootballofficials.com/cfoa-mechanics/" rel="noopener">Denver Football Officials Association</a> follows a five-person crew manual and uses crews of four on many sub-varsity games.'},
+            {"title": "School or CHSAA requirements", "text": 'For high school contests, tell us about any registration or certification your school or league requires. Each sport in Colorado has its own officials association; see the <a href="/become-a-referee-colorado/#by-sport">list by sport</a>.'},
+            {"title": "Game-day contact", "text": "Name the person officials should look for on arrival, plus parking, check-in, and a place to change. Include how weather or schedule changes will be shared."},
+            {"title": "Ask early", "text": 'Send dates as soon as they are set. For spring 2027, <a href="https://chsaanow.com/calendar/2027/3" rel="noopener">CHSAA’s calendar</a> lists the first high school baseball and girls soccer practices on March 1 and first contests from March 6.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Getting started</p>
@@ -2182,7 +2221,7 @@ page("/hire-officials/", "Hire Officials",
         <p style="margin-top:1.25rem">Serving the Denver metro area, including """ + city_card_links([c["slug"] for c in CITIES]) + """. See all <a href="/locations/">Denver metro locations</a>.</p>
       </div>
     </section>
-""" + faq_section("/hire-officials/", "Questions from leagues and schools") + """
+""" + faq_section("/hire-officials/", "Questions from leagues and schools", alt=False) + """
     <section class="cta-band">
       <div class="wrap">
         <h2>Need officials for your league, school, or tournament?</h2>
@@ -2249,7 +2288,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
             <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/youth-sports-officials/youth-flag-football/#flag-football-paths">Flag football details</a>.</li>
             <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. <a href="/youth-sports-officials/youth-soccer/#spring-soccer">Soccer details</a>.</li>
             <li><strong>Volleyball:</strong> <a href="https://cvoaref.org/new-official-info/" rel="noopener">Colorado Volleyball Officials Association (CVOA)</a>; girls play in the fall, boys in the spring. <a href="/youth-sports-officials/youth-volleyball/">Volleyball details</a>.</li>
-            <li><strong>Baseball:</strong> <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association (CHSBUA)</a>, a spring sport. <a href="/youth-sports-officials/youth-baseball/#umpire-training">Baseball details</a>.</li>
+            <li><strong>Baseball:</strong> <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association (CHSBUA)</a>, a spring sport. <a href="/become-a-baseball-umpire-colorado/">How to become a baseball umpire</a>.</li>
           </ul>
           <p>Each association sets its own fees, dates, and requirements, so check its site before you register. To work youth and amateur games with MHO, you only need to <a href="/apply/">apply</a>: it is free, and MHO trains you.</p>
         </div>
@@ -2278,6 +2317,113 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
         <div class="actions">
           <a class="btn btn-primary" href="/apply/">Apply now</a>
           <a class="btn btn-secondary" href="/contact-us/">Request more info</a>
+        </div>
+      </div>
+    </section>
+""")
+
+PAGE_FAQS["/become-a-baseball-umpire-colorado/"] = [
+    ("Do I need a certification to umpire baseball?", 'Not to apply with MHO, and not for Little League, which says it has <a href="https://www.littleleague.org/help-center/what-is-the-criteria-for-becoming-a-certified-little-league-umpire/" rel="noopener">no certification requirement</a> for its volunteer umpires. High school baseball has its own registration through CHSBUA and CHSAA.'),
+    ("How old do I have to be to umpire baseball?", "With Mile High Officials, you must be at least 14 to work high school games. Other leagues set their own minimum ages, so ask the league you want to work for."),
+    ("How much do baseball umpires get paid?", f"Mile High Officials pays officials {PAY} for the games they work. Other leagues and associations set their own rates."),
+    ("When should I sign up for the spring season?", "December and January are a good window. That leaves time to learn the rules and attend training before high school practice opens on March 1, 2027."),
+    ("Do I need to have played baseball?", "No. Playing experience helps you read the game, but MHO trains new umpires on rules, positioning, and mechanics, and experience is not required to apply."),
+    ("Is umpire school required?", "No. Local training, association meetings, and mentoring are the usual starting point for youth and high school baseball."),
+]
+
+page("/become-a-baseball-umpire-colorado/", "How to Become a Baseball Umpire in Colorado",
+     "How to become a baseball umpire in Colorado: youth, Little League, and high school paths, 2027 Denver-area umpire classes, costs, gear, and season dates.",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Umpire guide, spring 2027</p>
+        <h1>How to become a baseball umpire in Colorado.</h1>
+        <p class="lead">You can start umpiring youth baseball without a certification. High school baseball takes a separate registration. This guide covers both, with the dates, costs, and training options for the Denver metro area.</p>
+        <p class="lead"><strong>With MHO:</strong> """ + PAY + """ · age 14+ for high school games · free to join.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=baseball">Apply to umpire baseball</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three ways to start umpiring.</h2>
+          <p>Many umpires work more than one of these. Start with the level that fits your experience.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth baseball with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. No experience, certification, or joining fee is needed. See <a href="/youth-sports-officials/youth-baseball/">youth baseball umpiring with MHO</a>.'},
+            {"title": "Little League", "text": 'Little League expects its umpires to be volunteers and does not issue an official certification. Your local league’s Umpire-in-Chief handles training. <a href="https://www.littleleague.org/help-center/what-is-the-criteria-for-becoming-a-certified-little-league-umpire/" rel="noopener">Read the Little League policy</a>.'},
+            {"title": "High school baseball", "text": 'Register with the <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association (CHSBUA)</a> and with CHSAA. New umpires can start with the interest form on the CHSBUA home page.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="high-school">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">High school path</p>
+          <h2>How to become a high school baseball umpire.</h2>
+          <p>CHSBUA’s Denver area directors describe registration as two parts. The fees below are the ones they published for 2025–26, so confirm the current amounts when you register.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>1. Register with CHSBUA.</strong> The 2025–26 fee was $50, paid online through Arbiter.</li>
+            <li><strong>2. Register with CHSAA.</strong> For 2025–26 this covered insurance ($10 a year), Arbiter access ($13.75 per sport), and a background check ($13 every three years).</li>
+            <li><strong>3. Attend new umpire training.</strong> CHSBUA’s 2026–27 calendar puts it in January, followed by two-umpire training in February and March.</li>
+            <li><strong>4. Pass the test.</strong> The same calendar lists March 1, 2027 as the association test deadline to be eligible for season games.</li>
+          </ul>
+          <p>Sources: <a href="https://www1.arbitersports.com/front/105775/Site/ASO-News/Area-1" rel="noopener">Denver Area 1 directors’ message</a> and the season dates on <a href="https://www.chsbua.com/" rel="noopener">chsbua.com</a>. MHO does not set these fees or dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="umpire-classes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Umpire classes near Denver</p>
+          <h2>Baseball umpire training and 2027 dates.</h2>
+        </div>
+        """ + cards_html([
+            {"title": "Training with MHO", "text": 'MHO covers rules, plate and base positioning, strike zone consistency, and communication with coaches. After you apply, we contact you within 2–3 business days about next steps.'},
+            {"title": "CHSBUA Denver meetings", "text": 'Area 1 lists 7 PM membership meetings at Englewood High School on January 25, February 22, March 22, and April 26, with virtual meetings on March 8 and April 12. <a href="https://www.chsbua.com/Area_1_Meetings.html" rel="noopener">Check the Area 1 page</a> for changes and new umpire classes.'},
+            {"title": "High school season", "text": '<a href="https://chsaanow.com/calendar/2027/3" rel="noopener">CHSAA’s calendar</a> lists the first baseball practice on March 1, 2027 and the first scrimmage or contest on March 6.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">First games</p>
+          <h2>What new umpires should learn first.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "A steady strike zone", "text": "Track the ball all the way to the mitt, pause, then call it. Coaches and players adjust to a zone that stays the same from the first inning to the last."},
+            {"num": "02", "title": "Angle before distance", "text": "On the bases, get a clear view of the ball, the bag, and the tag. A good angle from farther away usually beats a blocked view up close."},
+            {"num": "03", "title": "Two-umpire coverage", "text": "Most new umpires work with one partner. Before the first pitch, agree on who takes fly balls, who covers third, and how you will signal each other."},
+            {"num": "04", "title": "The rules that come up most", "text": "Study the infield fly, force and tag plays, obstruction and interference, balks, and overthrows. Ask for each league’s own rules on pitch counts and time limits."},
+            {"num": "05", "title": "Calm conversations", "text": "Listen, answer the question that was asked, and get back to the game. Short, polite answers end most disagreements."},
+            {"num": "06", "title": "The right gear", "text": "Plate umpires wear a mask, chest protector, and shin guards. Also bring a plate brush, a ball-strike indicator, and a ball bag. Ask about the required shirt before you buy one."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section("Baseball", "baseball", alt=False).replace("How to become a baseball official with MHO.", "How to start umpiring with MHO.") + faq_section("/become-a-baseball-umpire-colorado/", "Baseball umpire FAQ", alt=True) + """
+    <section class="section">
+      <div class="wrap">
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Running a baseball league or tournament? <a href="/hire-officials/">Hire baseball umpires through MHO</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Umpire baseball this spring.</h2>
+        <p>Apply now to start training before the 2027 season. It is free to join Mile High Officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=baseball">Apply to umpire baseball</a>
+          <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
         </div>
       </div>
     </section>
@@ -2379,10 +2525,11 @@ f"""    <section class="page-hero">
 
 # ----- sitemap.xml, robots.txt, llms.txt (generated; do not hand-edit) -----
 import datetime
-LASTMOD = datetime.date.today().isoformat()
+LASTMODS = {k: LASTMODS[k] for k, _t, _d in INDEXABLE}
+LASTMOD_FILE.write_text(json.dumps(LASTMODS, indent=1) + "\n")
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for path, _t, _d in INDEXABLE:
-    sm.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{LASTMOD}</lastmod></url>")
+    sm.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{LASTMODS[path]["date"]}</lastmod></url>")
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
 print("wrote sitemap.xml", len(INDEXABLE), "urls")

@@ -190,6 +190,11 @@
       "permanent": true
     },
     {
+      "source": "/become-a-baseball-umpire-colorado",
+      "destination": "/become-a-baseball-umpire-colorado/",
+      "permanent": true
+    },
+    {
       "source": "/locations",
       "destination": "/locations/",
       "permanent": true
