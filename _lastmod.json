@@ -16,8 +16,8 @@
   "date": "2026-12-17"
  },
  "/youth-sports-officials/": {
-  "hash": "2e5e2354f2f3e2eb",
-  "date": "2026-12-22"
+  "hash": "3e7427157ce0e610",
+  "date": "2026-12-24"
  },
  "/youth-sports-officials/youth-basketball/": {
   "hash": "07fbffaaadf28fd1",
@@ -28,8 +28,8 @@
   "date": "2026-12-21"
  },
  "/youth-sports-officials/youth-wrestling/": {
-  "hash": "60a2fa440f4d0199",
-  "date": "2026-12-20"
+  "hash": "163dcdb4cbdc8607",
+  "date": "2026-12-24"
  },
  "/youth-sports-officials/youth-football/": {
   "hash": "fb4cf0b6a25dfd9d",
@@ -64,12 +64,16 @@
   "date": "2026-12-22"
  },
  "/become-a-referee-colorado/": {
-  "hash": "e4aeb3817ebcae06",
-  "date": "2026-12-22"
+  "hash": "fd3062fe4d035ca5",
+  "date": "2026-12-24"
  },
  "/become-a-baseball-umpire-colorado/": {
   "hash": "105ffeb0048fb76d",
   "date": "2026-12-22"
+ },
+ "/become-a-wrestling-referee-colorado/": {
+  "hash": "241ecb6c96aab262",
+  "date": "2026-12-24"
  },
  "/locations/": {
   "hash": "ebf4061d42f2d731",

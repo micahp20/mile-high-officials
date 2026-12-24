@@ -49,6 +49,7 @@ SPORTS = [
 NAV_GUIDES = [
     ("/become-a-referee-colorado/", "How to become a referee"),
     ("/become-a-baseball-umpire-colorado/", "How to become an umpire"),
+    ("/become-a-wrestling-referee-colorado/", "How to become a wrestling referee"),
     ("/hire-officials/", "Hire officials"),
 ]
 
@@ -144,7 +145,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -520,7 +521,7 @@ SPORT_FAQS = {
         ("What makes a good wrestling official?", "Discipline, composure, sharp positioning, and the confidence to make close calls and manage the mat."),
         ("Can I work another winter sport too?", 'Yes. <a href="/youth-sports-officials/youth-basketball/">Basketball</a> is also a winter sport for MHO.'),
         ("Can MHO provide wrestling officials for our event?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request wrestling officials from MHO</a>. Assignments run through Arbiter Sports, and MHO carries $3M in insurance coverage.'),
-        ("How do I become a high school wrestling referee in Colorado?", 'High school wrestling in Colorado is sanctioned by CHSAA. To officiate CHSAA-sanctioned events, wrestling officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test and attend a rules clinic plus two work sessions. MHO officials must be at least 14 to work high school games, there is no fee to join MHO, and MHO trains and mentors new wrestling officials. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> or <a href="/apply/">apply online</a>.'),
+        ("How do I become a high school wrestling referee in Colorado?", 'High school wrestling in Colorado is sanctioned by CHSAA. To officiate CHSAA-sanctioned events, wrestling officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test and attend a rules clinic plus two work sessions. MHO officials must be at least 14 to work high school games, there is no fee to join MHO, and MHO trains and mentors new wrestling officials. Our guide on <a href="/become-a-wrestling-referee-colorado/">how to become a wrestling referee in Colorado</a> has the steps, dates, and scoring basics.'),
     ],
     "youth-football": [
         ("When does MHO need football officials?", "Football is a fall sport for Mile High Officials."),
@@ -796,6 +797,7 @@ SEO_TITLES.update({
     "/hire-officials/": "Hire Officials for High School & Youth Games in Denver | MHO",
     "/become-a-referee-colorado/": "How to Become a Referee in Colorado: Free to Join | MHO",
     "/become-a-baseball-umpire-colorado/": "How to Become a Baseball Umpire in Colorado (2027) | MHO",
+    "/become-a-wrestling-referee-colorado/": "How to Become a Wrestling Referee in Colorado | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
 
@@ -1324,7 +1326,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. For winter, see <a href="/become-a-wrestling-referee-colorado/">how to become a wrestling referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -1591,7 +1593,7 @@ SPORT_DEEP = {
         intro="Wrestling is a winter sport for MHO. If you want to officiate high school wrestling as well as youth events, here is how the paths fit together.",
         cards=[
             {"title": "Start with MHO", "text": "MHO trains and mentors new wrestling officials on rules, mat positioning, match control, and administration. Experience helps, but it is not required, and there is no fee to join MHO."},
-            {"title": "CHSAA wrestling registration", "text": 'To officiate CHSAA-sanctioned wrestling, officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test, then attend a rules clinic and two work sessions. CWOA sets its own registration fee and dates; as of December 2026 its site says 2026–27 registration is closed and reopens in April 2027.'},
+            {"title": "CHSAA wrestling registration", "text": 'To officiate CHSAA-sanctioned wrestling, officials register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: pass the rules test, then attend a rules clinic and two work sessions. CWOA sets its own registration fee and dates; as of December 2026 its site says 2026–27 registration is closed and reopens in April 2027. <a href="/become-a-wrestling-referee-colorado/#high-school">See each step</a>.'},
             {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
             {"title": "Wrestling officials for events", "text": 'Hosting duals or a tournament in the Denver metro area? <a href="/hire-officials/">Request wrestling officials from MHO</a>; assignments run through Arbiter Sports.'},
         ],
@@ -2292,7 +2294,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
           <h3>High school officials associations in Colorado, by sport</h3>
           <ul class="plain-list">
             <li><strong>Basketball:</strong> certified through IAABO (online course and certification exam); see the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a>. Denver is Area 8. <a href="/youth-sports-officials/youth-basketball/#basketball-certification">Basketball details</a>.</li>
-            <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/youth-sports-officials/youth-wrestling/#high-school-wrestling">Wrestling details</a>.</li>
+            <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/become-a-wrestling-referee-colorado/">How to become a wrestling referee</a>.</li>
             <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/youth-sports-officials/youth-football/#football-certification">Football details</a>.</li>
             <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/youth-sports-officials/youth-flag-football/#flag-football-paths">Flag football details</a>.</li>
             <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. <a href="/youth-sports-officials/youth-soccer/#spring-soccer">Soccer details</a>.</li>
@@ -2432,6 +2434,135 @@ page("/become-a-baseball-umpire-colorado/", "How to Become a Baseball Umpire in 
         <p>Apply now to start training before the 2027 season. It is free to join Mile High Officials.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/apply/?sport=baseball">Apply to umpire baseball</a>
+          <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
+        </div>
+      </div>
+    </section>
+""")
+
+PAGE_FAQS["/become-a-wrestling-referee-colorado/"] = [
+    ("Do I need a certification to referee wrestling?", 'Not to apply with MHO. We train new wrestling officials. CHSAA-sanctioned high school events are different: you must be fully registered with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>, which includes a rules test, a rules clinic, and two work sessions.'),
+    ("Can I still register for high school wrestling this season?", "Not as a new CWOA official. As of December 24, 2026, the CWOA site says registration is closed for the 2026–27 season and reopens in April 2027. You can apply with MHO at any time."),
+    ("How old do I have to be to referee wrestling?", "With Mile High Officials, you must be at least 14 to work high school games. Ask CWOA or USA Wrestling about their own age rules before you register with them."),
+    ("How much do wrestling referees get paid?", f"Mile High Officials pays officials {PAY} for the games they work. Other associations and events set their own rates."),
+    ("Do I need to have wrestled?", "No. Wrestling experience helps you see positions early, but it is not required to apply. MHO trains new officials on rules, positioning, and match control."),
+    ("Is high school wrestling the same as freestyle?", "No. High school wrestling uses NFHS rules, often called folkstyle. Freestyle and Greco-Roman have different scoring and are run under USA Wrestling, which has its own officials’ membership."),
+]
+
+page("/become-a-wrestling-referee-colorado/", "How to Become a Wrestling Referee in Colorado",
+     "How to become a wrestling referee in Colorado: the youth path with MHO, high school registration steps, 2027 dates, scoring basics, uniform, and pay.",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Wrestling referee guide, 2026–27</p>
+        <h1>How to become a wrestling referee in Colorado.</h1>
+        <p class="lead">You can apply to officiate wrestling with Mile High Officials without a certification. CHSAA high school wrestling takes a separate registration, which reopens in April 2027. This guide covers both, plus the scoring and gear to learn first.</p>
+        <p class="lead"><strong>With MHO:</strong> """ + PAY + """ · age 14+ for high school games · free to join.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=wrestling">Apply to referee wrestling</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three ways to start officiating wrestling.</h2>
+          <p>The rules and the sign-up steps depend on who runs the event.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth wrestling with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. There is no joining fee, and experience is not required. See <a href="/youth-sports-officials/youth-wrestling/">wrestling officiating with MHO</a>.'},
+            {"title": "High school wrestling", "text": 'Register with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a> to work CHSAA-sanctioned duals and tournaments. The steps are below.'},
+            {"title": "USA Wrestling events", "text": 'Officials sign up for a USA Wrestling leader membership and mark that they are an official. A background check and SafeSport training are required. <a href="https://www.uswoa.com/page/show/9160405-info-on-membership-and-tournament-sign-up" rel="noopener">Read the sign-up steps</a>.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="high-school">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">High school path</p>
+          <h2>How to become a high school wrestling referee.</h2>
+          <p>New-official registration for 2026–27 is closed. CWOA says it reopens in April 2027, so spring is the time to sign up for next winter.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>1. Register with CWOA.</strong> The site lists first-time registration at $95 plus a card fee.</li>
+            <li><strong>2. Pass the rules test.</strong> It covers NFHS wrestling rules. The CWOA manual sets the passing score at 75%.</li>
+            <li><strong>3. Attend a rules clinic.</strong> The manual says paid members receive the rules book and points of emphasis there.</li>
+            <li><strong>4. Complete Work Session 1 and Work Session 2.</strong> You need both, plus the test and clinic, before you can work CHSAA-sanctioned events.</li>
+          </ul>
+          <p>Sources: <a href="https://cwoa.us/becomeofficial.html" rel="noopener">CWOA registration page</a> and <a href="https://cwoa.us/documents/Manual.pdf" rel="noopener">CWOA officials’ manual</a>, checked December 24, 2026. MHO does not set these fees or dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="season-dates">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Season dates</p>
+          <h2>Colorado high school wrestling season, 2026–27.</h2>
+          <p>These dates come from the <a href="https://chsaanow.com/calendar/sport/2026-27" rel="noopener">CHSAA winter sport calendar</a>. Watching a dual or tournament in person is a good way to study how referees move.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Regular season", "text": "Contests began November 30, 2026, and the regular season ends February 6, 2027. No competition is allowed during the winter break, December 24 to January 1."},
+            {"title": "Regionals", "text": "Regional tournaments are February 12 and 13, 2027."},
+            {"title": "State championships", "text": "The dual team championships are listed for February 6, 2027, and the individual championships for February 18 to 20, 2027."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="scoring">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Rules to learn first</p>
+          <h2>High school wrestling scoring basics.</h2>
+          <p>These are NFHS high school rules. Takedown and near-fall points changed in 2024–25, so older charts are out of date. Youth events can use their own rules, so check before you work one.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>Takedown: 3 points.</strong> A wrestler gains control from the neutral position.</li>
+            <li><strong>Escape: 1 point.</strong> The bottom wrestler gets back to neutral.</li>
+            <li><strong>Reversal: 2 points.</strong> The bottom wrestler gains control.</li>
+            <li><strong>Near fall: 2, 3, or 4 points.</strong> The points match the seconds held. It is 5 if the defender is injured or bleeds after a 4-point near fall is earned.</li>
+            <li><strong>Technical fall: a 15-point lead.</strong> If the lead comes from a move straight into near-fall position, the match continues until that position ends.</li>
+            <li><strong>Inbounds: one point of contact.</strong> Wrestling continues while either wrestler has one point of contact inside or on the boundary line.</li>
+          </ul>
+          <p>Sources: <a href="https://www.themat.com/news/2024/april/26/nfhs-rules-inbounds-rule-3-pt-takedown-and-near-falls-changed-in-high-school-wrestling" rel="noopener">NFHS rule changes published by USA Wrestling</a> and this <a href="https://www.fullcirclewrestling.net/nfhs-wrestling-scoring-basics/" rel="noopener">2026–27 scoring summary</a>. The current NFHS rules book is the final word.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">First matches</p>
+          <h2>What new wrestling referees should practice.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "Keep moving", "text": "Circle the wrestlers so you can see the space between them. If a body blocks your view of the shoulders or a locked hand, move before you guess."},
+            {"num": "02", "title": "Get low for near falls", "text": "Drop to the mat early when a wrestler is turned. You need to see both shoulder blades, and your count has to be steady."},
+            {"num": "03", "title": "Decide who has control", "text": "Most points depend on control. Wait until it is clear, then signal the points and color right away so the table can record them."},
+            {"num": "04", "title": "Stop danger early", "text": "Watch joints and the neck. If a legal hold is being forced past its normal range, stop it before someone gets hurt."},
+            {"num": "05", "title": "Work with the table", "text": "Check the score and clock with the scorer’s table between periods. Fixing an error early is much easier than fixing it after the match."},
+            {"num": "06", "title": "Know the uniform", "text": "The CWOA manual lists a gray shirt with thin black stripes, black pants, socks, and shoes, a red and green flip disk, and one red and one green arm band. Ask MHO what to wear before you buy anything."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section("Wrestling", "wrestling", alt=True).replace("How to become a wrestling official with MHO.", "How to start refereeing wrestling with MHO.") + faq_section("/become-a-wrestling-referee-colorado/", "Wrestling referee FAQ", alt=False) + """
+    <section class="section section-alt">
+      <div class="wrap">
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a> or <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Hosting a dual or tournament? <a href="/hire-officials/">Hire wrestling officials through MHO</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Referee wrestling with MHO.</h2>
+        <p>Apply online and we will contact you within 2–3 business days. It is free to join Mile High Officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=wrestling">Apply to referee wrestling</a>
           <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
         </div>
       </div>

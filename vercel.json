@@ -195,6 +195,11 @@
       "permanent": true
     },
     {
+      "source": "/become-a-wrestling-referee-colorado",
+      "destination": "/become-a-wrestling-referee-colorado/",
+      "permanent": true
+    },
+    {
       "source": "/locations",
       "destination": "/locations/",
       "permanent": true
