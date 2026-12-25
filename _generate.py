@@ -81,7 +81,7 @@ SEO_TITLES = {
     "/": "Mile High Officials | Youth Sports Officials in Colorado",
     "/about-us/": "About Mile High Officials | Colorado Nonprofit Since 2008",
     "/donate/": "Donate to Mile High Officials | Colorado 501(c)(3)",
-    "/board-of-directors/": "Board of Directors: Verne Harris, NCAA Referee | MHO",
+    "/board-of-directors/": "Board of Directors | Mile High Officials, Colorado",
     "/youth-sports-officials/": "Youth Sports Officials in Colorado | Mile High Officials",
     "/youth-sports-officials/youth-basketball/": "Youth Basketball Referees & Certification in Colorado | MHO",
     "/youth-sports-officials/youth-soccer/": "Youth Soccer Referees & Training in Colorado | MHO",
@@ -103,9 +103,11 @@ SPORT_SERVICE = {
     "youth-flag-football": "Youth flag football officiating",
 }
 
-BOARD = [("verne-harris", "Verne Harris", "NCAA Men’s Basketball Official"),
-         ("josh-cochran", "Josh Cochran", "Executive Director, Stargate Charter School"),
-         ("jon-sanders", "Jon Sanders", "Founder/CEO, 50-Allstars")]
+BOARD = [("josh-cochran", "Josh Cochran", "Executive Director, Stargate Charter School"),
+         ("jon-sanders", "Jon Sanders", "Founder/CEO, 50-Allstars"),
+         ("drew-holm", "Drew Holm", "Independent Director"),
+         ("micah-pauldino", "Micah Pauldino", "Founder & President"),
+         ("cassidy-pauldino", "Cassidy Pauldino", "Director & Financial/Billing Administrator")]
 
 import datetime as _dtm
 YEAR = _dtm.date.today().year
@@ -504,7 +506,7 @@ PAGE_FAQS["/youth-sports-officials/"] = [
 SPORT_FAQS = {
     "youth-basketball": [
         ("When is basketball season for MHO officials?", "Basketball is a winter sport for Mile High Officials."),
-        ("What will I learn as a new basketball referee?", 'Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure. MHO is led by experienced officials, including <a href="/board-of-directors/#verne-harris">NCAA men’s basketball official Verne Harris</a> on our Board of Directors.'),
+        ("What will I learn as a new basketball referee?", 'Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure. MHO is guided by our <a href="/board-of-directors/">Board of Directors</a>.'),
         ("How old do you have to be to referee basketball?", 'With Mile High Officials, you must be at least 14 to referee high school basketball games. You do not need experience to <a href="/apply/?sport=basketball">apply</a>, and there is no fee to join.'),
         ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
         ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games. Our guide on <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> has the steps, cost, and dates.'),
@@ -964,7 +966,7 @@ page("/about-us/", "About Us",
           <h3>Mile High Officials Inc</h3>
           <p>501(c)(3) nonprofit organization · EIN 45-5183098</p>
           <p>Erie, Colorado</p>
-          <p>Program and assigning fees and charitable gifts support our mission of recruiting, training, and mentoring new sports officials. Donations are tax-deductible to the extent allowed by law. <a href="/donate/">Ways to give</a> · Meet our <a href="/board-of-directors/">Board of Directors</a>, including NCAA men’s basketball official <a href="/board-of-directors/#verne-harris">Verne Harris</a>.</p>
+          <p>Program and assigning fees and charitable gifts support our mission of recruiting, training, and mentoring new sports officials. Donations are tax-deductible to the extent allowed by law. <a href="/donate/">Ways to give</a> · Meet our <a href="/board-of-directors/">Board of Directors</a>.</p>
         </article>
         <div class="stats" style="margin-top:1.5rem">
           <div class="stat"><strong>Since 2008</strong><p>Serving the Denver metro area with a focus on consistency, preparation, and reputation.</p></div>
@@ -1180,7 +1182,7 @@ page("/donate/", "Support MHO",
 """)
 
 page("/board-of-directors/", "Board of Directors",
-     "Meet the Mile High Officials board: NCAA men’s basketball official Verne Harris, Stargate Charter School’s Josh Cochran, and 50-Allstars founder Jon Sanders.",
+     "Meet the Mile High Officials Board of Directors: Josh Cochran, Jon Sanders, Drew Holm, Micah Pauldino, and Cassidy Pauldino.",
      "/board-of-directors/",
 """    <section class="page-hero">
       <div class="wrap">
@@ -1209,15 +1211,10 @@ page("/board-of-directors/", "Board of Directors",
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Board members</p>
-          <h2>Meet the board: Verne Harris, Josh Cochran, and Jon Sanders.</h2>
-          <p>The Board of Directors brings together an NCAA men’s basketball referee, a charter school executive director, and a youth sports founder, three backgrounds that speak directly to the sports officiating space.</p>
+          <h2>Meet the board: Josh Cochran, Jon Sanders, Drew Holm, Micah Pauldino, and Cassidy Pauldino.</h2>
+          <p>The Board of Directors brings together three independent directors, including a charter school executive director and a youth sports founder, with Mile High Officials’ founder and president and its director and financial administrator.</p>
         </div>
         <div class="people">
-          <article class="person" id="verne-harris">
-            <h3>Verne Harris</h3>
-            <div class="role">NCAA Men’s Basketball Official</div>
-            <p>Verne Harris is an NCAA men’s basketball referee who brings high-level officiating credibility and direct insight into the standards, mechanics, judgment, and professionalism required in competitive basketball environments. Interested in the same path? See <a href="/youth-sports-officials/youth-basketball/">basketball officiating with MHO</a>.</p>
-          </article>
           <article class="person" id="josh-cochran">
             <h3>Josh Cochran</h3>
             <div class="role">Executive Director, Stargate Charter School</div>
@@ -1227,6 +1224,21 @@ page("/board-of-directors/", "Board of Directors",
             <h3>Jon Sanders</h3>
             <div class="role">Founder/CEO, 50-Allstars</div>
             <p>Contributes sports business and program-building experience, helping connect operations, community relationships, and strategic growth within the youth sports space.</p>
+          </article>
+          <article class="person" id="drew-holm">
+            <h3>Drew Holm</h3>
+            <div class="role">Independent Director</div>
+            <p>Serves as an independent director on the Mile High Officials Board of Directors, supporting the organization’s governance, standards, and youth sports officiating in Colorado.</p>
+          </article>
+          <article class="person" id="micah-pauldino">
+            <h3>Micah Pauldino</h3>
+            <div class="role">Founder &amp; President</div>
+            <p>Founder and president of Mile High Officials. Sets the organization’s officiating standards and recruits and mentors officials.</p>
+          </article>
+          <article class="person" id="cassidy-pauldino">
+            <h3>Cassidy Pauldino</h3>
+            <div class="role">Director &amp; Financial/Billing Administrator</div>
+            <p>Serves as a director and as financial and billing administrator for Mile High Officials, maintaining the organization’s bookkeeping and financial records.</p>
           </article>
         </div>
         <p style="margin-top:1.5rem;color:var(--ink-2);max-width:44rem">Mile High Officials’ Board of Directors represents the kind of leadership that matters in the officiating industry: experienced, connected, and grounded in real sports environments.</p>
@@ -2196,7 +2208,7 @@ page("/hire-officials/", "Hire Officials",
             <li>Reliable assigning services built around consistency.</li>
             <li>Constant communication between clients, assignors, and officials.</li>
             <li>Officials are expected to arrive early, know the rules, communicate well, and manage each contest professionally.</li>
-            <li>Program and assigning fees support our <a href="/about-us/">501(c)(3) nonprofit mission</a> of recruiting, training, and mentoring new officials, guided by our <a href="/board-of-directors/">Board of Directors</a> (including NCAA men’s basketball official <a href="/board-of-directors/#verne-harris">Verne Harris</a>).</li>
+            <li>Program and assigning fees support our <a href="/about-us/">501(c)(3) nonprofit mission</a> of recruiting, training, and mentoring new officials, guided by our <a href="/board-of-directors/">Board of Directors</a>.</li>
           </ul>
         </div>
       </div>
