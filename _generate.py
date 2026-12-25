@@ -49,6 +49,7 @@ SPORTS = [
 NAV_GUIDES = [
     ("/become-a-referee-colorado/", "How to become a referee"),
     ("/become-a-baseball-umpire-colorado/", "How to become an umpire"),
+    ("/become-a-basketball-referee-colorado/", "How to become a basketball referee"),
     ("/become-a-wrestling-referee-colorado/", "How to become a wrestling referee"),
     ("/hire-officials/", "Hire officials"),
 ]
@@ -145,7 +146,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-basketball-referee-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -300,7 +301,7 @@ def page(path, title, description, active, content, extra_head=""):
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-v20-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-v15-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-v15-latin-w5-7.woff2" crossorigin>
   <style>{INLINE_CSS}</style>
 {GTAG}
   {extra_head}
@@ -506,7 +507,7 @@ SPORT_FAQS = {
         ("What will I learn as a new basketball referee?", 'Youth basketball rules, positioning, game flow, mechanics, and how to communicate with coaches and players under pressure. MHO is led by experienced officials, including <a href="/board-of-directors/#verne-harris">NCAA men’s basketball official Verne Harris</a> on our Board of Directors.'),
         ("How old do you have to be to referee basketball?", 'With Mile High Officials, you must be at least 14 to referee high school basketball games. You do not need experience to <a href="/apply/?sport=basketball">apply</a>, and there is no fee to join.'),
         ("Can I also officiate volleyball?", 'Yes. Many basketball officials also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>, which is a fall sport for MHO, so you can stay busy across seasons.'),
-        ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games.'),
+        ("How do I become a high school basketball referee in Colorado?", 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. MHO officials must be at least 14 to work high school games. Our guide on <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> has the steps, cost, and dates.'),
         ("Can MHO provide basketball officials for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request basketball officials from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
     ],
     "youth-soccer": [
@@ -797,6 +798,7 @@ SEO_TITLES.update({
     "/hire-officials/": "Hire Officials for High School & Youth Games in Denver | MHO",
     "/become-a-referee-colorado/": "How to Become a Referee in Colorado: Free to Join | MHO",
     "/become-a-baseball-umpire-colorado/": "How to Become a Baseball Umpire in Colorado (2027) | MHO",
+    "/become-a-basketball-referee-colorado/": "How to Become a Basketball Referee in Colorado | MHO",
     "/become-a-wrestling-referee-colorado/": "How to Become a Wrestling Referee in Colorado | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
@@ -1326,7 +1328,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. For winter, see <a href="/become-a-wrestling-referee-colorado/">how to become a wrestling referee in Colorado</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -1634,7 +1636,7 @@ SPORT_DEEP.update({
         intro="Basketball is a winter sport for MHO, and the season is underway. Here is how youth and high school basketball officiating fit together.",
         cards=[
             {"title": "Start with MHO", "text": "You do not need a certification to apply. MHO trains new referees on youth basketball rules, positioning, mechanics, and communication with coaches, with mentoring from experienced officials. There is no fee to join."},
-            {"title": "IAABO certification", "text": 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link.'},
+            {"title": "IAABO certification", "text": 'Colorado certifies high school basketball officials through the International Association of Approved Basketball Officials (IAABO). New officials register for an online course and pass the IAABO certification exam; the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a> has the registration link. <a href="/become-a-basketball-referee-colorado/#certification">See each step and the cost</a>.'},
             {"title": "Denver area officials", "text": "CHSAA’s basketball officials page lists Denver as Area 8. MHO assigns youth and school basketball officials across the Denver metro area."},
             {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
             {"title": "Basketball officials for leagues", "text": 'Running a league, school, or tournament? <a href="/hire-officials/">Request basketball officials from MHO</a>. Schedules run through Arbiter Sports, and MHO carries $3M in insurance coverage.'},
@@ -2293,7 +2295,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
         <div class="list-block" id="by-sport" style="margin-top:1.5rem">
           <h3>High school officials associations in Colorado, by sport</h3>
           <ul class="plain-list">
-            <li><strong>Basketball:</strong> certified through IAABO (online course and certification exam); see the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a>. Denver is Area 8. <a href="/youth-sports-officials/youth-basketball/#basketball-certification">Basketball details</a>.</li>
+            <li><strong>Basketball:</strong> certified through IAABO (online course and certification exam); see the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a>. Denver is Area 8. <a href="/become-a-basketball-referee-colorado/">How to become a basketball referee</a>.</li>
             <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/become-a-wrestling-referee-colorado/">How to become a wrestling referee</a>.</li>
             <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/youth-sports-officials/youth-football/#football-certification">Football details</a>.</li>
             <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/youth-sports-officials/youth-flag-football/#flag-football-paths">Flag football details</a>.</li>
@@ -2440,6 +2442,140 @@ page("/become-a-baseball-umpire-colorado/", "How to Become a Baseball Umpire in 
     </section>
 """)
 
+# ----- Basketball referee guide (added Dec 25 2026). Sources checked that day: chsaanow.com/officials/basketball, coloradoboard4iaabo.com
+# (registration, fees), 2026-27 Board 4 Handbook (exam score, meetings, uniform), area8basketballofficials.org (meeting dates),
+# chsaanow.com 2026-27 winter key dates, NFHS rule changes (2023-24 and 2026-27), Golden Transcript (shot clock). Review each fall.
+BOARD4_REG = "https://www.coloradoboard4iaabo.com/registration-for-new-officials"
+BOARD4_BOOK = "https://chsaa-media.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/11/19184009/2026-2027-Board-4-Handbook-1.pdf"
+PAGE_FAQS["/become-a-basketball-referee-colorado/"] = [
+    ("Do I need a license to referee basketball?", f'Not to apply with MHO. We train new basketball referees. High school basketball is different: Colorado certifies those officials through <a href="{BOARD4_REG}" rel="noopener">IAABO Board 4</a>, which includes an online course and a certification exam.'),
+    ("How much does basketball referee certification cost in Colorado?", "IAABO Board 4 lists a $115 first-year fee for 2026–27. It also lists $10 for Arbiter access, $7 for insurance, and $10 for a background check every three years. Local areas may add dues. Joining MHO is free."),
+    ("Is new-official registration still open?", "Yes. On December 25, 2026, the Board 4 website listed 2026–27 registration for new officials as open. Ask Board 4 whether you would finish in time to work high school games this season."),
+    ("How old do you have to be to be a basketball referee?", "With Mile High Officials, you must be at least 14 to work high school games. Ask IAABO Board 4 about its own age rules before you register."),
+    ("How much do basketball referees get paid?", f"Mile High Officials pays officials {PAY} for the games they work. Other associations and leagues set their own rates."),
+    ("What if I do not pass the IAABO exam?", "The Board 4 handbook says you can retest on the second exam date. If you do not pass either one, you become a trainee member. Trainees need an exception to work varsity games."),
+]
+
+page("/become-a-basketball-referee-colorado/", "How to Become a Basketball Referee in Colorado",
+     "How to become a basketball referee in Colorado: start in youth games with MHO, IAABO certification steps and cost, 2027 dates, rules, uniform, and pay.",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Basketball referee guide, 2026–27</p>
+        <h1>How to become a basketball referee in Colorado.</h1>
+        <p class="lead">You can apply to referee basketball with Mile High Officials without a certification. High school basketball needs one, through IAABO Board 4. This guide covers both paths, the cost, and the rules to learn first.</p>
+        <p class="lead"><strong>With MHO:</strong> """ + PAY + """ · age 14+ for high school games · free to join.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=basketball">Apply to referee basketball</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Two ways to start refereeing basketball.</h2>
+          <p>You can do both. Youth games are a good place to learn before you work a high school crew.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth basketball with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. There is no joining fee, and experience is not required. See <a href="/youth-sports-officials/youth-basketball/">basketball officiating with MHO</a>.'},
+            {"title": "High school basketball", "text": f'Colorado certifies high school officials through the International Association of Approved Basketball Officials (IAABO). <a href="{BOARD4_REG}" rel="noopener">Colorado IAABO Board 4</a> runs registration for the whole state, and Denver is Area 8. The steps are below.'},
+        ], "cards") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="certification">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">High school path</p>
+          <h2>How to get certified as a basketball referee.</h2>
+          <p>Board 4 listed 2026–27 registration for new officials as open on December 25, 2026.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>1. Register with Board 4.</strong> Fill out the online form, then pay the $115 fee. You are not registered until both are done. The fee covers this season’s state dues, CHSAA registration, and the online courses.</li>
+            <li><strong>2. Budget for the extras.</strong> Board 4 lists $10 for Arbiter access, $7 for insurance, and $10 for a background check every three years. Your local area may add dues.</li>
+            <li><strong>3. Finish the rules course.</strong> The IAABO University course must be completed within 90 days. A course on working in a crew of two is also included.</li>
+            <li><strong>4. Pass the exam.</strong> The handbook asks for 80% or better on the IAABO exam, plus a floor exam run by your area.</li>
+            <li><strong>5. Go to your area meetings.</strong> Active members attend at least one a month in December, January, and February. Denver’s Area 8 lists January 11 (in person) and January 31 (virtual), both 6 to 8 PM.</li>
+          </ul>
+          <p>Sources: <a href=\"""" + BOARD4_REG + """\" rel="noopener">Board 4 registration page</a>, <a href=\"""" + BOARD4_BOOK + """\" rel="noopener">2026–27 Board 4 handbook</a>, and <a href="https://www.area8basketballofficials.org/" rel="noopener">Area 8 basketball officials</a>, checked December 25, 2026. MHO does not set these fees or dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="season-dates">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Season dates</p>
+          <h2>Colorado high school basketball season, 2026–27.</h2>
+          <p>These dates come from <a href="https://chsaanow.com/news/2026/11/16/winter-sports-season-2026-27-key-dates" rel="noopener">CHSAA’s winter season guide</a>. Go to a game and watch the referees instead of the ball. You will learn a lot in one night.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Regular season", "text": "Games began November 30, 2026, and resume after the winter break, which runs December 24 to January 1. The regular season ends February 20 for 5A and 6A and February 27 for 1A to 4A."},
+            {"title": "Playoffs", "text": "The 5A and 6A first round is February 23 for girls and February 24 for boys. Regionals for 1A to 4A finish by March 6."},
+            {"title": "State championships", "text": "All classes, boys and girls, play for state titles March 11 to 13, 2027."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rules">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Rules to learn first</p>
+          <h2>High school basketball rules that changed recently.</h2>
+          <p>If you played or coached a few years ago, start here. Youth leagues often adjust these rules, so check the league’s sheet before tip-off.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>Shot clock: 35 seconds.</strong> Colorado varsity games use one for the first time in 2026–27, including overtime.</li>
+            <li><strong>Bonus: two free throws.</strong> A team reaches the bonus on its opponent’s fifth foul of the quarter. The old one-and-one is gone.</li>
+            <li><strong>Team fouls reset every quarter.</strong> They used to carry over through the half.</li>
+            <li><strong>Frontcourt throw-ins: four set spots.</strong> After most defensive violations and non-bonus fouls, the ball goes to the nearest 28-foot mark on the sideline or the nearest spot 3 feet outside the lane on the end line.</li>
+            <li><strong>Final minute: at least 0.3 seconds comes off.</strong> New for 2026–27. In the last 59.9 seconds of a quarter or overtime, that is the minimum when a throw-in is legally touched inbounds, if the clock shows tenths.</li>
+            <li><strong>Clock problems: your silent count matters.</strong> Also new for 2026–27. If the clock did not start or stop properly, an official’s silent count can be used to fix it.</li>
+          </ul>
+          <p>Sources: <a href="https://www.nfhs.org/articles/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes/" rel="noopener">NFHS 2023–24 rule changes</a>, <a href="https://www.boundwisconsin.com/p/nfhs-announces-basketball-rule-changes-for-2026-27" rel="noopener">NFHS 2026–27 rule changes</a>, and <a href="https://www.thegoldentranscript.com/sports/8-rule-changes-coming-to-high-school-sports-in-2026-27/article_ec31d440-bf3d-46c4-b89b-5042fb997a11.html" rel="noopener">Golden Transcript on the shot clock</a>. The current NFHS rules book is the final word.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">First games</p>
+          <h2>What new basketball referees should practice.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "Learn lead and trail", "text": "In a crew of two, the lead works the end line and the trail follows the play from behind. You swap jobs every time the ball changes ends."},
+            {"num": "02", "title": "Watch your own area", "text": "New referees tend to stare at the ball. When it leaves your area, stay on the players near you. Your partner has the ball."},
+            {"num": "03", "title": "Find the space between players", "text": "Move until you can see daylight between the defender and the shooter. A clear angle beats being close."},
+            {"num": "04", "title": "Whistle, then signal", "text": "One strong whistle, hand up, then the call. Report the color, number, and foul to the table slowly enough to be written down."},
+            {"num": "05", "title": "Talk before you penalize", "text": "A short word like “hands off” or “straight up” prevents many fouls. Answer coaches’ questions briefly, then get back to the game."},
+            {"num": "06", "title": "Know the uniform", "text": "Board 4’s standard is a black-and-white striped shirt with black sleeves, black beltless pants, black shoes and socks, and a black whistle and lanyard. Ask MHO what to wear before you buy anything."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section("Basketball", "basketball", alt=True).replace("How to become a basketball official with MHO.", "How to start refereeing basketball with MHO.") + faq_section("/become-a-basketball-referee-colorado/", "Basketball referee FAQ", alt=False) + """
+    <section class="section section-alt">
+      <div class="wrap">
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>, <a href="/become-a-wrestling-referee-colorado/">how to become a wrestling referee</a>, or <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Running a league or tournament? <a href="/hire-officials/">Hire basketball referees through MHO</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Referee basketball with MHO.</h2>
+        <p>Apply online and we will contact you within 2–3 business days. It is free to join Mile High Officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=basketball">Apply to referee basketball</a>
+          <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
+        </div>
+      </div>
+    </section>
+""")
+
 PAGE_FAQS["/become-a-wrestling-referee-colorado/"] = [
     ("Do I need a certification to referee wrestling?", 'Not to apply with MHO. We train new wrestling officials. CHSAA-sanctioned high school events are different: you must be fully registered with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>, which includes a rules test, a rules clinic, and two work sessions.'),
     ("Can I still register for high school wrestling this season?", "Not as a new CWOA official. As of December 24, 2026, the CWOA site says registration is closed for the 2026–27 season and reopens in April 2027. You can apply with MHO at any time."),
@@ -2553,7 +2689,7 @@ page("/become-a-wrestling-referee-colorado/", "How to Become a Wrestling Referee
 """ + howto_section("Wrestling", "wrestling", alt=True).replace("How to become a wrestling official with MHO.", "How to start refereeing wrestling with MHO.") + faq_section("/become-a-wrestling-referee-colorado/", "Wrestling referee FAQ", alt=False) + """
     <section class="section section-alt">
       <div class="wrap">
-        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a> or <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Hosting a dual or tournament? <a href="/hire-officials/">Hire wrestling officials through MHO</a>.</p>
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>, <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee</a>, or <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Hosting a dual or tournament? <a href="/hire-officials/">Hire wrestling officials through MHO</a>.</p>
       </div>
     </section>
 
