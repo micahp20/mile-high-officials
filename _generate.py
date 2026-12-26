@@ -49,6 +49,7 @@ SPORTS = [
 NAV_GUIDES = [
     ("/become-a-referee-colorado/", "How to become a referee"),
     ("/become-a-baseball-umpire-colorado/", "How to become an umpire"),
+    ("/become-a-soccer-referee-colorado/", "How to become a soccer referee"),
     ("/become-a-basketball-referee-colorado/", "How to become a basketball referee"),
     ("/become-a-wrestling-referee-colorado/", "How to become a wrestling referee"),
     ("/hire-officials/", "Hire officials"),
@@ -148,7 +149,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-basketball-referee-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-basketball-referee-colorado/", "/become-a-soccer-referee-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -516,7 +517,7 @@ SPORT_FAQS = {
         ("When does MHO need soccer referees?", "Soccer is played in both the fall and spring seasons, so MHO needs soccer referees twice a year."),
         ("What will I learn as a new soccer referee?", "Rules, positioning, signals, and how to manage a match with calm, clear communication."),
         ("Is soccer certification different from high school officiating?", 'Colorado Soccer Association runs referee education for club soccer, while high school sports are sanctioned by CHSAA. See our <a href="/become-a-referee-colorado/">Colorado referee guide</a> for the paths.'),
-        ("How do I become a high school soccer referee in Colorado?", 'High school soccer referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; new members start with the HSSO new officials registration form. Boys play in the fall and girls in the spring. MHO officials must be at least 14 to work high school games, and there is no fee to join MHO.'),
+        ("How do I become a high school soccer referee in Colorado?", 'High school soccer referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; new members need a current U.S. Soccer referee registration and start with the HSSO new officials form. Boys play in the fall and girls in the spring. MHO officials must be at least 14 to work high school games, and there is no fee to join MHO. Our guide on <a href="/become-a-soccer-referee-colorado/">how to become a soccer referee in Colorado</a> has the steps, cost, and dates.'),
         ("Can MHO provide soccer referees for our league or tournament?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request soccer referees from MHO</a>, with schedules in Arbiter Sports and site supervisors on game days.'),
     ],
     "youth-wrestling": [
@@ -801,6 +802,7 @@ SEO_TITLES.update({
     "/become-a-referee-colorado/": "How to Become a Referee in Colorado: Free to Join | MHO",
     "/become-a-baseball-umpire-colorado/": "How to Become a Baseball Umpire in Colorado (2027) | MHO",
     "/become-a-basketball-referee-colorado/": "How to Become a Basketball Referee in Colorado | MHO",
+    "/become-a-soccer-referee-colorado/": "How to Become a Soccer Referee in Colorado (2027) | MHO",
     "/become-a-wrestling-referee-colorado/": "How to Become a Wrestling Referee in Colorado | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
@@ -1340,7 +1342,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. Prefer baseball? See <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. For spring, see <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a> or <a href="/become-a-soccer-referee-colorado/">a soccer referee</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -1625,7 +1627,7 @@ SPORT_DEEP.update({
         cards=[
             {"title": "Start with MHO", "text": "You do not need a license to apply. MHO trains new soccer referees on the rules, positioning, signals, and calm match management, with mentoring from experienced officials. There is no fee to join."},
             {"title": "U.S. Soccer referee license", "text": 'Club and recreational soccer in Colorado uses U.S. Soccer referee licenses. <a href="https://www.coloradosoccer.org/become-a-referee" rel="noopener">Colorado Soccer Association</a> runs the courses, and its first-time referee training combines online learning with an on-field session. As of December 2026, its site says 2026–27 classes are open.'},
-            {"title": "High school soccer (CHSAA)", "text": 'High school referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>. Boys play in the fall and girls in the spring; HSSO lists March 6, 2027 as the first competition of the spring 2027 girls season.'},
+            {"title": "High school soccer (CHSAA)", "text": 'High school referees register with CHSAA and join <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>. HSSO requires a current U.S. Soccer referee registration first. Boys play in the fall and girls in the spring; HSSO lists March 6, 2027 as the first competition of the spring 2027 girls season. <a href="/become-a-soccer-referee-colorado/#high-school">See each step and the cost</a>.'},
             {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
             {"title": "Soccer referees for leagues", "text": 'Running a league, school, or tournament? <a href="/hire-officials/">Request soccer referees from MHO</a>. Schedules run through Arbiter Sports, and site supervisors support game days.'},
             {"title": "Pair it with other seasons", "text": 'Spring soccer pairs with <a href="/youth-sports-officials/youth-baseball/">baseball</a> or <a href="/youth-sports-officials/youth-flag-football/">flag football</a>; in the fall, many soccer referees also work <a href="/youth-sports-officials/youth-volleyball/">volleyball</a>.'},
@@ -2311,7 +2313,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
             <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/become-a-wrestling-referee-colorado/">How to become a wrestling referee</a>.</li>
             <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/youth-sports-officials/youth-football/#football-certification">Football details</a>.</li>
             <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/youth-sports-officials/youth-flag-football/#flag-football-paths">Flag football details</a>.</li>
-            <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. <a href="/youth-sports-officials/youth-soccer/#spring-soccer">Soccer details</a>.</li>
+            <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. You need a U.S. Soccer registration first. <a href="/become-a-soccer-referee-colorado/">How to become a soccer referee</a>.</li>
             <li><strong>Volleyball:</strong> <a href="https://cvoaref.org/new-official-info/" rel="noopener">Colorado Volleyball Officials Association (CVOA)</a>; girls play in the fall, boys in the spring. <a href="/youth-sports-officials/youth-volleyball/">Volleyball details</a>.</li>
             <li><strong>Baseball:</strong> <a href="https://www.chsbua.com/" rel="noopener">Colorado High School Baseball Umpires Association (CHSBUA)</a>, a spring sport. <a href="/become-a-baseball-umpire-colorado/">How to become a baseball umpire</a>.</li>
           </ul>
@@ -2587,6 +2589,168 @@ page("/become-a-basketball-referee-colorado/", "How to Become a Basketball Refer
       </div>
     </section>
 """)
+
+# ----- Soccer referee guide (Dec 26, 2026) -----
+# Sources: hsso-colorado.org (dates, dues, new-member form, no regular-season overtime), chsaanow.com/calendar/2027/3,
+# coloradosoccer.org/become-a-referee, CSA Mountain Region League rules 2026-27, NFHS comments on the 2026-27 rules, footballrules.com (IFAB).
+HSSO = "https://hsso-colorado.org/"
+HSSO_FORM = "https://img1.wsimg.com/blobby/go/04d3957c-35c5-46fb-8389-d94e1bcd6222/downloads/584936b7-2431-46d6-b91a-80d1cf9c6678/2026-2027%20HSSO%20New%20Officials%20Registration.pdf"
+CSA_REF = "https://www.coloradosoccer.org/become-a-referee"
+CSA_MRL = "https://www.coloradosoccer.org/s/Mountain-Region-League-26-27.pdf"
+PAGE_FAQS["/become-a-soccer-referee-colorado/"] = [
+    ("Do I need a license to referee soccer in Colorado?", f'Not to apply with MHO. We train new soccer referees. Leagues that play under U.S. Soccer use licensed referees, and <a href="{CSA_REF}" rel="noopener">Colorado Soccer Association</a> runs those courses. High school soccer asks for a current U.S. Soccer registration too.'),
+    ("How much does it cost to become a high school soccer referee?", "For 2026–27, Colorado High School Soccer Officials lists $60 for membership and $36.75 for CHSAA registration, which covers the sport fee, insurance, and a background check. That is $96.75, plus the cost of your U.S. Soccer license. Joining MHO is free."),
+    ("How old do you have to be to referee soccer?", "With Mile High Officials, you must be at least 14 to work high school games. Ask Colorado Soccer Association about its own minimum age before you sign up for a course."),
+    ("Can a first-year referee work high school soccer?", "Yes, at the junior varsity level. The new-member form says officials with less than one year of U.S. Soccer experience are eligible for JV games."),
+    ("How much do soccer referees get paid?", f"Mile High Officials pays officials {PAY} for the games they work. Other associations and leagues set their own rates."),
+    ("When is soccer season in Colorado?", "MHO needs soccer referees in both the fall and spring. In high school, boys play in the fall and girls play in the spring. The first girls games of 2027 can be played on March 6."),
+]
+
+page("/become-a-soccer-referee-colorado/", "How to Become a Soccer Referee in Colorado",
+     "How to become a soccer referee in Colorado: start with MHO, the U.S. Soccer license, high school steps and cost, 2027 dates, rules by age group, and pay.",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Soccer referee guide, spring 2027</p>
+        <h1>How to become a soccer referee in Colorado.</h1>
+        <p class="lead">You can apply to referee soccer with Mile High Officials without a license. Some leagues need a U.S. Soccer license, and high school soccer needs that plus its own registration. This guide covers all three, the cost, and the rules to learn first.</p>
+        <p class="lead"><strong>With MHO:</strong> """ + PAY + """ · age 14+ for high school games · free to join.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=soccer">Apply to referee soccer</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three ways to referee soccer.</h2>
+          <p>Many referees do more than one. Each step below builds on the one before it.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth soccer with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. There is no joining fee, and experience is not required. See <a href="/youth-sports-officials/youth-soccer/">soccer officiating with MHO</a>.'},
+            {"title": "U.S. Soccer license", "text": f'Leagues that play under U.S. Soccer use licensed referees. <a href="{CSA_REF}" rel="noopener">Colorado Soccer Association</a> runs the courses. On December 26, 2026, its site said 2026–27 classes were open. Check the current fee when you sign up.'},
+            {"title": "High school soccer", "text": f'Join <a href="{HSSO}" rel="noopener">Colorado High School Soccer Officials (HSSO)</a> and register with CHSAA. You need a current U.S. Soccer registration first. The steps are below.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="high-school">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">High school path</p>
+          <h2>How to become a high school soccer referee.</h2>
+          <p>Start in January if you want to work the spring girls season. The license comes first, and the paperwork takes a few steps.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>1. Get your U.S. Soccer license.</strong> HSSO’s form says you must be a registered U.S. Soccer referee before you can join.</li>
+            <li><strong>2. Send in the new officials form.</strong> Fill it out and email it to HSSO at the address on the form. HSSO reviews it, then sends you the registration links.</li>
+            <li><strong>3. Pay through ArbiterSports.</strong> HSSO membership is $60. CHSAA registration is $36.75: $13.75 for the sport, $10 for insurance, and $13 for a background check.</li>
+            <li><strong>4. Pass the rules test.</strong> You take the NFHS soccer rules test and agree to a code of ethics before you work a game. A printed rules book comes with your membership.</li>
+            <li><strong>5. Start with junior varsity.</strong> Referees with less than one year of U.S. Soccer experience are eligible for JV games.</li>
+          </ul>
+          <p>Sources: <a href=\"""" + HSSO + """\" rel="noopener">HSSO</a> and its <a href=\"""" + HSSO_FORM + """\" rel="noopener">2026–27 new officials form</a>, checked December 26, 2026. MHO does not set these fees or rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="season-dates">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Season dates</p>
+          <h2>Colorado high school soccer dates, spring 2027.</h2>
+          <p>Girls play in the spring and boys play in the fall. These dates come from <a href="https://chsaanow.com/calendar/2027/3" rel="noopener">CHSAA’s calendar</a> and <a href=\"""" + HSSO + """\" rel="noopener">HSSO</a>.</p>
+        </div>
+        """ + cards_html([
+            {"title": "March: first games", "text": "Girls teams start practice March 1. The first games can be played March 6, 2027."},
+            {"title": "May: playoffs", "text": "The regular season ends May 15, and the playoffs begin May 18."},
+            {"title": "June: state finals", "text": "The girls state finals are June 1 and 2, 2027."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="age-groups">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Youth rules by age</p>
+          <h2>How youth soccer changes by age group.</h2>
+          <p>Younger players use smaller fields, fewer players, and shorter halves. These numbers are from Colorado Soccer Association’s 2026–27 Mountain Region League rules. Your league may differ, so read its rules before kickoff.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>U9 and U10:</strong> 7 players a side, size 4 ball, two 25-minute halves.</li>
+            <li><strong>U11 and U12:</strong> 9 a side, size 4 ball, two 30-minute halves.</li>
+            <li><strong>U13 and U14:</strong> 11 a side, size 5 ball, two 35-minute halves.</li>
+            <li><strong>U15 to U19:</strong> 11 a side, size 5 ball, two 40-minute halves.</li>
+          </ul>
+          <h3 style="margin-top:1.5rem">Extra rules for U9 and U10</h3>
+          <ul class="plain-list">
+            <li><strong>Build out line.</strong> On goal kicks, and when the goalkeeper has the ball, opponents drop behind this line until the ball is in play.</li>
+            <li><strong>Offside starts later.</strong> There is no offside between the halfway line and the build out line.</li>
+            <li><strong>No heading.</strong> A deliberate header is an indirect free kick for the other team.</li>
+            <li><strong>No punts.</strong> If the goalkeeper punts or drop-kicks the ball, the other team gets an indirect free kick.</li>
+          </ul>
+          <p>Source: <a href=\"""" + CSA_MRL + """\" rel="noopener">Mountain Region League rules, 2026–27 (PDF)</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">New for 2026–27</p>
+          <h2>Soccer rule changes to know this season.</h2>
+          <p>Youth leagues and high schools use different rule books. Check which one applies before each game.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Goalkeepers get eight seconds", "text": "This is now the limit in both rule books. Holding the ball longer gives the other team a corner kick."},
+            {"title": "Five-second countdown", "text": "Under the Laws of the Game, the referee can count down a slow throw-in or goal kick. Too slow on a throw-in, and the other team takes it. Too slow on a goal kick, and it becomes a corner kick."},
+            {"title": "Ten seconds to leave the field", "text": "Also in the Laws of the Game: a player being replaced has ten seconds to come off. If not, the substitute waits until the first stoppage after one minute of play."},
+            {"title": "High school: verbal fouls", "text": "A verbal offense can now be called as a foul, with an indirect free kick. Serious cases can still be misconduct."},
+            {"title": "High school: penalty kicks", "text": "A goalkeeper who moves early gets a warning the first time. Players who enter the area early are only penalized if it clearly affects the kick."},
+            {"title": "High school: no regular-season overtime", "text": "Regular-season games in Colorado can end in a tie. CHSAA uses overtime only in the postseason."},
+        ], "cards cards-3") + """
+        <p style="margin-top:1.5rem">Sources: <a href="https://nfhs.org/resources/sports/soccer-comments-on-the-rules-2026-27" rel="noopener">NFHS comments on the 2026–27 rules</a>, <a href="https://www.footballrules.com/changes/summary/" rel="noopener">IFAB’s summary of the 2026/27 changes</a>, and <a href=\"""" + HSSO + """\" rel="noopener">HSSO</a>. The current rule books are the final word.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">First games</p>
+          <h2>What new soccer referees should practice.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "Run the diagonal", "text": "Move corner to corner so play stays between you and your assistant referee. You will see more fouls and run less."},
+            {"num": "02", "title": "Hold the offside line", "text": "As an assistant referee, stay level with the second-to-last defender or the ball, whichever is closer to the goal line."},
+            {"num": "03", "title": "Wait a beat on offside", "text": "Standing in an offside position is not a foul. Keep the flag down until that player gets involved in the play."},
+            {"num": "04", "title": "Point, then talk", "text": "Blow the whistle, show the direction with your arm, and let the players restart. Most fouls need no speech."},
+            {"num": "05", "title": "Use advantage", "text": "If the fouled team is better off playing on, let it. Say it out loud so players know you saw the foul."},
+            {"num": "06", "title": "Pack your bag early", "text": "Bring two whistles, a watch, cards, a pen, and a coin. Ask MHO what to wear before you buy a uniform."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section("Soccer", "soccer").replace("How to become a soccer official with MHO.", "How to start refereeing soccer with MHO.") + faq_section("/become-a-soccer-referee-colorado/", "Soccer referee FAQ", alt=True) + """
+    <section class="section">
+      <div class="wrap">
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>, <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire</a>, or <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Running a league or tournament? <a href="/hire-officials/">Hire soccer referees through MHO</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Referee soccer with MHO this spring.</h2>
+        <p>Apply online and we will contact you within 2–3 business days. It is free to join Mile High Officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=soccer">Apply to referee soccer</a>
+          <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
+        </div>
+      </div>
+    </section>
+""")
+
 
 PAGE_FAQS["/become-a-wrestling-referee-colorado/"] = [
     ("Do I need a certification to referee wrestling?", 'Not to apply with MHO. We train new wrestling officials. CHSAA-sanctioned high school events are different: you must be fully registered with the <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>, which includes a rules test, a rules clinic, and two work sessions.'),
