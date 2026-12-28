@@ -51,6 +51,7 @@ NAV_GUIDES = [
     ("/become-a-baseball-umpire-colorado/", "How to become an umpire"),
     ("/become-a-soccer-referee-colorado/", "How to become a soccer referee"),
     ("/become-a-flag-football-referee-colorado/", "How to become a flag football referee"),
+    ("/become-a-football-referee-colorado/", "How to become a football referee"),
     ("/become-a-basketball-referee-colorado/", "How to become a basketball referee"),
     ("/become-a-wrestling-referee-colorado/", "How to become a wrestling referee"),
     ("/hire-officials/", "Hire officials"),
@@ -150,7 +151,7 @@ def head_seo(path, full_title, description, crumb_name=None):
         page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
-    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-basketball-referee-colorado/", "/become-a-soccer-referee-colorado/", "/become-a-flag-football-referee-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
+    if path.startswith("/locations/") or path in ("/hire-officials/", "/become-a-referee-colorado/", "/become-a-baseball-umpire-colorado/", "/become-a-basketball-referee-colorado/", "/become-a-soccer-referee-colorado/", "/become-a-flag-football-referee-colorado/", "/become-a-football-referee-colorado/", "/become-a-wrestling-referee-colorado/", "/about-us/", "/board-of-directors/", "/apply/", "/contact-us/", "/donate/", "/privacy-policy/"):
         crumbs = [("Home", SITE + "/")]
         if path.startswith("/locations/"):
             crumbs.append(("Denver Metro Locations", SITE + "/locations/"))
@@ -532,7 +533,7 @@ SPORT_FAQS = {
         ("When does MHO need football officials?", "Football is a fall sport for Mile High Officials."),
         ("What will I learn as a new football official?", "Mechanics, crew communication, rule enforcement, and game management so you arrive prepared every week."),
         ("Is there a spring football option?", 'Yes. <a href="/youth-sports-officials/youth-flag-football/">Youth flag football</a> is a spring sport for MHO and a good way to build experience.'),
-        ("How do I get football referee certification in Colorado?", 'You do not need a certification to apply with MHO, which trains new football officials. For high school football, the <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA games, and its registered officials take annual rules and mechanics exams each summer.'),
+        ("How do I get football referee certification in Colorado?", 'You do not need a certification to apply with MHO, which trains new football officials. For high school football, the <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA games, and its registered officials take annual rules and mechanics exams each summer. Our guide on <a href="/become-a-football-referee-colorado/">how to become a football referee in Colorado</a> has the steps, tests, and dates.'),
         ("Can MHO provide football officials for our league?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request football officials from MHO</a>. Assignments run through Arbiter Sports, and MHO carries $3M in insurance coverage.'),
     ],
     "youth-baseball": [
@@ -805,6 +806,7 @@ SEO_TITLES.update({
     "/become-a-basketball-referee-colorado/": "How to Become a Basketball Referee in Colorado | MHO",
     "/become-a-soccer-referee-colorado/": "How to Become a Soccer Referee in Colorado (2027) | MHO",
     "/become-a-flag-football-referee-colorado/": "How to Become a Flag Football Referee in Colorado | MHO",
+    "/become-a-football-referee-colorado/": "How to Become a Football Referee in Colorado | MHO",
     "/become-a-wrestling-referee-colorado/": "How to Become a Wrestling Referee in Colorado | MHO",
     "/locations/": "Denver Metro Sports Officials | Mile High Officials",
 })
@@ -1344,7 +1346,7 @@ page("/youth-sports-officials/", "Youth Sports Officials",
 """ + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
     <section class="section">
       <div class="wrap">
-        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. For spring, see <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a> <a href="/become-a-soccer-referee-colorado/">a soccer referee</a>, or <a href="/become-a-flag-football-referee-colorado/">a flag football referee</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
+        <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. For spring, see <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>, <a href="/become-a-soccer-referee-colorado/">a soccer referee</a>, or <a href="/become-a-flag-football-referee-colorado/">a flag football referee</a>. For fall, see <a href="/become-a-football-referee-colorado/">how to become a football referee in Colorado</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
       </div>
     </section>
 
@@ -1642,7 +1644,7 @@ SPORT_DEEP.update({
         cards=[
             {"title": "Spring youth games with MHO", "text": f"No officiating experience is needed. MHO trains new officials on flag football rules, positioning, signals, and game flow. There is no fee to join, and officials are paid {PAY} for the games they work."},
             {"title": "High school girls flag football", "text": 'CHSAA sanctioned girls flag football in April 2024, and it is played in the fall. <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a> provides officials for CHSAA games: register with CFFO and CHSAA, complete online training, and pass a rules test. CFFO says registration usually opens around April, with training June to August. <a href="/become-a-flag-football-referee-colorado/#high-school">See the steps and 2027 dates</a>.'},
-            {"title": "Move up to tackle football", "text": 'Flag football builds the mechanics and field awareness many officials use in <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO.'},
+            {"title": "Move up to tackle football", "text": 'Flag football builds the mechanics and field awareness many officials use in <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO. See <a href="/become-a-football-referee-colorado/">how to become a football referee</a>.'},
             {"title": "Flag football officials for leagues", "text": 'Running a spring flag league or tournament in the Denver metro area? <a href="/hire-officials/">Request flag football officials from MHO</a>.'},
         ],
     ),
@@ -1665,7 +1667,7 @@ SPORT_DEEP.update({
         intro="Football is a fall sport for MHO. Officials who also want to work high school football have a separate path through CHSAA's football officials association.",
         cards=[
             {"title": "Start with MHO", "text": "You do not need a certification to apply. MHO trains new football officials on mechanics, crew communication, rule enforcement, and game management. There is no fee to join."},
-            {"title": "High school football (CFOA)", "text": 'The <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA football. Registered CFOA officials take annual rules and mechanics exams each summer; for 2026, CFOA listed exams opening July 1 and a master clinic in Denver on July 25.'},
+            {"title": "High school football (CFOA)", "text": 'The <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA football. Registered CFOA officials take annual rules and mechanics exams each summer; for 2026, CFOA listed exams opening July 1 and a master clinic in Denver on July 25. <a href="/become-a-football-referee-colorado/#high-school">See each step, the tests, and 2027 dates</a>.'},
             {"title": "Get reps in the spring", "text": 'Spring <a href="/youth-sports-officials/youth-flag-football/">youth flag football</a> with MHO is a good way to build field mechanics before the fall season.'},
             {"title": "Age and pay", "text": f"MHO officials must be at least 14 to work high school games, and officials are paid {PAY} for the games they work."},
             {"title": "Football officials for leagues", "text": 'Running a youth league or school schedule in the Denver metro area? <a href="/hire-officials/">Request football officials from MHO</a>.'},
@@ -2313,7 +2315,7 @@ page("/become-a-referee-colorado/", "How to Become a Referee in Colorado",
           <ul class="plain-list">
             <li><strong>Basketball:</strong> certified through IAABO (online course and certification exam); see the <a href="https://chsaanow.com/officials/basketball" rel="noopener">CHSAA basketball officials page</a>. Denver is Area 8. <a href="/become-a-basketball-referee-colorado/">How to become a basketball referee</a>.</li>
             <li><strong>Wrestling:</strong> <a href="https://cwoa.us/becomeofficial.html" rel="noopener">Colorado Wrestling Officials Association (CWOA)</a>: rules test, rules clinic, and two work sessions. <a href="/become-a-wrestling-referee-colorado/">How to become a wrestling referee</a>.</li>
-            <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/youth-sports-officials/youth-football/#football-certification">Football details</a>.</li>
+            <li><strong>Football:</strong> <a href="https://cfoaonline.com/" rel="noopener">Colorado Football Officials Association (CFOA)</a>: annual rules and mechanics exams each summer. <a href="/become-a-football-referee-colorado/">How to become a football referee</a>.</li>
             <li><strong>Girls flag football (fall):</strong> <a href="https://www.coflagfbofficials.org/become-an-official.html" rel="noopener">Colorado Flag Football Officials (CFFO)</a>: online training and a rules test. <a href="/become-a-flag-football-referee-colorado/">How to become a flag football referee</a>.</li>
             <li><strong>Soccer:</strong> <a href="https://hsso-colorado.org/" rel="noopener">Colorado High School Soccer Officials (HSSO)</a>; boys play in the fall, girls in the spring. You need a U.S. Soccer registration first. <a href="/become-a-soccer-referee-colorado/">How to become a soccer referee</a>.</li>
             <li><strong>Volleyball:</strong> <a href="https://cvoaref.org/new-official-info/" rel="noopener">Colorado Volleyball Officials Association (CVOA)</a>; girls play in the fall, boys in the spring. <a href="/youth-sports-officials/youth-volleyball/">Volleyball details</a>.</li>
@@ -2795,7 +2797,7 @@ page("/become-a-flag-football-referee-colorado/", "How to Become a Flag Football
         """ + cards_html([
             {"title": "Spring youth games with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. There is no joining fee, and experience is not required. See <a href="/youth-sports-officials/youth-flag-football/">flag football officiating with MHO</a>.'},
             {"title": "Fall high school girls games", "text": f'CHSAA sanctioned girls flag football in 2024. <a href="{CFFO}" rel="noopener">Colorado Flag Football Officials (CFFO)</a> provides the officials for CHSAA games. The steps are below.'},
-            {"title": "Then tackle football", "text": 'Flag football builds the field awareness and signals many officials use in <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO.'},
+            {"title": "Then tackle football", "text": 'Flag football builds the field awareness and signals many officials use in <a href="/youth-sports-officials/youth-football/">youth football</a>, a fall sport for MHO. See <a href="/become-a-football-referee-colorado/">how to become a football referee</a>.'},
         ], "cards cards-3") + """
       </div>
     </section>
@@ -3113,6 +3115,165 @@ f"""    <section class="page-hero">
       </div>
     </section>
 """)
+
+
+# ----- Football referee guide (Dec 28, 2026) -----
+# Sources: cfoaonline.com home, get-in-the-game, and document library (Membership Requirements 2026, Dues Form 2026-27,
+# Rules/Mechanics/Video Test Policies 2026, Officials Fees 2026, 2026-2027 Experimental Rule), denverfootballofficials.com
+# (about, FAQ, regular season eligibility), chsaanow.com/calendar/sport/2027-28, NFHS 2026 football rules news release (Feb 4, 2026).
+# First-games tips are general officiating practice. Dues are labeled 2026-27 because 2027-28 amounts are not posted.
+CFOA = "https://cfoaonline.com/"
+CFOA_JOIN = "https://cfoaonline.com/get-in-the-game/"
+CFOA_DOCS = "https://cfoaonline.com/document-library/"
+DFOA = "https://denverfootballofficials.com/"
+DFOA_ELIG = "https://denverfootballofficials.com/regular-season-eligibility/"
+CHSAA_CAL = "https://chsaanow.com/calendar/sport/2027-28"
+PAGE_FAQS["/become-a-football-referee-colorado/"] = [
+    ("Do I need experience to become a football referee?", "No. MHO trains new football officials on mechanics, crew communication, rule enforcement, and game management, and there is no fee to join."),
+    ("How do I become a high school football referee in Colorado?", f'Fill out the new official form on the <a href="{CFOA_JOIN}" rel="noopener">Colorado Football Officials Association (CFOA)</a> site, and an Area Director follows up. You then register with CFOA and CHSAA, join a local area such as the Denver Football Officials Association, attend training, and pass the rules and mechanics tests.'),
+    ("When do football referee tests open in Colorado?", "For 2026, CFOA opened its rules and mechanics tests on July 1 and closed them on August 19. New officials had until September 30. Both tests are open book and need a score of 85%."),
+    ("How much does it cost to become a high school football official?", "For 2026–27, CFOA dues were $70, plus a $25 late fee after March 1. CHSAA registration added $13.75 for insurance, $10 for Arbiter access for the sport, and $13 for a background check, which is renewed every three years. Check CFOA for the next season’s amounts. Joining MHO is free."),
+    ("How old do you have to be to referee football?", f'Denver Football Officials Association lists at least 18 years of age as a requirement for <a href="{DFOA_ELIG}" rel="noopener">varsity assignments</a>. With Mile High Officials, you must be at least 14 to work high school games.'),
+    ("How much do football referees get paid?", f"Mile High Officials pays officials {PAY} for the games they work. For 2026–27, CFOA listed high school game fees of $95 for varsity and $70 for sub-varsity games."),
+    ("When is football season in Colorado?", "Football is a fall sport for Mile High Officials. In 2027, CHSAA lists August 2 as the first high school practice, August 19 as Zero Week, and August 26 as Week 1."),
+]
+
+page("/become-a-football-referee-colorado/", "How to Become a Football Referee in Colorado",
+     "How to become a football referee in Colorado: start with youth games at MHO, high school steps through CFOA and DFOA, tests, costs, 2027 dates, and pay.",
+     "/youth-sports-officials/",
+"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Football referee guide</p>
+        <h1>How to become a football referee in Colorado.</h1>
+        <p class="lead">Football is a fall sport with Mile High Officials, and you can apply without experience. High school football has its own registration, tests, and local association. This guide covers both paths, the costs, and the 2027 dates.</p>
+        <p class="lead"><strong>With MHO:</strong> """ + PAY + """ · age 14+ for high school games · free to join.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=football">Apply to referee football</a>
+          <a class="btn btn-secondary" href="tel:7204320354">Call 720-432-0354</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Two ways into football officiating.</h2>
+          <p>Youth games with MHO and high school games through CFOA are separate paths, so you can work both.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Youth football with MHO", "text": 'Apply online, get trained and mentored, and get paid for the games you work. There is no joining fee, and you do not need a certification to start. See <a href="/youth-sports-officials/youth-football/">football officiating with MHO</a>.'},
+            {"title": "High school football", "text": f'The <a href="{CFOA}" rel="noopener">Colorado Football Officials Association (CFOA)</a> is the officials association for CHSAA football. In the Denver metro area, its local chapter is the <a href="{DFOA}" rel="noopener">Denver Football Officials Association (DFOA)</a>. The steps are below.'},
+            {"title": "Practice in the spring", "text": 'Spring <a href="/become-a-flag-football-referee-colorado/">youth flag football</a> with MHO is a good way to learn field mechanics and signals before the fall season.'},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section section-alt" id="high-school">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">High school path</p>
+          <h2>How to become a high school football official.</h2>
+          <p>CFOA says training classes for new officials begin in July. Here is the order, based on CFOA’s forms and policies.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>1. Fill out the CFOA new official form.</strong> The <a href=\"""" + CFOA_JOIN + """\" rel="noopener">Get in the Game</a> form goes to an Area Director, who follows up with next steps. CFOA asks for 1–2 business days for a reply, because its area leaders are volunteers.</li>
+            <li><strong>2. Register with CFOA and CHSAA.</strong> CFOA calls this a two-part registration, both done online in Arbiter. For 2026–27, CFOA dues were $70, with a $25 late fee after March 1. CHSAA registration added $13.75 for insurance, paid once a year for your first sport, $10 for Arbiter access for the sport, and $13 for a background check, which is renewed every three years. Check CFOA for the next season’s amounts.</li>
+            <li><strong>3. Join your local area and train.</strong> DFOA is CFOA’s Area 1 and covers the Denver metro area. It says it provides training classes for new officials each year and mentors officials who want to move up.</li>
+            <li><strong>4. Pass the tests.</strong> New officials take an 80-question rules test and a 20-question mechanics test. Both are open book, allow two attempts, and need 85% to pass. For 2026, the tests were open July 1 to August 19, and new officials had until September 30. A new official who fails both attempts must turn back all football assignments and register again as a new official the next year.</li>
+            <li><strong>5. Attend meetings.</strong> To stay in good standing, CFOA members must meet the minimum number of meetings set by their Area Director. In 2026, CFOA held four virtual state meetings from August to October, and DFOA held in-person meetings.</li>
+            <li><strong>6. Take assignments in Arbiter.</strong> Sub-varsity assignments are made in Arbiter, where you block the dates you cannot work. DFOA says sub-varsity games are played on Saturday mornings and on Monday through Thursday late afternoons.</li>
+          </ul>
+          <p>Sources: <a href=\"""" + CFOA_JOIN + """\" rel="noopener">CFOA, Get in the Game</a>, the CFOA <a href=\"""" + CFOA_DOCS + """\" rel="noopener">document library</a> (dues form, membership requirements, and test policies), and <a href=\"""" + DFOA + """\" rel="noopener">DFOA</a>, checked December 28, 2026. MHO does not set these fees or rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="levels">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Moving up</p>
+          <h2>From freshman games to varsity in Denver.</h2>
+          <p>DFOA lists different requirements for each level. New officials usually start on sub-varsity games.</p>
+        </div>
+        """ + cards_html([
+            {"title": "Freshman and 8th grade", "text": "DFOA calls these C level games. You must be registered with CHSAA and have a current background check. DFOA certification is not required, but an official who is not certified may not work the referee position."},
+            {"title": "Junior varsity", "text": "JV games have the same registration and background check requirements, and they also require DFOA certification."},
+            {"title": "Varsity", "text": "DFOA lists at least 18 years of age for varsity assignments, plus CFOA registration, DFOA certification, the master clinic, meeting credits, and passed tests. It says second- and third-year officials may get a varsity game in an emergency but should not expect one until their fourth year."},
+        ], "cards cards-3") + """
+        <p style="margin-top:1.5rem">DFOA says its members work middle school through varsity games in crews of three to seven, and that seven-person crews are used only in postseason games. Source: <a href=\"""" + DFOA_ELIG + """\" rel="noopener">DFOA regular season eligibility</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="season-dates">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Season dates</p>
+          <h2>Colorado high school football dates, fall 2027.</h2>
+          <p>These dates come from <a href=\"""" + CHSAA_CAL + """\" rel="noopener">CHSAA’s 2027–28 sport calendar</a>.</p>
+        </div>
+        """ + cards_html([
+            {"title": "August: first games", "text": "Teams start practice August 2. The first scrimmage can be played August 12. Zero Week is August 19, and Week 1 is August 26, 2027."},
+            {"title": "October: end of the regular season", "text": "The 2A regular season ends October 21, and every other class ends October 28. The 2A preliminaries are October 28."},
+            {"title": "November and December: playoffs", "text": "Preliminaries for all classes but 2A are November 5. Championships are November 26–27 for 6-man through 2A, and December 4, 2027 for 3A, 4A, and 5A."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Rules</p>
+          <h2>Football rules changes to know.</h2>
+          <p>Colorado high school football uses the NFHS rules, plus changes Colorado adopts. Youth leagues may use different rules, so read your league’s rules before the game.</p>
+        </div>
+        """ + cards_html([
+            {"title": "No slapping the head", "text": "New for 2026: the rule against slapping an opponent’s head applies to every player, on offense and defense. Before, it named only defensive players."},
+            {"title": "Play cards on the belt", "text": "Play cards, worn mostly by quarterbacks, could be worn only on the wrist or arm. They may now be worn on the belt too."},
+            {"title": "Mouthguards", "text": "Starting in 2026, a mouthguard may not have an attachment that does not help protect the teeth or mouth, or anything that is a health risk."},
+            {"title": "Arm sleeves in 2027", "text": "Starting with the 2027 season, arm sleeves made to improve grip on the ball or an opponent must meet the SFIA specification and show the SFIA seal."},
+            {"title": "Colorado free kick rule", "text": "For 2026–27, Colorado lists an experimental rule on free kicks: encroachment and formation fouls, such as kicker depth or not having four players on each side of the kicker, are live-ball fouls. Pop-up kicks are the exception."},
+            {"title": "Points of emphasis", "text": "The 2026 points of emphasis are flagrant and unsportsmanlike fouls, helping the runner, sideline management and control, and checking the NFHS authenticating mark on game balls."},
+        ], "cards cards-3") + """
+        <p style="margin-top:1.5rem">Sources: the NFHS 2026 football rules news release (February 4, 2026) and CFOA’s 2026–27 experimental rule document, both in the <a href=\"""" + CFOA_DOCS + """\" rel="noopener">CFOA document library</a>. Rules for the 2027 season are usually announced in the winter, and the current rule book is the final word.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">First games</p>
+          <h2>What new football referees should practice.</h2>
+        </div>
+        """ + cards_html([
+            {"num": "01", "title": "Learn your position’s keys", "text": "Each position watches certain players before the snap and certain action after it. Know yours before you look at the ball."},
+            {"num": "02", "title": "Count the players", "text": "Count the offense and the defense before each snap so you notice a team with too many players on the field."},
+            {"num": "03", "title": "Watch the dead-ball spots", "text": "Keep your eyes on the play after the whistle, because fouls after the play still count."},
+            {"num": "04", "title": "Use clear signals", "text": "Give the signal for your call so the crew, the coaches, and the fans can see it, and keep explanations short."},
+            {"num": "05", "title": "Talk with your crew", "text": "Go over coverage, the clock, and signals with your crew before kickoff, and talk between plays when something is unclear."},
+            {"num": "06", "title": "Ask before you buy", "text": "Bring a whistle and a way to keep time. Ask MHO what to wear before you buy a uniform."},
+        ], "cards cards-3") + """
+      </div>
+    </section>
+""" + howto_section("Football", "football").replace("How to become a football official with MHO.", "How to start refereeing football with MHO.") + faq_section("/become-a-football-referee-colorado/", "Football referee FAQ", alt=True) + """
+    <section class="section">
+      <div class="wrap">
+        <p>Interested in another sport? Read <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>, <a href="/become-a-flag-football-referee-colorado/">how to become a flag football referee</a>, or <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee</a>. Find games near you: <a href="/locations/">Denver metro locations</a>. Running a league or school schedule? <a href="/hire-officials/">Hire football officials through MHO</a>.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Referee football with MHO.</h2>
+        <p>Apply online and we will contact you within 2–3 business days. It is free to join Mile High Officials.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/apply/?sport=football">Apply to referee football</a>
+          <a class="btn btn-secondary" href="/contact-us/">Ask a question</a>
+        </div>
+      </div>
+    </section>
+""")
+
 
 # ----- sitemap.xml, robots.txt, llms.txt (generated; do not hand-edit) -----
 import datetime

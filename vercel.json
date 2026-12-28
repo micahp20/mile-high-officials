@@ -368,6 +368,11 @@
       "source": "/locations/edgewater",
       "destination": "/locations/edgewater/",
       "permanent": true
+    },
+    {
+      "source": "/become-a-football-referee-colorado",
+      "destination": "/become-a-football-referee-colorado/",
+      "permanent": true
     }
   ]
 }
