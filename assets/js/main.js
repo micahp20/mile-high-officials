@@ -73,7 +73,8 @@
   var status = form.querySelector(".form-status");
   var topic = "general";
   try {
-    topic = new URLSearchParams(window.location.search).get("topic") === "donation" ? "donation" : "general";
+    var requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    topic = requestedTopic === "donation" || requestedTopic === "assigning" ? requestedTopic : "general";
   } catch (e) {}
   if (topic === "donation") {
     var title = document.getElementById("form-title");
@@ -82,6 +83,21 @@
     if (topicField) topicField.value = "donation";
     if (form.message && !form.message.value) {
       form.message.value = "I would like to learn more about making a donation to support Mile High Officials.";
+    }
+  }
+  if (topic === "assigning") {
+    var hireTitle = document.getElementById("form-title");
+    if (hireTitle) hireTitle.textContent = "Request officials for your games";
+    var hireTopic = form.querySelector('[name="topic"]');
+    if (hireTopic) hireTopic.value = "assigning";
+    if (form.message) {
+      form.message.placeholder = "Tell us your sport and level, dates and times, city, number of fields, courts, or mats, and how many officials you need per game.";
+      var hint = document.createElement("p");
+      hint.className = "form-note";
+      hint.id = "message-hint";
+      hint.textContent = "Include the sport and level, dates and times, city, number of fields, courts, or mats, and officials needed per game. Send what you have; the rest can follow.";
+      form.message.parentNode.insertBefore(hint, form.message);
+      form.message.setAttribute("aria-describedby", "message-hint");
     }
   }
   var submit = form.querySelector("[type=submit]");
@@ -105,8 +121,8 @@
       email: (form.email.value || "").trim(),
       phone: (form.phone.value || "").trim(),
       message: (form.message.value || "").trim(),
-      topic: topic === "donation" ? "Donation inquiry" : "General inquiry",
-      _subject: (topic === "donation" ? "Donation inquiry from " : "Website contact from ") + (form.name.value || "").trim(),
+      topic: topic === "donation" ? "Donation inquiry" : topic === "assigning" ? "Officials request" : "General inquiry",
+      _subject: (topic === "donation" ? "Donation inquiry from " : topic === "assigning" ? "Officials request from " : "Website contact from ") + (form.name.value || "").trim(),
       _template: "table",
       _captcha: "false"
     };
