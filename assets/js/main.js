@@ -98,6 +98,25 @@
       hint.textContent = "Include the sport and level, dates and times, city, number of fields, courts, or mats, and officials needed per game. Send what you have; the rest can follow.";
       form.message.parentNode.insertBefore(hint, form.message);
       form.message.setAttribute("aria-describedby", "message-hint");
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var cities = JSON.parse(form.getAttribute("data-cities") || "{}");
+        var sports = JSON.parse(form.getAttribute("data-sports") || "{}");
+        var cityKey = params.get("city") || "";
+        var sportKey = params.get("sport") || "";
+        var city = Object.prototype.hasOwnProperty.call(cities, cityKey) ? cities[cityKey] : "";
+        var sport = Object.prototype.hasOwnProperty.call(sports, sportKey) ? sports[sportKey] : "";
+        if (city || sport) {
+          var games = (sport ? sport.toLowerCase() + " games" : "your games") + (city ? " in " + city : "");
+          if (hireTitle) hireTitle.textContent = "Request officials for " + games;
+          var context = [];
+          if (sport) context.push("Sport: " + sport);
+          if (city) context.push("City: " + city);
+          if (!form.message.value) {
+            form.message.value = context.join("\n") + "\n";
+          }
+        }
+      } catch (e) {}
     }
   }
   var submit = form.querySelector("[type=submit]");

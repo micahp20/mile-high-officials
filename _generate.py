@@ -189,6 +189,25 @@ def head_seo(path, full_title, description, crumb_name=None):
                 for slug, name in SPORT_SERVICE.items()
             ],
         }
+    if path == "/about-us/":
+        page_node["about"] = {"@id": SITE + "/#organization"}
+        page_node["mainEntity"] = {"@id": SITE + "/#organization"}
+    if path == "/youth-sports-officials/":
+        page_node["mainEntity"] = {"@id": url + "#sports"}
+        graph.append({
+            "@type": "ItemList",
+            "@id": url + "#sports",
+            "name": "Youth sports officiated by Mile High Officials",
+            "numberOfItems": len(SPORT_SERVICE),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": name, "url": f"{SITE}/youth-sports-officials/{slug}/"}
+                for i, (slug, name) in enumerate(SPORT_SERVICE.items())
+            ],
+        })
+    if path.startswith("/youth-sports-officials/youth-"):
+        for _node in graph:
+            if _node.get("@id") == url + "#service":
+                _node["description"] = description
     if path == "/locations/":
         graph.append({
             "@type": "ItemList",
@@ -408,7 +427,7 @@ def page(path, title, description, active, content, extra_head=""):
       </div>
     </div>
   </footer>
-  <script src="/assets/js/main.js?v=np2"></script>
+  <script src="/assets/js/main.js?v=np3"></script>
 </body>
 </html>
 """
@@ -539,6 +558,8 @@ PAGE_FAQS["/youth-sports-officials/"] = [
     ("Do I need officiating experience?", "No. Former athletes, parents, teachers, students, and fans can all become youth sports officials. MHO provides training and mentorship on rules, mechanics, positioning, and professionalism."),
     ("Which sports does MHO need officials for, and when?", "Fall: football, soccer, and volleyball. Winter: basketball and wrestling. Spring: baseball, soccer, and youth flag football."),
     COMMON_AREA_Q,
+    ("Can I apply for more than one sport?", 'Yes. The MHO application lets you check every sport you want to officiate and separately choose the sports you want training in.'),
+    ("How does a league find more youth sports officials?", 'Share our <a href="/apply/">free application</a> with former athletes, coaches, parents, and students who know the sport. If your league needs officials assigned to its games, <a href="/hire-officials/">request sports officiating services from MHO</a>.'),
     ("How do I apply?", 'Complete the online <a href="/apply/">application</a>. MHO contacts applicants within 2–3 business days about next steps and training.'),
 ]
 
@@ -596,6 +617,10 @@ SPORT_FAQS = {
         ("Can MHO provide flag football officials for our league?", 'Yes. Leagues, schools, and tournaments in the Denver metro area can <a href="/hire-officials/">request flag football officials from MHO</a>; assignments run through Arbiter Sports.'),
     ],
 }
+# FAQs added Jan 1, 2027.
+for _s, _f in {'youth-soccer': [('Can I apply to referee spring soccer in January?', 'Yes. Apply online and choose soccer before the spring season. There is no fee to join, and MHO contacts applicants within 2–3 business days about next steps and training.'), ('Do all youth soccer games have the same number of players?', 'No. Younger players usually play with fewer players on smaller fields. Your league’s rules decide the format; see <a href="/become-a-soccer-referee-colorado/#age-groups">how youth soccer changes by age group</a>.')], 'youth-flag-football': [('Does youth flag football use the same rules as high school flag football?', 'Not always. Youth leagues may use their own rules or NFL FLAG rules, while Colorado high school girls flag football uses NFHS rules. Read <a href="/become-a-flag-football-referee-colorado/#rules">flag football rules to know</a>.')], 'youth-basketball': [('What does a basketball league need to tell MHO when requesting referees?', 'Send the age groups, dates and times, gym and number of courts, officials wanted per game, and any youth rule changes. You can <a href="/contact-us/?topic=assigning&amp;sport=basketball#contact-form">send MHO your schedule</a> through the contact form.')], 'youth-wrestling': [('How many wrestling officials should we request for a tournament?', 'Plan for the number of mats that will be running at the same time. Include your start time, estimated finish, and the style of wrestling or youth rule changes so MHO can review the whole event.')]}.items():
+    SPORT_FAQS[_s].extend(_f)
+
 for _slug, _qs in SPORT_FAQS.items():
     PAGE_FAQS[f"/youth-sports-officials/{_slug}/"] = _qs + [COMMON_PAY_Q, COMMON_AGE_Q, COMMON_FEE_Q]
 
@@ -1005,6 +1030,8 @@ page("/", "Home",
     </section>
 """, extra_head='<link rel="preload" as="image" href="/assets/img/hero-court.svg" type="image/svg+xml" fetchpriority="high">')
 
+PAGE_FAQS["/about-us/"] = [('Who is Mile High Officials Inc?', 'Mile High Officials Inc is a Colorado 501(c)(3) nonprofit founded in 2008 and based in Erie, Colorado. It recruits, trains, mentors, and assigns sports officials for youth and amateur sports.'), ('Where does Mile High Officials provide sports officiating services?', 'MHO serves the Denver metro area, including Boulder and Longmont. See our <a href="/locations/">Denver metro locations</a>.'), ('Which sports does Mile High Officials officiate?', 'Basketball and wrestling in winter; football, soccer, and volleyball in fall; baseball, soccer, and youth flag football in spring. See all <a href="/youth-sports-officials/">sports officiated by MHO</a>.'), ('How is Mile High Officials funded?', 'Program and assigning fees and charitable gifts support MHO’s mission. Learn about <a href="/donate/">ways to support MHO</a>, or <a href="/board-of-directors/">meet our Board of Directors</a>.')]
+
 page("/about-us/", "About Us",
      "Mile High Officials Inc (501(c)(3), EIN 45-5183098) has recruited, trained, and assigned Denver metro sports officials since 2008. 250+ officials, free to join.",
      "/about-us/",
@@ -1099,7 +1126,7 @@ page("/about-us/", "About Us",
         <p style="margin-top:1.25rem;color:var(--ink-2)">Reliable. Built to support a smooth, organized, and well-managed sports program.</p>
       </div>
     </section>
-
+""" + faq_section("/about-us/", "About Mile High Officials: FAQ", alt=False) + """
     <section class="cta-band">
       <div class="wrap">
         <h2>Need officials who show up ready?</h2>
@@ -1400,7 +1427,23 @@ page("/youth-sports-officials/", "Youth Sports Officials",
       </div>
     </section>
 
-""" + howto_section() + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=True) + """
+""" + howto_section() + f"""
+    <section class="section section-alt" id="before-you-apply">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Before you apply</p>
+          <h2>What to have ready for your officials application.</h2>
+          <p>The online application takes about three minutes. Having these details ready makes it easier to finish in one sitting.</p>
+        </div>
+        {cards_html([
+          {"title":"Your sports and experience","text":"Choose every sport you want to officiate, and list any current certifications. If you have never officiated, choose the sports you would like training in. Certifications are optional on the MHO application."},
+          {"title":"A transportation and background check answer","text":"The application asks which city or ZIP code you live in, whether you are 18 or older, whether you have reliable transportation, and whether you are OK with passing a background check."},
+          {"title":"At least one reference","text":"Have the name, phone number, and relationship of one reference ready. You can add up to three. A résumé is optional; if you attach one, use a PDF, DOC, or DOCX file of up to 4 MB."}
+        ], "cards cards-3")}
+        <p style="margin-top:1.25rem">Ready? <a href="/apply/">Start your free MHO application</a>. If you are recruiting officials for your own league or school, you can share this page with former players, coaches, and parents, or <a href="/hire-officials/">request officials from MHO</a>.</p>
+      </div>
+    </section>
+""" + faq_section("/youth-sports-officials/", "Youth sports officiating FAQ", alt=False) + """
     <section class="section">
       <div class="wrap">
         <p>New to officiating? Read our guide: <a href="/become-a-referee-colorado/">how to become a referee in Colorado</a>. For spring, see <a href="/become-a-baseball-umpire-colorado/">how to become a baseball umpire in Colorado</a>, <a href="/become-a-soccer-referee-colorado/">a soccer referee</a>, or <a href="/become-a-flag-football-referee-colorado/">a flag football referee</a>. For fall, see <a href="/become-a-football-referee-colorado/">how to become a football referee in Colorado</a>. For winter, see <a href="/become-a-basketball-referee-colorado/">how to become a basketball referee in Colorado</a> or <a href="/become-a-wrestling-referee-colorado/">a wrestling referee</a>. Officiating near you: <a href="/locations/">Denver metro locations</a>. Need officials for your program? <a href="/hire-officials/">Hire officials for high school games</a> and youth leagues.</p>
@@ -1789,8 +1832,29 @@ def related_section(slug, alt):
           <p class="eyebrow">Season and related sports</p>
           <h2>When MHO needs {escape(meta['noun'])}.</h2>
           <p>{season_line} Explore more youth sports officiating: {other_links}, or see the <a href="/youth-sports-officials/">youth sports officials overview</a>.</p>
-          <p>Need {escape(meta['noun'])} for your league, school, or tournament? <a href="/hire-officials/">Hire {escape(meta['noun'])} through MHO</a> or <a href="/contact-us/?topic=assigning#contact-form">send us your schedule</a> to request assigning services.</p>
+          <p>Need {escape(meta['noun'])} for your league, school, or tournament? <a href="/hire-officials/">Hire {escape(meta['noun'])} through MHO</a> or <a href="/contact-us/?topic=assigning&amp;sport={APPLY_SLUG[slug]}#contact-form">send us your schedule</a> to request assigning services.</p>
         </div>
+      </div>
+    </section>
+"""
+
+# Winter and spring 2027 planning sections (Jan 1, 2027).
+SPORT_PLAN = {'youth-soccer': {'kicker': 'Spring 2027 planning', 'h2': 'Getting ready for spring soccer games in 2027.', 'intro': 'Whether you want to referee your first soccer match or need referees for a spring season, a few details help you prepare before the opening kickoff.', 'cards': [{'title': 'Know the two spring calendars', 'text': 'Colorado high school girls soccer starts practice March 1, and the first games can be played March 6, 2027. Youth and recreational leagues set their own dates. See the <a href="/become-a-soccer-referee-colorado/#season-dates">spring 2027 high school soccer dates</a>.'}, {'title': 'Choose the path that fits you', 'text': 'Apply to MHO if you want training and mentoring for youth soccer games; no license is needed to apply. If you also want to referee club or high school matches, read about the <a href="/become-a-soccer-referee-colorado/">U.S. Soccer license and Colorado high school registration</a>.'}, {'title': 'List every age group', 'text': 'Younger divisions often play with fewer players on smaller fields for shorter halves. Before each season, ask which rules apply to each age group. Our guide explains <a href="/become-a-soccer-referee-colorado/#age-groups">youth soccer rules by age</a>.'}, {'title': 'Send a complete league schedule', 'text': 'League directors: include field locations, age groups, kickoff times, and how many referees you want for each match. Recreational and competitive divisions should be listed separately if their rules differ.'}, {'title': 'Prepare for rain and makeup games', 'text': 'For outdoor spring games, name one person who decides whether a match is delayed or canceled, and tell us how officials will hear about the change. Send makeup dates as soon as you schedule them.'}, {'title': 'Start now', 'text': '<a href="/apply/?sport=soccer">Apply to referee soccer</a>, or, if you run a league or tournament, <a href="/contact-us/?topic=assigning&amp;sport=soccer#contact-form">send MHO your schedule</a> for spring 2027.'}]}, 'youth-flag-football': {'kicker': 'Spring 2027 planning', 'h2': 'Planning officials for a spring flag football league.', 'intro': 'Youth flag football leagues do not all play under the same rules. Agreeing on the rules before the season starts makes games easier for officials, coaches, and players.', 'cards': [{'title': 'Pick one rule book', 'text': 'Tell MHO whether your spring league uses its own written rules or follows a program such as NFL FLAG. Colorado high school girls flag football uses NFHS rules and is played in the fall. See the <a href="/become-a-flag-football-referee-colorado/#rules">flag football rules to know</a>.'}, {'title': 'Spell out local changes', 'text': 'Write down how many players are on the field, how long games last, which divisions play, and any changes for younger players. Share the same document with coaches before opening day.'}, {'title': 'Set up the fields', 'text': 'Mark sidelines, end zones, and any no-running zones before the first whistle, and decide who provides game balls and flags. Give each field a clear name or number so officials and teams can find it.'}, {'title': 'Count simultaneous games', 'text': 'Count the fields in use during your busiest time slot and multiply by the officials you want on each field. Include playoff and championship days. <a href="/hire-officials/#tournament-staffing">See tournament staffing examples</a>.'}, {'title': 'Moving from football to flag', 'text': 'Former tackle football players should review the differences before their first game, especially tackling, which is replaced by pulling flags. In the fall, you can go the other direction and work <a href="/youth-sports-officials/youth-football/">youth football</a>.'}, {'title': 'Apply or request officials', 'text': '<a href="/apply/?sport=flag-football">Apply to referee flag football</a>, or, if you run a spring league or tournament, <a href="/contact-us/?topic=assigning&amp;sport=flag-football#contact-form">send MHO your schedule</a> with your rules.'}]}, 'youth-basketball': {'kicker': 'Winter 2026–27', 'h2': 'Basketball officiating for youth leagues and school gyms.', 'intro': 'Youth basketball and high school basketball share many rules, but youth leagues often change them. Here is what to check during the winter season.', 'cards': [{'title': 'Check the league’s youth rules', 'text': 'Before a youth game, find out the length of each period, whether players may use full-court defense, and how fouls and free throws are handled. If you organize the league, send those rules with your schedule.'}, {'title': 'High school games this season', 'text': 'Colorado varsity games use a 35-second shot clock for the first time in 2026–27. Youth leagues do not necessarily use one. Read about the <a href="/become-a-basketball-referee-colorado/#rules">recent high school basketball rule changes</a>.'}, {'title': 'Get the scorer’s table ready', 'text': 'Hosts should decide who keeps the scorebook and who runs the game clock. Tell officials where to check in, which entrances are open, and who to contact if several courts are in use.'}, {'title': 'Split courts and back-to-back games', 'text': 'If a gym is divided into several courts, list each court and time slot. Leave room between games for teams to change over, especially when the same officials would work consecutive games.'}, {'title': 'Learn with MHO first', 'text': 'You can apply to MHO without a basketball certification. High school games under CHSAA require IAABO certification. Compare the paths in our <a href="/become-a-basketball-referee-colorado/">Colorado basketball referee certification guide</a>.'}, {'title': 'Apply or request referees', 'text': '<a href="/apply/?sport=basketball">Apply to referee basketball</a>, or, if you need officials for a league or school, <a href="/contact-us/?topic=assigning&amp;sport=basketball#contact-form">send MHO your schedule</a>.'}]}, 'youth-wrestling': {'kicker': 'Duals and tournaments', 'h2': 'Planning wrestling officials for duals and tournaments.', 'intro': 'A wrestling tournament can keep several mats running at once. These preparations help hosts and officials start on time.', 'cards': [{'title': 'Assign officials by mat', 'text': 'Tell MHO how many mats you plan to use and when the first match starts. If you add a mat later, let us know as early as you can. <a href="/contact-us/?topic=assigning&amp;sport=wrestling#contact-form">Send MHO your wrestling schedule</a> to request officials.'}, {'title': 'Name the rules for the event', 'text': 'Say whether the event uses high school (folkstyle) rules, freestyle, Greco-Roman, or modified youth rules. The Colorado high school path and the USA Wrestling path are explained in our <a href="/become-a-wrestling-referee-colorado/">wrestling referee guide</a>.'}, {'title': 'Staff the scorer’s tables', 'text': 'Arrange a person at each mat to record points, and give mats enough space between them. Officials and table workers should agree on scoring signals before the first match.'}, {'title': 'Have weigh-in details ready', 'text': 'Hosts should decide who runs weigh-ins and skin checks and record the weight class for each wrestler. Clear records help officials start matches without delays.'}, {'title': 'Review this season’s changes', 'text': 'For 2026–27 high school wrestling, NFHS changed rules on recovery time, out-of-bounds stalling, and tournament byes. Read the <a href="/become-a-wrestling-referee-colorado/#rules-2026-27">2026–27 wrestling rule changes</a>.'}, {'title': 'Start during the season', 'text': 'CWOA’s registration for new high school officials is closed for 2026–27 and reopens in April 2027, according to its site in December 2026. You can still <a href="/apply/?sport=wrestling">apply to officiate wrestling with MHO</a>.'}]}}
+
+def plan_section(slug, alt):
+    d = SPORT_PLAN.get(slug)
+    if not d:
+        return ""
+    cls = "section section-alt" if alt else "section"
+    return f"""
+    <section class="{cls}" id="season-planning">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{escape(d['kicker'])}</p>
+          <h2>{escape(d['h2'])}</h2>
+          <p>{escape(d['intro'])}</p>
+        </div>
+        {cards_html(d['cards'], 'cards cards-3')}
       </div>
     </section>
 """
@@ -1842,7 +1906,7 @@ f"""    <section class="page-hero">
         {cards_html(s['why'], 'cards cards-3' if len(s['why']) > 1 else 'cards')}
       </div>
     </section>
-{looking}{related_section(slug, bool(looking))}{deep_section(slug, not bool(looking))}{howto_section(SPORT_LABEL[slug], APPLY_SLUG[slug], alt=bool(looking) if slug in SPORT_DEEP else not bool(looking))}{faq_section(href, f"{SPORT_LABEL[slug]} officiating FAQ", alt=(not bool(looking)) if slug in SPORT_DEEP else bool(looking))}
+{looking}{related_section(slug, bool(looking))}{deep_section(slug, not bool(looking))}{plan_section(slug, bool(looking))}{howto_section(SPORT_LABEL[slug], APPLY_SLUG[slug], alt=(bool(looking) if slug in SPORT_DEEP else not bool(looking)) != (slug in SPORT_PLAN))}{faq_section(href, f"{SPORT_LABEL[slug]} officiating FAQ", alt=((not bool(looking)) if slug in SPORT_DEEP else bool(looking)) != (slug in SPORT_PLAN))}
     <section class="cta-band">
       <div class="wrap">
         <h2>{escape(s['band_title'])}</h2>
@@ -1873,7 +1937,7 @@ page("/contact-us/", "Contact Us",
 
     <section class="section" style="padding-top:0">
       <div class="wrap contact-grid">
-        <form class="form" id="contact-form" action="https://formsubmit.co/715cffcfd4b9afa81b063f18821de910" method="post" novalidate>
+        <form class="form" id="contact-form" """ + 'data-cities="' + escape(json.dumps({c["slug"]: c["name"] for c in CITIES}), quote=True) + '" data-sports="' + escape(json.dumps({APPLY_SLUG[k]: SPORT_LABEL[k] for k in APPLY_SLUG}), quote=True) + '" action=' + """"https://formsubmit.co/715cffcfd4b9afa81b063f18821de910" method="post" novalidate>
           <h2 style="font-size:1.35rem" id="form-title">Send a message</h2>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
           <input type="hidden" name="_subject" value="Website contact from Mile High Officials">
@@ -3107,6 +3171,20 @@ page("/become-a-wrestling-referee-colorado/", "How to Become a Wrestling Referee
           </ul>
           <p>Sources: <a href="https://www.themat.com/news/2024/april/26/nfhs-rules-inbounds-rule-3-pt-takedown-and-near-falls-changed-in-high-school-wrestling" rel="noopener">NFHS rule changes published by USA Wrestling</a> and this <a href="https://www.fullcirclewrestling.net/nfhs-wrestling-scoring-basics/" rel="noopener">2026–27 scoring summary</a>. The current NFHS rules book is the final word.</p>
         </div>
+        <div class="section-head" style="margin-top:2rem" id="rules-2026-27">
+          <h2>High school wrestling rule changes for 2026–27.</h2>
+          <p>These NFHS changes apply this season. Youth tournaments may use different rules.</p>
+        </div>
+        <div class="list-block">
+          <ul class="plain-list">
+            <li><strong>Bleeding and recovery time.</strong> Bleeding is now included in Rule 5-28-3. A wrestler who is injured or bleeding because of an illegal hold or maneuver, unnecessary roughness, unsportsmanlike conduct, or an opponent’s false start in the neutral position gets two minutes of recovery time.</li>
+            <li><strong>Stopping at the edge of the mat.</strong> When wrestling stops because the wrestlers went out of bounds in the neutral position, the referee announces whether one wrestler stalled, and how, or that wrestling action was taking place.</li>
+            <li><strong>Five-second count.</strong> NFHS added guidance for referees to signal and vocalize a five-second count.</li>
+            <li><strong>Girls’ minimum body fat.</strong> The minimum for female wrestlers rose from 12% to 19%. Teams may also weigh in together if that is more practical.</li>
+            <li><strong>Byes.</strong> A bye is not a match. It does not count toward the limit of six matches per day or ten over a two-day event, and it does not count in a wrestler’s record.</li>
+          </ul>
+          <p>Source: <a href="https://nfhs.org/stories/adjustment-in-minimum-body-fat-percentage-for-females-highlights-high-school-wrestling-rules-changes" rel="noopener">NFHS 2026–27 wrestling rules changes</a>, checked January 1, 2027. Colorado updates are announced by CWOA.</p>
+        </div>
       </div>
     </section>
 
@@ -3288,6 +3366,9 @@ CITY_LOCAL = {'denver': {'title': 'Winter and spring youth sports in Denver.',
                             ('https://ssprd.org/Portals/0/Misc/Digital-Catalog-Fall.pdf', 'South Suburban 2026 fall catalog')],
                 'faq': None,
                 'meta': "Centennial, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for a Centennial school or tournament."}}
+# Local context added Jan 1, 2027 from official local sources. Not MHO clients.
+CITY_LOCAL.update({'lakewood': {'title': 'Saturday leagues and middle school games in Lakewood.', 'cards': [('Youth leagues with Saturday games', 'Foothills Park &amp; Recreation District runs eight-week youth leagues with one weekday practice and games on Saturdays. They include basketball in late fall and winter, soccer in spring, summer, and fall, baseball, and flag football in spring and fall. Its baseball and flag football rules change by age group.'), ('Middle school games on weekdays', 'The City of Lakewood’s Jeffco League is a co-ed recreational league for grades 6 through 8. Its games and practices are held on Monday/Wednesday or Tuesday/Thursday schedules. Lakewood also runs Unified Sports, where athletes with and without disabilities play on the same teams.'), ('Planning around outdoor weather', 'Both Lakewood and Foothills publish weather hotlines for outdoor sports. If your Lakewood league has to move or postpone games, include a plan for makeup dates when you <a href="/contact-us/?topic=assigning&amp;city=lakewood#contact-form">request officials from MHO</a>.')], 'sources': [('https://www.ifoothills.org/sports-athletics/', 'Foothills Park &amp; Recreation District'), ('https://www.lakewood.org/City-Hall/Departments/Community-Resources/Programs-and-Activities/Teen-Programs-and-Activities', 'City of Lakewood teen programs')], 'faq': ('Which rules should a Lakewood baseball or flag football league send to MHO?', 'Send the rules for each age group. For example, Foothills lists separate rules for tee ball, coach pitch, and modified kid pitch, and separate flag football rules for ages 5–8 and 9–14. See <a href="/youth-sports-officials/youth-baseball/">baseball umpires</a> and <a href="/youth-sports-officials/youth-flag-football/">flag football officials</a>.'), 'meta': 'Lakewood, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for a Lakewood youth league or school.'}, 'arvada': {'title': 'Short youth games and spring leagues in Arvada.', 'cards': [('Six-week soccer leagues', 'Apex Park and Recreation District’s 30/30 outdoor soccer league for ages 5–11 meets once a week for six weeks. Each meeting is a 30-minute practice followed by a 30-minute game. Apex lists the seasons as spring (March–May) and fall (September–October).'), ('A new league for younger basketball players', 'In December 2026, Apex announced the 45/45 Coed Youth Basketball Development League, with groups for second and third graders and for fourth and fifth graders. Apex also lists baseball, flag football, and youth volleyball among its youth programs.'), ('Building a schedule of short games', 'When practice and games happen back to back, tell MHO the actual game start times rather than when each team arrives. If two age groups play at the same time, list both fields or courts. See <a href="/hire-officials/#tournament-staffing">how to count the officials you need</a>.')], 'sources': [('https://apexprd.org/activities/youth-sports-activities-leagues/soccer/', 'Apex youth soccer'), ('https://apexprd.org/2026/12/15/new-youth-basketball-league/', 'Apex new basketball league'), ('https://apexprd.org/activities/youth-sports-activities-leagues/', 'Apex youth sports')], 'faq': ('Can I learn to referee younger players’ sports if I live in Arvada?', 'Yes. You can apply to MHO without officiating experience. New soccer referees can read about <a href="/become-a-soccer-referee-colorado/#age-groups">how youth soccer changes by age group</a>, and basketball referees can start with our <a href="/become-a-basketball-referee-colorado/">Colorado basketball referee guide</a>.'), 'meta': 'Arvada, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for an Arvada soccer league or tournament.'}, 'thornton': {'title': 'How Thornton’s youth sports seasons differ.', 'cards': [('Youth basketball from January to March', 'The City of Thornton lists Thornton Youth Basketball Association as a recreational league for ages 8–13, with games and practices at local schools from January through March. If your school or league needs referees this winter, see <a href="/youth-sports-officials/youth-basketball/">basketball officiating with MHO</a>.'), ('Independent leagues use city facilities', 'Thornton lists several separate nonprofit groups that use its fields and facilities, including youth soccer clubs, Northern Lights Little League, Thornton Baseball Association, and Thornton Junior Football League. The city says it is not affiliated with these groups; MHO lists them here only as local context.'), ('Inclusive sports programs', 'Thornton’s Adaptive and Inclusive Recreation program helps athletes with disabilities take part in its sports programs. If your Thornton event uses adapted rules, describe those changes when you <a href="/contact-us/?topic=assigning&amp;city=thornton#contact-form">send MHO your request for officials</a>.')], 'sources': [('https://www.thorntonco.gov/parks-recreation/recreation-programs/sports', 'City of Thornton sports')], 'faq': ('Why should a Thornton league name every school on its schedule?', 'Thornton is served by three public school districts, and some local youth leagues hold games at several schools. Naming the gym or field for each game helps officials get to the right place and shows which games overlap.'), 'meta': 'Thornton, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for a Thornton youth league or school.'}, 'westminster': {'title': 'Recreational and competitive soccer in Westminster.', 'cards': [('Soccer in spring and fall', 'The City of Westminster partners with Westy Soccer, which offers recreational and competitive soccer for girls and boys ages 2–18 in the fall and spring, plus summer and winter camps. MHO also needs <a href="/youth-sports-officials/youth-soccer/">soccer referees</a> in both fall and spring.'), ('City resource list for other sports', 'Westminster’s youth sports resource list points families to Hyland Hills for basketball and football, and to Hyland Hills, Standley Lake Little League, North Metro Little League, and Westminster Little League for baseball.'), ('Tell referees the level of play', 'A recreational division and a competitive division may use different ages, game lengths, and rules even within one organization. When you <a href="/contact-us/?topic=assigning&amp;city=westminster#contact-form">request Westminster officials</a>, separate the divisions and say which rule book each one uses.')], 'sources': [('https://www.westminsterco.gov/320/Youth-Soccer', 'City of Westminster youth soccer'), ('https://www.westminsterco.gov/378/Youth-Sports-Classes-Camps', 'City of Westminster youth sports resources')], 'faq': ('Do Westminster soccer referees need a license before applying to MHO?', 'No. You can apply to referee soccer with MHO without a license. Club, recreational, and high school soccer have their own paths, which our <a href="/become-a-soccer-referee-colorado/">Colorado soccer referee guide</a> explains.'), 'meta': 'Westminster, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for a Westminster youth league or school.'}, 'parker': {'title': 'Setting up spring flag football divisions in Parker.', 'cards': [('How Parker Recreation groups players', 'Parker Recreation offers flag football for boys and girls in spring and fall. It lists Kinder Flag Football for ages 4–6 and youth flag football for ages 6–17, and it sets each child’s division by age on the final date of the season.'), ('Coaches and officials have different roles', 'Parker Recreation’s youth league teams are coached by volunteers. If you are a Parker parent or coach who wants to referee instead, you can apply to MHO without experience. See how to <a href="/become-a-flag-football-referee-colorado/">become a flag football referee in Colorado</a>.'), ('Four courts in one gym', 'An indoor event that fills all four youth-size courts in the Parker Fieldhouse could have four games at once. At two officials per court, that would be eight officials for each time slot. To request officials, <a href="/contact-us/?topic=assigning&amp;city=parker#contact-form">send MHO your Parker court schedule</a>.')], 'sources': [('https://www.parkerrec.com/youthflagfootball', 'Parker Recreation youth flag football')], 'faq': ('Which flag football divisions are played in Parker?', 'Parker Recreation lists Kinder Flag Football (ages 4–6) and youth flag football (ages 6–17). For your own Parker league, tell MHO the age of each division and whether all divisions follow the same rules. MHO’s youth flag football season is in the spring.'), 'meta': 'Parker, CO sports officials: join MHO for free to referee or umpire for $25–$60 per game, or hire officials for a Parker flag football league or school.'}})
+
 def city_local_section(c):
     d = CITY_LOCAL.get(c["slug"])
     if not d:
@@ -3353,7 +3434,7 @@ f"""    <section class="page-hero">
         <div class="section-head">
           <p class="eyebrow">For leagues and schools</p>
           <h2>Need officials in {c['name']}?</h2>
-          <p>Mile High Officials provides assigning support with Arbiter Sports scheduling, site supervisors, and constant communication. <a href="/hire-officials/">Hire officials for high school and youth games</a> or <a href="/contact-us/">contact us</a>.</p>
+          <p>Mile High Officials provides assigning support with Arbiter Sports scheduling, site supervisors, and constant communication. <a href="/hire-officials/">Hire officials for high school and youth games</a> or <a href="/contact-us/?topic=assigning&amp;city={c['slug']}#contact-form">send MHO your {c['name']} schedule</a>.</p>
           <p>Nearby: {city_card_links(c['nearby'])}. See all <a href="/locations/">Denver metro locations</a>.</p>
         </div>
       </div>
@@ -3591,6 +3672,7 @@ Key facts:
 - How to become an official: apply online at {SITE}/apply/
 - Contact: 720-432-0354, admin@milehighofficials.com
 - Service area: Denver metro area, Colorado (including Boulder and Longmont).\n- Pay: officials are paid $25 to $60 per game. Minimum age: 14 for high school games.\n- Assigning for leagues & schools: 250+ officials, 24/7 Arbiter Sports scheduling, site supervisors, and $3M insurance coverage ({SITE}/hire-officials/).
+- Official application: applicants can choose more than one sport, need at least one reference, and may optionally attach a résumé. The application takes about three minutes.
 - Experience: not required to apply as an official. MHO contacts applicants within 2–3 business days about next steps and training.
 - Requesting officials: send the sport and level, dates and times, city, number of fields, courts, or mats running at the same time, and officials needed per game through {SITE}/contact-us/?topic=assigning#contact-form.
 
